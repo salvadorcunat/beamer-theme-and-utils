@@ -1,8 +1,13 @@
 %\mode{presentation}
 
-\setbeamertemplate{background}{
+\RequirePackage{etoolbox}
+\RequirePackage{keyval}
+\RequirePackage{calc}
+
+\defbeamertemplate*{title page}{boretmade}[1][]
+{
 \begin{tikzpicture}
-  \useasboundingbox (0,0) rectangle(\the\paperwidth,\the\paperheight);
+  \useasboundingbox (1,1) rectangle(\paperwidth,\paperheight);
   \fill[color=brown] (0,2) rectangle (\the\paperwidth,\the\paperheight);
   \fill[color=orange] (0,0) rectangle(2.95,1.9);
   \fill[color=blue!50!cyan!80] (3.05,0) rectangle(\the\paperwidth,1.9);
@@ -10,10 +15,6 @@
    \fill[white,opacity=1] (0,0) rectangle(\the\paperwidth,\the\paperheight);
    \fi
 \end{tikzpicture}
-}
-
-\defbeamertemplate*{title page}{boretmade}[1][]
-{ 
    \vskip6cm%
     \begin{beamercolorbox}[wd=12cm,leftskip=3cm,sep=8pt,#1]{title page header}
       \usebeamerfont{title}\inserttitle\par%
@@ -25,6 +26,7 @@
 	\insertauthor\\%
 	\insertdate%
       \end{center}
+      \strut
     \end{beamercolorbox}
      %\vskip0.2cm%
     %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,#1]{date}
@@ -36,6 +38,62 @@
 % Items
 \setbeamertemplate{items}[square]
 \setbeamertemplate{sections/subsections in toc}[square]
+
+% Blocks
+\newlength{\boretfirst@parskip}
+\setlength{\boretfirst@parskip}{0.5em}
+\setlength{\parskip}{\boretfirst@parskip}
+\newlength{\boretmade@blocksep}
+\newlength{\boretmade@blockadjust}
+\setlength{\boretmade@blocksep}{0.75ex}
+\setlength{\boretmade@blockadjust}{0.25ex}
+\providecommand{\boretmade@strut}{%
+  \vphantom{ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz()}%
+}
+\newcommand{\boretmade@block}[1]{
+  \par\vskip\medskipamount%
+  \setlength{\parskip}{0pt}
+  \ifbeamercolorempty[bg]{block title#1}{%
+    \begin{beamercolorbox}[rightskip=0pt plus 4em,center]{block title#1}}{%
+  {%
+    \begin{beamercolorbox}[
+	    wd=5cm,
+      sep=\boretmade@blocksep\relax,
+      %leftskip=\boretmade@blockadjust,
+      %rightskip=\dimexpr\boretmade@blockadjust plus 4em\relax,
+	rightskip=50pt plus 4em,
+	vmode,
+	center
+    ]{block title#1}%
+  }}%
+      \usebeamerfont*{block title#1}%
+      \boretmade@strut%
+      \hskip 4\boretmade@blockadjust
+      \insertblocktitle%
+      \hskip 4\boretmade@blockadjust
+      \boretmade@strut%
+  \end{beamercolorbox}%
+  \nointerlineskip%
+  \ifbeamercolorempty[bg]{block body#1}{%
+    \begin{beamercolorbox}[vmode]{block body#1}}{
+  \ifbeamercolorempty[bg]{block body}{%
+    \begin{beamercolorbox}[vmode]{block body#1}%
+  }{%
+    \begin{beamercolorbox}[
+	    sep=\boretmade@blocksep,
+	    vmode
+	]{block body#1}%
+    \vspace{-\boretmade@parskip}
+  }}%
+      \usebeamerfont{block body#1}%
+      \setlength{\parskip}{\boretmade@parskip}%
+}
+\setbeamertemplate{block begin}{\boretmade@block{}}
+\setbeamertemplate{block alerted begin}{\boretmade@block{ alerted}}
+\setbeamertemplate{block example begin}{\boretmade@block{ example}}
+\setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
+\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
+\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
 \mode
 <all>
