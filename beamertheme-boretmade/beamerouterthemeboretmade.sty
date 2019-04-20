@@ -1,20 +1,86 @@
 % Frame title
 
-\defbeamertemplate*{frametitle}{boretmade}
-{
-	\vskip.25cm
-	\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+%\defbeamertemplate*{frametitle}{boretmade}
+%{
+	%\vskip.25cm
+	%\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+		%\begin{tikzpicture}
+			%\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			%\fill[mDarkBlue] (0,0) rectangle(\textwidth,1.2);
+			%\ifx\insertframesubtitle\@empty
+				%{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
+			%\else
+				%{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
+				%\node[anchor=west, white, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
+			%\fi
+		%\end{tikzpicture}
+	%\end{beamercolorbox}
+%}
+%\usetikzlibrary{positioning}
+\usepackage{pgfpages}
+\newlength{\boretmade@paperheight}
+\setlength{\boretmade@paperheight}{\pgfphysicalheight}
+\newlength{\boretmade@progressinheadfoot}
+\newlength{\boretmade@progressinheadfoot@linewidth}
+\setlength{\boretmade@progressinheadfoot@linewidth}{0.4pt}
+%\setbeamertemplate{progress bar in head/foot}{
+	%%\nointerlineskip
+	%\begin{beamercolorbox}[wd=2.25ex, ht=5pt]{progress bar in head/foot}
+		%\begin{tikzpicture}
+			%\useasboundingbox(0,0) rectangle(2.25ex,5pt);
+			%\node[anchor=west, mLightBlue] at (0, 2.5 pt){\insertshorttitle};
+			%\@settodim{\wd}{\@tempdima}{\insertshorttitle};
+			%\setlength{\boretmade@progressinheadfoot}{%
+				%\textwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
+			%}%
+			%\fill[bg] (\@tempdima,1.25pt) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
+			%\fill[fg] (\@tempdima,1.25pt) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+		%\end{tikzpicture}%
+	%\end{beamercolorbox}
+%}
+
+%\AtBeginDocument{%
+	%\apptocmd{\appendix}{%
+		%\pgfkeys{%
+			%/boretmade/outer/.cd,
+			%numbering=none,
+			%progressbar=none}
+	%}{}{}
+%}
+
+%%\defbeamertemplate{frame numbering}{fraction}{
+	%%\insertframenumber/\inserttotalframenumber
+%%}
+%\defbeamertemplate{frame footer}{custom}[1]{ #1 }
+%\defbeamertemplate{footline}{plain}{%
+	%\begin{beamercolorbox}[wd=\textwidth, sep=1ex]{footline}%
+		%\usebeamerfont{page number in head/foot}%
+		%\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+		%\hfill%
+		%%\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
+	%\end{beamercolorbox}%
+%}
+
+\defbeamertemplate*{frametitle}{boretmade}{
+	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
 		\begin{tikzpicture}
 			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-			\fill[mDarkBlue] (0,0) rectangle(\textwidth,1.2);
-			\ifx\insertframesubtitle\@empty
-				{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
-			\else
-				{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
-				\node[anchor=west, white, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
+				%\filldraw[fill=mLightBlue] (0,6.7) -- (\textwidth,6.7);
+			\ifx\insertframesubtitle\@empty{
+			\path (.05\textwidth,0.61) node[anchor=west, mLightBlue, font=\Large] {\insertframetitle};}
+			\else{
+				\path	(.05\textwidth,0.81) node[anchor=west, mLightBlue, font=\Large] {\insertframetitle}
+					(.05\textwidth,0.41) node[anchor=west, mLightBlue, font=\large] {\insertframesubtitle};}
 			\fi
-		\end{tikzpicture}
+			\fill[fg] (0,0) rectangle (\textwidth, 0.4pt);
+		\end{tikzpicture}%
 	\end{beamercolorbox}
+	%\vskip \paperheight - 1.75cm
+	%\setbeamertemplate{footline}[plain]
+	%\usebeamertemplate{footline}
+	%\vskip 1,75cm - \paperheight
 }
+
+
 \mode
 <all>

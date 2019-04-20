@@ -1,5 +1,13 @@
 %\mode{presentation}
 % Settings
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamercolorthemeboretmade}[boretmade colors theme]
+\RequirePackage{etoolbox}
+\RequirePackage{keyval}
+\RequirePackage{calc}
+\RequirePackage{pgfopts}
+\RequirePackage{tikz}
+
 \definecolor{mDarkBlue}{HTML}{303366}
 \definecolor{mDarkTeal}{HTML}{23373b}
 \definecolor{mLightBrown}{HTML}{EB811B}
@@ -8,15 +16,48 @@
 \definecolor{mBgBlue}{HTML}{7078FF}
 
 \setbeamercolor*{title page header}{fg=white}
-\setbeamercolor*{author}{fg=white}
-\setbeamercolor*{date}{fg=white}
 
-\setbeamercolor*{item}{fg=orange}
+\setbeamercolor*{title}{fg=mLightBlue}
+\setbeamercolor*{author}{fg=mDarkBlue}
+\setbeamercolor*{date}{fg=mDarkBlue}
 
-\setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
-\setbeamercolor*{block body}{fg=black, bg=mBgBlue}
-
+\setbeamercolor*{item}{fg=mBgBlue}
 \setbeamercolor*{normal text}{fg=mDarkBlue}
+
+\setbeamercolor*{footline}{fg=mLightBlue, bg=white}
+
+\pgfkeys{
+	/boretmade/color/blockcolors/.cd,
+	.is choice,
+	normal/.code={
+		\setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
+		\setbeamercolor*{block body}{fg=black, bg=mBgBlue}
+	},
+	reversed/.code={
+		\setbeamercolor*{block title}{fg=mDarkBlue, bg=mBgBlue}
+		\setbeamercolor*{block body}{fg=black, bg=white}
+	},
+	plain/.code={
+		\setbeamercolor*{block title}{fg=mBgBlue, bg=}
+		\setbeamercolor*{block body}{fg=mDarkBlue, bg=}
+
+	}
+}
+
+%\newcommand{\boretmade@blockcolors}[1][normal]{
+	%\pgfkeys{/boretmade/color/.cd,
+		%block=\beamer@boretmade@blocktheme
+		%%block=#1
+	%}
+%}
+
+\ProcessPgfPackageOptions{/boretmade/color}
+
+%\DeclareOptionBeamer{blocktheme}{\def\beamer@boretmade@color@block{#1}}
+%\ProcessOptionsBeamer
+
 \mode
 <all>
+\endinput
+
 

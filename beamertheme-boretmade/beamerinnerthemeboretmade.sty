@@ -1,48 +1,108 @@
 %\mode{presentation}
 
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerinnerthemeboretmade}[boretmade inner theme]
 \RequirePackage{etoolbox}
 \RequirePackage{keyval}
 \RequirePackage{calc}
+\RequirePackage{pgfopts}
+\RequirePackage{tikz}
+\RequirePackage{l3keys2e}
+\RequirePackage{xparse}
 
-\defbeamertemplate*{title page}{boretmade}[1][]
-{
-\begin{tikzpicture}
-  \useasboundingbox (1,1) rectangle(\paperwidth,\paperheight);
-  \fill[color=brown] (0,2) rectangle (\the\paperwidth,\the\paperheight);
-  \fill[color=orange] (0,0) rectangle(2.95,1.9);
-  \fill[color=blue!50!cyan!80] (3.05,0) rectangle(\the\paperwidth,1.9);
-  \ifnum\thepage>1\relax%
-   \fill[white,opacity=1] (0,0) rectangle(\the\paperwidth,\the\paperheight);
-   \fi
-\end{tikzpicture}
-   \vskip6cm%
-    \begin{beamercolorbox}[wd=12cm,leftskip=3cm,sep=8pt,#1]{title page header}
-      \usebeamerfont{title}\inserttitle\par%
-    \end{beamercolorbox}%
-    \vskip0.75cm%
-    \begin{beamercolorbox}[wd=12cm,leftskip=3cm,#1]{author}
-      \usebeamerfont{author}
-      \begin{center}
-	\insertauthor\\%
-	\insertdate%
-      \end{center}
-      \strut
-    \end{beamercolorbox}
-     %\vskip0.2cm%
-    %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,#1]{date}
-      %\usebeamerfont{author}\insertdate%
+\defbeamertemplate*{title page}{boretmade}[1][]{
+%\begin{tikzpicture}
+  %\useasboundingbox (1,1) rectangle(\paperwidth,\paperheight);
+  %\fill[color=brown] (0,2) rectangle (\the\paperwidth,\the\paperheight);
+  %\fill[color=orange] (0,0) rectangle(2.95,1.9);
+  %\fill[color=blue!50!cyan!80] (3.05,0) rectangle(\the\paperwidth,1.9);
+  %\ifnum\thepage>1\relax%
+   %\fill[white,opacity=1] (0,0) rectangle(\the\paperwidth,\the\paperheight);
+   %\fi
+%\end{tikzpicture}
+   %\vskip6cm%
+    %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,sep=8pt,#1]{title page header}
+      %\usebeamerfont{title}\inserttitle\par%
+    %\end{beamercolorbox}%
+    %\vskip0.75cm%
+    %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,#1]{author}
+      %\usebeamerfont{author}
+      %\begin{center}
+	%\insertauthor\\%
+	%\insertdate%
+      %\end{center}
+      %\strut
     %\end{beamercolorbox}
-  \vfill
+%  \vfill
+  \begin{minipage}[b][\paperheight]{\textwidth}
+    \ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
+    \vfill%
+    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+    \usebeamertemplate*{title separator}
+    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+    \ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
+    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+    \vfill
+    \vspace*{1mm}
+  \end{minipage}
+
+}
+\def\titlepage{%
+  \usebeamertemplate{title page}
+}
+\setbeamertemplate{title graphic}{
+  \vbox to 0pt {
+    \vspace*{2em}
+    \inserttitlegraphic%
+  }%
+  \nointerlineskip%
+}
+\setbeamertemplate{title}{
+  \raggedright%
+  \linespread{1.0}%
+  \inserttitle%
+  \par%
+  \vspace*{0.5em}
+}
+\setbeamertemplate{subtitle}{
+  \raggedright%
+  \insertsubtitle%
+  \par%
+  \vspace*{0.5em}
+}
+\newlength{\boretmade@titleseparator@linewidth}
+\setlength{\boretmade@titleseparator@linewidth}{0.4pt}
+\setbeamertemplate{title separator}{
+  \begin{tikzpicture}
+    \fill[mLightBlue] (0,0) rectangle (\textwidth, \boretmade@titleseparator@linewidth);
+  \end{tikzpicture}%
+  \par%
+}
+\setbeamertemplate{author}{
+  \vspace*{4em}
+  \insertauthor%
+  \par%
+  \vspace*{0.25em}
+}
+\setbeamertemplate{date}{
+  \insertdate%
+  \par%
+}
+\setbeamertemplate{institute}{
+  \vspace*{3mm}
+  \insertinstitute%
+  \par%
 }
 
 % Items
-\setbeamertemplate{items}[square]
+\setbeamertemplate{items}[ball]
 \setbeamertemplate{sections/subsections in toc}[square]
 
 % Blocks
-\newlength{\boretfirst@parskip}
-\setlength{\boretfirst@parskip}{0.5em}
-\setlength{\parskip}{\boretfirst@parskip}
+\newlength{\boretmade@parskip}
+\setlength{\boretmade@parskip}{0.5em}
+\setlength{\parskip}{\boretmade@parskip}
 \newlength{\boretmade@blocksep}
 \newlength{\boretmade@blockadjust}
 \setlength{\boretmade@blocksep}{0.75ex}
@@ -57,34 +117,31 @@
     \begin{beamercolorbox}[rightskip=0pt plus 4em,center]{block title#1}}{%
   {%
     \begin{beamercolorbox}[
-	    wd=5cm,
-      sep=\boretmade@blocksep\relax,
-      %leftskip=\boretmade@blockadjust,
+	    %wd=5cm,
+      %sep=\boretmade@blocksep\relax,
+      %leftskip=4\boretmade@blockadjust,
       %rightskip=\dimexpr\boretmade@blockadjust plus 4em\relax,
-	rightskip=50pt plus 4em,
+	%rightskip=0pt plus 4em,
 	vmode,
 	center
     ]{block title#1}%
   }}%
       \usebeamerfont*{block title#1}%
-      \boretmade@strut%
-      \hskip 4\boretmade@blockadjust
+      %\boretmade@strut%
+      %\hskip 4\boretmade@blockadjust
       \insertblocktitle%
-      \hskip 4\boretmade@blockadjust
+      %\hskip 4\boretmade@blockadjust
       \boretmade@strut%
   \end{beamercolorbox}%
   \nointerlineskip%
   \ifbeamercolorempty[bg]{block body#1}{%
     \begin{beamercolorbox}[vmode]{block body#1}}{
-  \ifbeamercolorempty[bg]{block body}{%
-    \begin{beamercolorbox}[vmode]{block body#1}%
-  }{%
     \begin{beamercolorbox}[
 	    sep=\boretmade@blocksep,
 	    vmode
 	]{block body#1}%
     \vspace{-\boretmade@parskip}
-  }}%
+  }%
       \usebeamerfont{block body#1}%
       \setlength{\parskip}{\boretmade@parskip}%
 }
@@ -94,6 +151,25 @@
 \setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
 \setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
 \setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
+
+% Command for tables definition (requires xparse)
+\NewDocumentCommand{\mRow}{>{\SplitList{;}}m}{
+		\ProcessList{#1}{ \insertcellcontent }
+}
+\newcommand{\insertcellcontent}[1]{#1&}
+\NewDocumentCommand{\mSplitRows}{>{\SplitList{|}}m}{
+	\ProcessList{#1}{ \mRow }
+}
+\newcommand\mTable[5]{
+	\begin{table}[]
+		\rowcolors[\hline]{2}{#2}{#3}
+		\begin{tabular}{#4}%
+			\rowcolor{#1}%
+			\mSplitRows{#5}
+		\end{tabular}
+	\end{table}
+}
+
 
 \mode
 <all>
