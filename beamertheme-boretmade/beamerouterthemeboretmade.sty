@@ -8,11 +8,13 @@
 		\setbeamertemplate{footline}[plain]
 	},
 	infolines/.code={
+		\setbeamercolor{background canvas}{bg=}
+		\vskip0pt plus 1filll
 		\useoutertheme{infolines}
 		\setbeamertemplate{footline}[infolines theme]
 	},
 	miniframes/.code={
-		\useoutertheme{miniframes}
+		\useoutertheme[footline=#1]{miniframes}
 		\setbeamertemplate{footline}[miniframes theme]
 	}
 }
