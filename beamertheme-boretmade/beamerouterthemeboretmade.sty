@@ -63,16 +63,17 @@
 \setlength{\boretmade@progressinheadfoot@linewidth}{0.8pt}
 \setbeamertemplate{progress bar in head/foot}{
 	\vskip0pt plus 1filll
+	\begin{minipage}[b]{\textwidth}
 	\begin{columns}
 
-		\begin{column}{.1\textwidth}
+		\begin{column}{.2\textwidth}
 		\begin{tikzpicture}
-			%\useasboundingbox(0,0) rectangle(2.25ex,7pt);
-			\node[anchor=east, mLightBlue, font=\tiny] at (0, 2.5pt){\insertshorttitle};
+			\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
+			\node[anchor=west, mLightBlue,font=\tiny] at (1, 2.5pt){\insertshorttitle};
 		\end{tikzpicture}%
 		\end{column}
 
-		\begin{column}{.8\textwidth}
+		\begin{column}{.7\textwidth}
 		\begin{tikzpicture}
 			\setlength{\boretmade@progressinheadfoot}{%
 				\textwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
@@ -86,6 +87,7 @@
 			\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
 		\end{column}
 	\end{columns}
+	\end{minipage}
 		%\end{beamercolorbox}
 }
 
