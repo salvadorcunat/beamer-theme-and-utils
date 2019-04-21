@@ -1,3 +1,23 @@
+\pgfkeys{
+	/boretmade/outer/usefootline/.cd,
+	.is choice,
+	none/.code={
+		\setbeamertemplate{footline}[default]
+	},
+	plain/.code={
+		\setbeamertemplate{footline}[plain]
+	},
+	infolines/.code={
+		\useoutertheme{infolines}
+		\setbeamertemplate{footline}[infolines theme]
+	},
+	miniframes/.code={
+		\useoutertheme{miniframes}
+		\setbeamertemplate{footline}[miniframes theme]
+	}
+}
+
+
 % Frame title
 
 %\defbeamertemplate*{frametitle}{boretmade}
@@ -78,6 +98,8 @@
 	\setbeamertemplate{footline}[plain]
 	\usebeamertemplate{footline}                                            
 }
+
+\ProcessPgfPackageOptions{/boretmade/outer}
 
 \mode
 <all>
