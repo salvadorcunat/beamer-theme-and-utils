@@ -13,11 +13,30 @@
 		\useoutertheme{infolines}
 		\setbeamertemplate{footline}[infolines theme]
 	},
-	miniframes/.code={
-		\useoutertheme[footline=#1]{miniframes}
-		\setbeamertemplate{footline}[miniframes theme]
-	}
+	miniframes/.cd,
+		.is choice,
+			empty/.code={
+			\useoutertheme[subsection=false,footline=empty]{miniframes}
+			\setbeamertemplate{footline}[miniframes theme]
+		},
+		authortitle/.code={
+			\useoutertheme[subsection=false,footline=authortitle]{miniframes}
+			\setbeamertemplate{footline}[miniframes theme]
+		}
+
 }
+%\pgfkeys{
+	%/boretmade/outer/usefootline/miniframes/.cd,
+	%.is choice,
+	%empty/.code={
+		%\useoutertheme[subsection=false,footline=empty]{miniframes}
+		%\setbeamertemplate{footline}[miniframes theme]
+	%},
+	%authortitle/.code={
+		%\useoutertheme[subsection=false,footline=authortitle]{miniframes}
+		%\setbeamertemplate{footline}[miniframes theme]
+	%}
+%}
 
 
 % Frame title
