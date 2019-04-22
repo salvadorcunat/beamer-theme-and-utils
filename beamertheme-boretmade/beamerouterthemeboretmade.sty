@@ -81,7 +81,7 @@
 
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
-\setlength{\boretmade@progressinheadfoot@linewidth}{0.8pt}
+\setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
 \setbeamertemplate{progress bar in head/foot}{
 	\vskip0pt plus 1filll
 	\begin{minipage}[b]{\textwidth}
@@ -99,8 +99,8 @@
 			\setlength{\boretmade@progressinheadfoot}{%
 				\textwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
 			}%
-			\filldraw[bg] (0,0.8pt) -- (\textwidth, \boretmade@progressinheadfoot@linewidth);
-			\filldraw[fg] (0,0.8pt) -- (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+			\filldraw[bg] (0,0) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
+			\filldraw[fg] (0,0) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
 		\end{tikzpicture}%
 		\end{column}
 
