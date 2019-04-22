@@ -25,6 +25,12 @@
 		}
 
 }
+\pgfkeys{
+	/boretmade/outer/frametitlelayout/.cd,
+	.is choice,
+	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
+	lines/.code={\setbeamertemplate{frametitle}[lines]}
+}
 %\pgfkeys{
 	%/boretmade/outer/usefootline/miniframes/.cd,
 	%.is choice,
@@ -41,24 +47,23 @@
 
 % Frame title
 
-%\defbeamertemplate*{frametitle}{boretmade}
-%{
-	%\vskip.25cm
-	%\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
-		%\begin{tikzpicture}
-			%\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-			%\fill[mDarkBlue] (0,0) rectangle(\textwidth,1.2);
-			%\ifx\insertframesubtitle\@empty
-				%{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
-			%\else
-				%{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
-				%\node[anchor=west, white, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
-			%\fi
-		%\end{tikzpicture}
-	%\end{beamercolorbox}
-%}
+\defbeamertemplate*{frametitle}{boxes}{
+	\vskip.25cm
+	\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+		\begin{tikzpicture}
+			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			\fill[mDarkBlue] (0,0) rectangle(\textwidth,1.2);
+			\ifx\insertframesubtitle\@empty
+				{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
+			\else
+				{\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
+				\node[anchor=west, white, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
+			\fi
+		\end{tikzpicture}
+	\end{beamercolorbox}
+}
 
-\defbeamertemplate*{frametitle}{boretmade}{
+\defbeamertemplate*{frametitle}{lines}{
 	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
 		\begin{tikzpicture}
 			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
