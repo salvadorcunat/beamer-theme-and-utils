@@ -97,7 +97,7 @@
 		\begin{column}{.7\textwidth}
 		\begin{tikzpicture}
 			\setlength{\boretmade@progressinheadfoot}{%
-				\textwidth * \ratio{\insertframenumber pt}{\inserttotalframenumber pt}%
+				\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
 			}%
 			\filldraw[bg] (0,0) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
 			\filldraw[fg] (0,0) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
