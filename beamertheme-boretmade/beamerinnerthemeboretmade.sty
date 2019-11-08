@@ -9,45 +9,58 @@
 \RequirePackage{tikz}
 \RequirePackage{l3keys2e}
 \RequirePackage{xparse}
+\RequirePackage{tabularx}
+\RequirePackage{tablestyles}
+\RequirePackage{background}
 
-\defbeamertemplate*{title page}{boretmade}[1][]{
-%\begin{tikzpicture}
-  %\useasboundingbox (1,1) rectangle(\paperwidth,\paperheight);
-  %\fill[color=brown] (0,2) rectangle (\the\paperwidth,\the\paperheight);
-  %\fill[color=orange] (0,0) rectangle(2.95,1.9);
-  %\fill[color=blue!50!cyan!80] (3.05,0) rectangle(\the\paperwidth,1.9);
-  %\ifnum\thepage>1\relax%
-   %\fill[white,opacity=1] (0,0) rectangle(\the\paperwidth,\the\paperheight);
-   %\fi
-%\end{tikzpicture}
-   %\vskip6cm%
-    %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,sep=8pt,#1]{title page header}
-      %\usebeamerfont{title}\inserttitle\par%
-    %\end{beamercolorbox}%
-    %\vskip0.75cm%
-    %\begin{beamercolorbox}[wd=12cm,leftskip=3cm,#1]{author}
-      %\usebeamerfont{author}
-      %\begin{center}
-	%\insertauthor\\%
-	%\insertdate%
-      %\end{center}
-      %\strut
-    %\end{beamercolorbox}
-%  \vfill
-  \begin{minipage}[b][\paperheight]{\textwidth}
-    \ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
-    \vfill%
-    \ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
-    \ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
-    \usebeamertemplate*{title separator}
-    \ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
-    \ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
-    \ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
-    \vfill
-    \vspace*{1mm}
-  \end{minipage}
-
+\def\myTitlePageBg{}
+\def\myPagesBg{}
+\newcommand{\mybackground}[1][\myPagesBg]{
+	\backgroundsetup{
+		scale=1,
+		color=black,
+		opacity=1,
+		angle=0,
+		contents={
+		        \expandafter\includegraphics\expandafter[width=\paperwidth,height=\paperheight]{#1} 
+		}
+	}
 }
+
+\pgfkeys{
+	/boretmade/inner/titlepagestyle/.cd,
+	.is choice,
+		none/.code={},
+		centered/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\usebeamercolor[fg]{title page header}
+				\begin{tikzpicture}[scale=1, transform shape]
+					\useasboundingbox(-5,-1.75) rectangle(.25\paperwidth, 1cm);
+					\ifx\inserttitle\@empty\else\node[anchor=center,font=\Huge] at (.13\textwidth, 0.0pt){\inserttitle};
+					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (-120pt, -100pt){\insertauthor};
+					\ifx\insertdate\@empty\else\node[anchor=west] at (-120pt, -120pt){\insertdate};
+				\end{tikzpicture}
+				
+			}
+		},
+		line/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\begin{minipage}[b][\paperheight]{\textwidth}
+					\ifx\inserttitlegraphic\@empty\else\usebeamertemplate*{title graphic}\fi
+					\vfill%
+					\ifx\inserttitle\@empty\else\usebeamertemplate*{title}\fi
+					\ifx\insertsubtitle\@empty\else\usebeamertemplate*{subtitle}\fi
+					\usebeamertemplate*{title separator}
+					\ifx\beamer@shortauthor\@empty\else\usebeamertemplate*{author}\fi
+					\ifx\insertdate\@empty\else\usebeamertemplate*{date}\fi
+					\ifx\insertinstitute\@empty\else\usebeamertemplate*{institute}\fi
+					\vfill
+					\vspace*{1mm}
+				\end{minipage}
+			}
+		}
+}
+
 \def\titlepage{%
   \usebeamertemplate{title page}
 }
@@ -117,20 +130,12 @@
     \begin{beamercolorbox}[rightskip=0pt plus 4em,left]{block title#1}}{%
   {%
     \begin{beamercolorbox}[
-	    %wd=5cm,
-      %sep=\boretmade@blocksep\relax,
-      %leftskip=4\boretmade@blockadjust,
-      %rightskip=\dimexpr\boretmade@blockadjust plus 4em\relax,
-	%rightskip=0pt plus 4em,
 	vmode,
 	center
     ]{block title#1}%
   }}%
       \usebeamerfont*{block title#1}%
-      %\boretmade@strut%
-      %\hskip 4\boretmade@blockadjust
       \insertblocktitle%
-      %\hskip 4\boretmade@blockadjust
       \boretmade@strut%
   \end{beamercolorbox}%
   \nointerlineskip%
@@ -152,24 +157,59 @@
 \setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
 \setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
-% Command for tables definition (requires xparse)
+% For tablestyles
+\setuptablestyle{boret}{
+	\resettablestyle%
+	\centering%
+	\sffamily%
+	\upshape%
+	\tablealtcolored%
+	\setuptablefontsize{head}{\bfseries\footnotesize}%
+	\setuptablefontsize{body}{\scriptsize}%
+	\setuptablecolor{body}{blue!20}%
+	\setuptablecolor{row}{blue!10}%
+	\setuptablecolor{head}{mBgBlue!70}%{cyan!60}%
+	\renewcommand{\thead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tsubhead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tbody}{%
+		\tablefontsize{body}%
+		\ignorespaces
+	}%
+}
+
+% Command for tables definition (requires xparse and tablestyles)
 \NewDocumentCommand{\mRow}{>{\SplitList{;}}m}{
-		\ProcessList{#1}{ \insertcellcontent }
+		\ProcessList{#1}{\insertcellcontent}
 }
-\newcommand{\insertcellcontent}[1]{#1&}
+\newcommand{\insertcellcontent}[1]{\tbody#1&}
 \NewDocumentCommand{\mSplitRows}{>{\SplitList{|}}m}{
-	\ProcessList{#1}{ \mRow }
+	\ProcessList{#1}{\mRow}
 }
-\newcommand\mTable[5]{
+
+\NewDocumentCommand{\mRowHeader}{>{\SplitList{;}}m}{
+		\ProcessList{#1}{\insertheadcontent}
+}
+\newcommand{\insertheadcontent}[1]{\thead#1&}
+
+\newcommand\mTableStyle[4]{% 1- Style, 2- tabular opts 3- Headers 4- Rows
 	\begin{table}[]
-		\rowcolors[\hline]{2}{#2}{#3}
-		\begin{tabular}{#4}%
-			\rowcolor{#1}%
-			\mSplitRows{#5}
+		\tablestyle[#1]
+		\begin{tabular}{#2}%
+			\theadstart
+				\mRowHeader{#3}
+			\theadend
+			\mSplitRows{#4}
+			\tend
 		\end{tabular}
 	\end{table}
 }
 
-
+\ProcessPgfPackageOptions{/boretmade/inner}
 \mode
 <all>

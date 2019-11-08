@@ -2,59 +2,56 @@
 % Settings
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamercolorthemeboretmade}[boretmade colors theme]
-\RequirePackage{etoolbox}
-\RequirePackage{keyval}
-\RequirePackage{calc}
-\RequirePackage{pgfopts}
-\RequirePackage{tikz}
+\@ifpackageloaded{etoolbox}{}{\RequirePackage{etoolbox}}
+\@ifpackageloaded{keyval}{}{\RequirePackage{keyval}}
+\@ifpackageloaded{calc}{}{\RequirePackage{calc}}
+\@ifpackageloaded{pgfopts}{}{\RequirePackage{pgfopts}}
+\@ifpackageloaded{tikz}{}{\RequirePackage{tikz}}
 
 \definecolor{mDarkBlue}{HTML}{303366}
 \definecolor{mDarkTeal}{HTML}{23373b}
+\definecolor{mMedTeal}{HTML}{586d71}
+\definecolor{mLightTeal}{HTML}{b4cbd0}
 \definecolor{mLightBrown}{HTML}{EB811B}
 \definecolor{mLightBlue}{HTML}{1420D6}
 \definecolor{mLightGreen}{HTML}{14B03D}
 \definecolor{mBgBlue}{HTML}{7078FF}
 
-\setbeamercolor*{title page header}{fg=white}
+%\setbeamercolor*{title page header}{fg=white}
+%\setbeamercolor*{title page header}{fg=white!80!green}
+\setbeamercolor*{title page header}{fg=mLightTeal, bg=}
 
 \setbeamercolor*{title}{fg=mLightBlue}
 \setbeamercolor*{author}{fg=mDarkBlue}
 \setbeamercolor*{date}{fg=mDarkBlue}
 
-\setbeamercolor*{item}{fg=mBgBlue}
+\setbeamercolor*{item}{fg=mBgBlue, bg=}
 \setbeamercolor*{normal text}{fg=mDarkBlue}
 
-\setbeamercolor*{footline}{fg=mLightBlue, bg=white}
+%\setbeamercolor*{footline}{fg=mBgBlue, bg=white}
+%\setbeamercolor*{footline}{fg=white!80!green, bg=white!50!black}
+%\setbeamercolor*{footline}{fg=mLightTeal, bg=white!50!black}
 
 \pgfkeys{
 	/boretmade/color/blockcolors/.cd,
 	.is choice,
 	normal/.code={
 		\setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
-		\setbeamercolor*{block body}{fg=black, bg=mBgBlue}
+		\setbeamercolor*{block body}{fg=black, bg=mBgBlue!60!white}
 	},
 	reversed/.code={
 		\setbeamercolor*{block title}{fg=mDarkBlue, bg=mBgBlue}
 		\setbeamercolor*{block body}{fg=black, bg=white}
 	},
 	plain/.code={
-		\setbeamercolor*{block title}{fg=mBgBlue, bg=}
+		\setbeamercolor*{block title}{fg=mDarkTeal, bg=}
 		\setbeamercolor*{block body}{fg=mDarkBlue, bg=}
+		%\setbeamercolor*{block body}{fg=mMedTeal, bg=}
 
 	}
 }
 
-%\newcommand{\boretmade@blockcolors}[1][normal]{
-	%\pgfkeys{/boretmade/color/.cd,
-		%block=\beamer@boretmade@blocktheme
-		%%block=#1
-	%}
-%}
-
 \ProcessPgfPackageOptions{/boretmade/color}
-
-%\DeclareOptionBeamer{blocktheme}{\def\beamer@boretmade@color@block{#1}}
-%\ProcessOptionsBeamer
 
 \mode
 <all>

@@ -7,6 +7,12 @@
 	plain/.code={
 		\setbeamertemplate{footline}[plain]
 	},
+	reversed/.code={
+		\setbeamertemplate{footline}[reversed]
+	},
+	clearbg/.code={
+		\setbeamertemplate{footline}[clearbg]
+	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
 		\vskip0pt plus 1filll
@@ -29,7 +35,10 @@
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
 	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
-	lines/.code={\setbeamertemplate{frametitle}[lines]}
+	lines/.code={\setbeamertemplate{frametitle}[lines]},
+	reversed/.code={
+		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
+		\setbeamertemplate{frametitle}[reversed]}
 }
 %\pgfkeys{
 	%/boretmade/outer/usefootline/miniframes/.cd,
@@ -79,6 +88,20 @@
 	\end{beamercolorbox}
 }
 
+\defbeamertemplate*{frametitle}{reversed}{
+	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
+		\begin{tikzpicture}
+			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			\ifx\insertframesubtitle\@empty{
+			\path (.05\textwidth,0.61) node[anchor=west, font=\Large] {\insertframetitle};}
+			\else{
+				\path	(.05\textwidth,0.81) node[anchor=west, font=\Large] {\insertframetitle}
+					(.05\textwidth,0.41) node[anchor=west, font=\large] {\insertframesubtitle};}
+			\fi
+		\end{tikzpicture}%
+	\end{beamercolorbox}
+}
+
 \defbeamertemplate{frame numbering}{fraction}{
 	\usebeamerfont{\tiny}
 	\insertframenumber/\inserttotalframenumber
@@ -95,7 +118,7 @@
 		\begin{column}{.2\textwidth}
 		\begin{tikzpicture}
 			\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
-			\node[anchor=west, mLightBlue,font=\tiny] at (1, 2.5pt){\insertshorttitle};
+			\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
 		\end{tikzpicture}%
 		\end{column}
 
@@ -119,13 +142,29 @@
 
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
-		\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+}
+\defbeamertemplate{footline}{reversed}{%
+	\setbeamercolor*{footline}{fg=white, bg=mBgBlue}
+	\usebeamercolor{footline}
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+}
+\defbeamertemplate{footline}{clearbg}{%
+	\setbeamercolor*{footline}{bg=white, fg=mDarkBlue}
+	\usebeamercolor{footline}
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 
 \newcommand\boretmade@placefootline{
 	\setbeamertemplate{footline}[plain]
 	\usebeamertemplate{footline}                                            
 }
+
+
+% Bibliography without brackets.  Call \nbcite{my stuff}
+\newif\ifnobrackets
+\renewcommand\@cite[2]{\ifnobrackets\else[\fi{\textsuperscript{#1}\if@tempswa , #2\fi}\ifnobrackets\else]\fi\nobracketsfalse}
+\newcommand\nbcite{\nobracketstrue\cite}
 
 \ProcessPgfPackageOptions{/boretmade/outer}
 
