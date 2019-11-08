@@ -107,6 +107,7 @@
 	\insertframenumber/\inserttotalframenumber
 }
 
+\def\Logo{}
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
@@ -132,9 +133,18 @@
 		\end{tikzpicture}%
 		\end{column}
 
-		\begin{column}{.1\textwidth}
-			\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
-		\end{column}
+		\ifx\Logo\@empty
+			\begin{column}{.1\textwidth}
+				\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
+			\end{column}
+		\else
+			\begin{column}{.1\textwidth}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east] at (1, 0.5){\includegraphics[height=1.0cm]{\Logo}}
+				\end{tikzpicture}
+			\end{column}
+		\fi
+
 	\end{columns}
 	\end{minipage}
 		%\end{beamercolorbox}
