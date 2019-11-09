@@ -1,3 +1,5 @@
+\usepackage{xargs}
+
 \pgfkeys{
 	/boretmade/outer/usefootline/.cd,
 	.is choice,
@@ -107,7 +109,11 @@
 	\insertframenumber/\inserttotalframenumber
 }
 
-\def\Logo{}
+\newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
+	\def\flLogo{#1}
+	\def\logoposX{#2}
+	\def\logoposY{#3}
+}
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
@@ -133,18 +139,15 @@
 		\end{tikzpicture}%
 		\end{column}
 
-		\ifx\Logo\@empty
-			\begin{column}{.1\textwidth}
+		\begin{column}{.1\textwidth}
+			\ifx\flLogo\@empty
 				\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
-			\end{column}
-		\else
-			\begin{column}{.1\textwidth}
+			\else
 				\begin{tikzpicture}[overlay]
-					\node[anchor=east] at (1, 0.5){\includegraphics[height=1.0cm]{\Logo}}
+					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
 				\end{tikzpicture}
-			\end{column}
-		\fi
-
+			\fi
+		\end{column}
 	\end{columns}
 	\end{minipage}
 		%\end{beamercolorbox}
