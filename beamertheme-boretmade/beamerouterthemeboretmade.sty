@@ -108,6 +108,13 @@
 	\usebeamerfont{\tiny}
 	\insertframenumber/\inserttotalframenumber
 }
+
+% Footline definition and macros
+% Footline will be used with style  defined in header or none, unless we call
+%    (e.g.)    \logoinfootline{SVR_Fndo_Blanco}[1][0.5]
+% which define a logo for the footline and optionally its position on the right
+% side of the footline.
+
 \def\flLogo{}
 \newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
 	\def\flLogo{#1}
