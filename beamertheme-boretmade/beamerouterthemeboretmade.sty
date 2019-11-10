@@ -137,10 +137,29 @@
 	\begin{minipage}[b]{\textwidth}
 	\begin{columns}
 		\begin{column}{.2\textwidth}
-		\begin{tikzpicture}
-			\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
-			\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
-		\end{tikzpicture}%
+			\ifbool{boolNavSym}{
+				\ifdefstring{\flNavSym}{left}{
+					\setbeamertemplate{navigation symbols}{}
+					\begin{tikzpicture}[overlay]
+						\node[anchor=west] at (\navposX, \navposY){
+							\setbeamertemplate{navigation symbols}[horizontal]{
+							\insertsectionnavigationsymbol
+							\insertbackfindforwardnavigationsymbol
+							}
+						}
+					\end{tikzpicture}
+				}{
+					\begin{tikzpicture}
+						\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
+						\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
+					\end{tikzpicture}%
+				}
+			}{
+				\begin{tikzpicture}
+					\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
+					\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
+				\end{tikzpicture}%
+			}
 		\end{column}
 
 		\begin{column}{.7\textwidth}
@@ -169,15 +188,17 @@
 				\end{tikzpicture}
 			}{}
 			\ifbool{boolNavSym}{
-				\setbeamertemplate{navigation symbols}{}
-				\begin{tikzpicture}[overlay]
-					\node[anchor=east] at (\navposX, \navposY){
+				\ifdefstring{\flNavSym}{right}{
+					\setbeamertemplate{navigation symbols}{}
+					\begin{tikzpicture}[overlay]
+						\node[anchor=east] at (\navposX, \navposY){
 							\setbeamertemplate{navigation symbols}[horizontal]{
 								\insertsectionnavigationsymbol
 								\insertbackfindforwardnavigationsymbol
 							}
-					}
-				\end{tikzpicture}
+						}	
+					\end{tikzpicture}
+				}{}
 			}{}
 		\end{column}
 	\end{columns}
