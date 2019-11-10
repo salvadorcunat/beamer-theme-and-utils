@@ -102,10 +102,9 @@
 	\end{beamercolorbox}
 }
 
-%\defbeamertemplate{frame numbering}{fraction}{
-	%\usebeamerfont{\tiny}
-	%\insertframenumber/\inserttotalframenumber
-%}
+\setbeamerfont*{page number in head/foot}{
+	size=\tiny, family=\sffamily
+}
 
 % Footline definition and macros
 % Footline will be used with style  defined in header or none, unless we call
@@ -140,23 +139,16 @@
 	\begin{minipage}[b]{\textwidth}
 	\begin{columns}
 		\begin{column}{.2\textwidth}
-			\ifbool{boolNavSym}{
-				\ifdefstring{\flNavSym}{left}{
-					\setbeamertemplate{navigation symbols}{}
-					\begin{tikzpicture}[overlay]
-						\node[anchor=west] at (\navposX, \navposY){
-							\setbeamertemplate{navigation symbols}[horizontal]{
-							\insertsectionnavigationsymbol
-							\insertbackfindforwardnavigationsymbol
-							}
+			\ifdefstring{\flNavSym}{left}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=west] at (\navposX, \navposY){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+						\insertsectionnavigationsymbol
+						\insertbackfindforwardnavigationsymbol
 						}
-					\end{tikzpicture}
-				}{
-					\begin{tikzpicture}
-						\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
-						\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
-					\end{tikzpicture}%
-				}
+					}
+				\end{tikzpicture}
 			}{
 				\begin{tikzpicture}
 					\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
@@ -179,29 +171,27 @@
 			\ifboolexpr{bool{boolLogo} or bool{boolNavSym}}{
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east, font=\tiny] at (-0.5, 0.1){
-						\usebeamertemplate{frame numbering}{\insertframenumber}
+						\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
 					}
 				\end{tikzpicture}
 				}{
-				\usebeamertemplate{frame numbering}{\insertframenumber/\inserttotalframenumber}
+				\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
 				}
 			\ifbool{boolLogo}{
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
 				\end{tikzpicture}
 			}{}
-			\ifbool{boolNavSym}{
-				\ifdefstring{\flNavSym}{right}{
-					\setbeamertemplate{navigation symbols}{}
-					\begin{tikzpicture}[overlay]
-						\node[anchor=east] at (\navposX, \navposY){
-							\setbeamertemplate{navigation symbols}[horizontal]{
-								\insertsectionnavigationsymbol
-								\insertbackfindforwardnavigationsymbol
-							}
-						}	
-					\end{tikzpicture}
-				}{}
+			\ifdefstring{\flNavSym}{right}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east] at (\navposX, \navposY){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+							\insertsectionnavigationsymbol
+							\insertbackfindforwardnavigationsymbol
+						}
+					}	
+				\end{tikzpicture}
 			}{}
 		\end{column}
 	\end{columns}
