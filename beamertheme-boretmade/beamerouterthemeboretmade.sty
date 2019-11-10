@@ -17,13 +17,24 @@
 	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
+		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
 		\vskip0pt plus 1filll
 		\useoutertheme{infolines}
 		\setbeamertemplate{footline}[infolines theme]
 	},
+	split/.code={
+		\useoutertheme{split}
+		\setbeamertemplate{footline}[split theme]
+		\setbeamertemplate{headline}[default]
+	},
+	%sidebar/.code={
+		%\useoutertheme[right]{sidebar}
+		%\setbeamersize{sidebar width right=.10\paperwidth}
+		%\setbeamertemplate{sidebar right}[sidebar theme]
+	%},
 	miniframes/.cd,
 		.is choice,
-			empty/.code={
+		empty/.code={
 			\useoutertheme[subsection=false,footline=empty]{miniframes}
 			\setbeamertemplate{footline}[miniframes theme]
 		},
@@ -42,19 +53,6 @@
 		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
 		\setbeamertemplate{frametitle}[reversed]}
 }
-%\pgfkeys{
-	%/boretmade/outer/usefootline/miniframes/.cd,
-	%.is choice,
-	%empty/.code={
-		%\useoutertheme[subsection=false,footline=empty]{miniframes}
-		%\setbeamertemplate{footline}[miniframes theme]
-	%},
-	%authortitle/.code={
-		%\useoutertheme[subsection=false,footline=authortitle]{miniframes}
-		%\setbeamertemplate{footline}[miniframes theme]
-	%}
-%}
-
 
 % Frame title
 
@@ -116,10 +114,18 @@
 % side of the footline.
 
 \def\flLogo{}
+\def\flNavSym{}
 \newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
+	\def\flNavSym{}
 	\def\flLogo{#1}
 	\def\logoposX{#2}
 	\def\logoposY{#3}
+}
+\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
+	\def\flLogo{}
+	\def\flNavSym{#1}
+	\def\navposX{#2}
+	\def\navposY{#3}
 }
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
@@ -148,7 +154,23 @@
 
 		\begin{column}{.1\textwidth}
 			\ifx\flLogo\@empty
-				\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
+				\ifx\flNavSym\@empty
+					\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
+				\else
+					\setbeamertemplate{navigation symbols}{}
+					%\setbeamertemplate{navigation symbols}[horizontal]{
+						%\insertsectionnavigationsymbol
+						%\insertbackfindforwardnavigationsymbol
+					%}
+					\begin{tikzpicture}[overlay]
+						\node[anchor=east] at (\navposX, \navposY){
+								\setbeamertemplate{navigation symbols}[horizontal]{
+									\insertsectionnavigationsymbol
+									\insertbackfindforwardnavigationsymbol
+								}
+						}
+					\end{tikzpicture}
+				\fi
 			\else
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
