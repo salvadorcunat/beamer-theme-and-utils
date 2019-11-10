@@ -114,15 +114,17 @@
 % side of the footline.
 
 \def\flLogo{}
+\providebool{boolLogo}
 \def\flNavSym{}
+\providebool{boolNavSym}
 \newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
-	%\def\flNavSym{}
+	\booltrue{boolLogo}
 	\def\flLogo{#1}
 	\def\logoposX{#2}
 	\def\logoposY{#3}
 }
 \newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
-	%\def\flLogo{}
+	\booltrue{boolNavSym}
 	\def\flNavSym{#1}
 	\def\navposX{#2}
 	\def\navposY{#3}
@@ -134,7 +136,6 @@
 	\vskip0pt plus 1filll
 	\begin{minipage}[b]{\textwidth}
 	\begin{columns}
-
 		\begin{column}{.2\textwidth}
 		\begin{tikzpicture}
 			\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
@@ -153,35 +154,31 @@
 		\end{column}
 
 		\begin{column}{.1\textwidth}
-			\ifx\flLogo\@empty
-				\ifx\flNavSym\@empty
-					\usebeamertemplate{frame numbering}{\insertframenumber/\inserttotalframenumber}
-				\else
-					\begin{tikzpicture}[overlay]
-						\node[anchor=east, font=\tiny] at (-0.3, 0.1){
-							\usebeamertemplate{frame numbering}{\insertframenumber}           %/\inserttotalframenumber}
-						}
-					\end{tikzpicture}
-					\setbeamertemplate{navigation symbols}{}
-					\begin{tikzpicture}[overlay]
-						\node[anchor=east] at (\navposX, \navposY){
-								\setbeamertemplate{navigation symbols}[horizontal]{
-									\insertsectionnavigationsymbol
-									\insertbackfindforwardnavigationsymbol
-								}
-						}
-					\end{tikzpicture}
-				\fi
-			\else
+			\ifboolexpr{bool{boolLogo} or bool{boolNavSym}}{
 				\begin{tikzpicture}[overlay]
-					\node[anchor=east, font=\tiny] at (-0.3, 0.1){
-						\usebeamertemplate{frame numbering}{\insertframenumber}           %/\inserttotalframenumber}
+					\node[anchor=east, font=\tiny] at (-0.5, 0.1){
+						\usebeamertemplate{frame numbering}{\insertframenumber}
 					}
 				\end{tikzpicture}
+				}{
+				\usebeamertemplate{frame numbering}{\insertframenumber/\inserttotalframenumber}
+				}
+			\ifbool{boolLogo}{
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
 				\end{tikzpicture}
-			\fi
+			}{}
+			\ifbool{boolNavSym}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east] at (\navposX, \navposY){
+							\setbeamertemplate{navigation symbols}[horizontal]{
+								\insertsectionnavigationsymbol
+								\insertbackfindforwardnavigationsymbol
+							}
+					}
+				\end{tikzpicture}
+			}{}
 		\end{column}
 	\end{columns}
 	\end{minipage}
