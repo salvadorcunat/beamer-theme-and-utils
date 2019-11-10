@@ -102,10 +102,10 @@
 	\end{beamercolorbox}
 }
 
-\defbeamertemplate{frame numbering}{fraction}{
-	\usebeamerfont{\tiny}
-	\insertframenumber/\inserttotalframenumber
-}
+%\defbeamertemplate{frame numbering}{fraction}{
+	%\usebeamerfont{\tiny}
+	%\insertframenumber/\inserttotalframenumber
+%}
 
 % Footline definition and macros
 % Footline will be used with style  defined in header or none, unless we call
@@ -116,13 +116,13 @@
 \def\flLogo{}
 \def\flNavSym{}
 \newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
-	\def\flNavSym{}
+	%\def\flNavSym{}
 	\def\flLogo{#1}
 	\def\logoposX{#2}
 	\def\logoposY{#3}
 }
 \newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
-	\def\flLogo{}
+	%\def\flLogo{}
 	\def\flNavSym{#1}
 	\def\navposX{#2}
 	\def\navposY{#3}
@@ -155,13 +155,14 @@
 		\begin{column}{.1\textwidth}
 			\ifx\flLogo\@empty
 				\ifx\flNavSym\@empty
-					\usebeamertemplate*{frame numbering}{\insertframenumber/\inserttotalframenumber}
+					\usebeamertemplate{frame numbering}{\insertframenumber/\inserttotalframenumber}
 				\else
+					\begin{tikzpicture}[overlay]
+						\node[anchor=east, font=\tiny] at (-0.3, 0.1){
+							\usebeamertemplate{frame numbering}{\insertframenumber}           %/\inserttotalframenumber}
+						}
+					\end{tikzpicture}
 					\setbeamertemplate{navigation symbols}{}
-					%\setbeamertemplate{navigation symbols}[horizontal]{
-						%\insertsectionnavigationsymbol
-						%\insertbackfindforwardnavigationsymbol
-					%}
 					\begin{tikzpicture}[overlay]
 						\node[anchor=east] at (\navposX, \navposY){
 								\setbeamertemplate{navigation symbols}[horizontal]{
@@ -172,6 +173,11 @@
 					\end{tikzpicture}
 				\fi
 			\else
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east, font=\tiny] at (-0.3, 0.1){
+						\usebeamertemplate{frame numbering}{\insertframenumber}           %/\inserttotalframenumber}
+					}
+				\end{tikzpicture}
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
 				\end{tikzpicture}
