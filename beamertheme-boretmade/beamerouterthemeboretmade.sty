@@ -118,7 +118,6 @@
 \def\flLogo{}
 \providebool{boolLogo}
 \def\flNavSym{}
-\providebool{boolNavSym}
 \newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
 	\booltrue{boolLogo}
 	\def\flLogo{#1}
@@ -126,7 +125,6 @@
 	\def\logoposY{#3}
 }
 \newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
-	\booltrue{boolNavSym}
 	\def\flNavSym{#1}
 	\def\navposX{#2}
 	\def\navposY{#3}
@@ -168,7 +166,7 @@
 		\end{column}
 
 		\begin{column}{.1\textwidth}
-			\ifboolexpr{bool{boolLogo} or bool{boolNavSym}}{
+			\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east, font=\tiny] at (-0.5, 0.1){
 						\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
