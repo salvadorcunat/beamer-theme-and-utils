@@ -33,22 +33,22 @@
 %\setbeamercolor*{footline}{fg=mLightTeal, bg=white!50!black}
 
 \pgfkeys{
-	/boretmade/color/blockcolors/.cd,
-	.is choice,
-	normal/.code={
-		\setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
-		\setbeamercolor*{block body}{fg=black, bg=mBgBlue!60!white}
-	},
-	reversed/.code={
-		\setbeamercolor*{block title}{fg=mDarkBlue, bg=mBgBlue}
-		\setbeamercolor*{block body}{fg=black, bg=white}
-	},
-	plain/.code={
-		\setbeamercolor*{block title}{fg=mDarkTeal, bg=}
-		\setbeamercolor*{block body}{fg=mDarkBlue, bg=}
-		%\setbeamercolor*{block body}{fg=mMedTeal, bg=}
+  /boretmade/color/blockcolors/.cd,
+  .is choice,
+  normal/.code={
+    \setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
+    \setbeamercolor*{block body}{fg=black, bg=mBgBlue!60!white}
+  },
+  reversed/.code={
+    \setbeamercolor*{block title}{fg=mDarkBlue, bg=mBgBlue}
+    \setbeamercolor*{block body}{fg=black, bg=white}
+  },
+  plain/.code={
+    \setbeamercolor*{block title}{fg=mDarkTeal, bg=}
+    \setbeamercolor*{block body}{fg=mDarkBlue, bg=}
+    %\setbeamercolor*{block body}{fg=mMedTeal, bg=}
 
-	}
+  }
 }
 
 \ProcessPgfPackageOptions{/boretmade/color}
