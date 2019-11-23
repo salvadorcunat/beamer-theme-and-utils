@@ -150,31 +150,36 @@
       }{
         \begin{tikzpicture}
           \useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
-          \node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
+	  \node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsection};
         \end{tikzpicture}%
       }
     \end{column}
 
-    \begin{column}{.7\textwidth}
-    \begin{tikzpicture}
+    \begin{column}{.6\textwidth}
+    \begin{tikzpicture}[rounded corners=2pt, very thin]
       \setlength{\boretmade@progressinheadfoot}{%
         \textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
       }%
-      \filldraw[bg] (0,0) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
-      \filldraw[fg] (0,0) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+      \shade[top color=pbdark!50!pbclear,bottom color=pbdark!50!pbclear,middle color=pbclear!70!pbdark]
+        (0pt, 0pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
+
+      \shade[draw=pbdark,top color=pbdark!80!pbclear,bottom color=pbdark!80!pbclear,middle color=pbclear] %
+        (0pt, 0pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+      %\filldraw[bg] (0,0) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
+      %\filldraw[fg] (0,0) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
     \end{tikzpicture}%
     \end{column}
 
-    \begin{column}{.1\textwidth}
-      \ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
+    \begin{column}{.2\textwidth}
         \begin{tikzpicture}[overlay]
-          \node[anchor=east, font=\tiny] at (-0.5, 0.1){
-            \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
-          }
+          \node[anchor=east, font=\tiny] at (0, 0.1){
+      	    \ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
+              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
+            }{
+              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
+            }
+	  }
         \end{tikzpicture}
-        }{
-        \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
-        }
       \ifbool{boolLogo}{
         \begin{tikzpicture}[overlay]
           \node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
