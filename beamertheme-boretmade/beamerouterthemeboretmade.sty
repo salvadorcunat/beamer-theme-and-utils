@@ -181,11 +181,11 @@
 
     \begin{column}{.2\textwidth}
         \begin{tikzpicture}[overlay]
-          \node[anchor=east, font=\tiny] at (0, 0.1){
+          \node[anchor=east, font=\tiny] at (0.5, 0.1){
       	    \ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
-              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
-            }{
               \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
+            }{
+              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
             }
 	  }
         \end{tikzpicture}
