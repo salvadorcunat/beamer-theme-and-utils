@@ -28,11 +28,18 @@
     \setbeamertemplate{footline}[split theme]
     \setbeamertemplate{headline}[default]
   },
-  %sidebar/.code={
-    %\useoutertheme[right]{sidebar}
-    %\setbeamersize{sidebar width right=.10\paperwidth}
-    %\setbeamertemplate{sidebar right}[sidebar theme]
-  %},
+  sidebar/.code={
+		\useoutertheme[right, height=0, totheight=.60\paperheight]{boretsidebar}
+		\setbeamersize{sidebar width right=.10\paperwidth}
+		\setbeamertemplate{sidebar right}[sidebar theme]
+  },
+	sdbWmnf/.code={
+		\usecolortheme{sidebartab}
+		%\useoutertheme[toth=.60\paperheight]{boretsidebarwithminiframes}
+		\useoutertheme{boretsidebarwithminiframes}
+		\setbeamersize{sidebar width right=.10\paperwidth}
+		\setbeamertemplate{sidebar right}[sidebar with miniframes]
+	},
   miniframes/.cd,
     .is choice,
     empty/.code={
