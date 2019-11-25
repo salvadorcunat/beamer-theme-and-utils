@@ -29,12 +29,13 @@
     \setbeamertemplate{footline}[split theme]
     \setbeamertemplate{headline}[default]
   },
-  sidebar/.code={
-		\useoutertheme[right, height=0, totheight=#1]{boretsidebar}
-		\setbeamersize{sidebar width right=.10\paperwidth}
-		\setbeamertemplate{sidebar right}[sidebar theme]
+	sidebar/.code n args={4}{
+		% 1=right/left  2=height  3=width  4=totalheight
+		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
+		\setbeamersize{sidebar width #1=#3}
+		\setbeamertemplate{sidebar #1}[sidebar theme]
   },
-	sdbWmnf/.code={
+	sdbWmnf/.code ={
 		\usecolortheme{sidebartab}
 		%\useoutertheme[toth=.60\paperheight]{boretsidebarwithminiframes}
 		\useoutertheme{boretsidebarwithminiframes}
