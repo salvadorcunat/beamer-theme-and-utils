@@ -1,15 +1,20 @@
 %\mode{presentation}
 
 \DeclareOptionBeamer{blockcolors}{\PassOptionsToPackage{blockcolors=#1}{beamercolorthemeboretmade}}
+\DeclareOptionBeamer{tone}{\PassOptionsToPackage{tone=#1}{beamercolorthemeboretmade}}
 \DeclareOptionBeamer{usefootline}{\PassOptionsToPackage{usefootline=#1}{beamerouterthemeboretmade}}
-\DeclareOptionBeamer{sidebaropts}{\PassOptionsToPackage{usefootline/sidebar=#1}{beamerouterthemeboretmade}}
+\DeclareOptionBeamer{sidebarplain}{\PassOptionsToPackage{sidebar/plain=#1}{beamerouterthemeboretmade}}
+\DeclareOptionBeamer{sidebarmnf}{\PassOptionsToPackage{sidebar/miniframes=#1}{beamerouterthemeboretmade}}
+%\DeclareOptionBeamer{sidebaropts}{\PassOptionsToPackage{usefootline/sidebar=#1}{beamerouterthemeboretmade}}
+%\DeclareOptionBeamer{sdbWmnf}{\PassOptionsToPackage{usefootline/sdbWmnf=#1}{beamerouterthemeboretmade}}
 \DeclareOptionBeamer{miniframes}{\PassOptionsToPackage{usefootline/miniframes=#1}{beamerouterthemeboretmade}}
 \DeclareOptionBeamer{frametitlelayout}{\PassOptionsToPackage{frametitlelayout=#1}{beamerouterthemeboretmade}}
+%\DeclareOptionBeamer{frametitlelayout}{\PassOptionsToPackage{frametitlelayout=#1}{beamerouterthemeboretmade}}
 \DeclareOptionBeamer{titlepagestyle}{\PassOptionsToPackage{titlepagestyle=#1}{beamerinnerthemeboretmade}}
 \ProcessOptionsBeamer
 
 \usecolortheme{boretmade}
-\usefonttheme{boretfirst}
+\usefonttheme{boretmade}
 \useinnertheme{boretmade}
 \useoutertheme{boretmade}
 

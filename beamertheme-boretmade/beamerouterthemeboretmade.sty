@@ -29,19 +29,6 @@
     \setbeamertemplate{footline}[split theme]
     \setbeamertemplate{headline}[default]
   },
-	sidebar/.code n args={4}{
-		% 1=right/left  2=height  3=width  4=totalheight
-		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
-		\setbeamersize{sidebar width #1=#3}
-		\setbeamertemplate{sidebar #1}[sidebar theme]
-  },
-	sdbWmnf/.code ={
-		\usecolortheme{sidebartab}
-		%\useoutertheme[toth=.60\paperheight]{boretsidebarwithminiframes}
-		\useoutertheme{boretsidebarwithminiframes}
-		\setbeamersize{sidebar width right=.10\paperwidth}
-		\setbeamertemplate{sidebar right}[sidebar with miniframes]
-	},
   miniframes/.cd,
     .is choice,
     empty/.code={
@@ -54,6 +41,25 @@
     }
 
 }
+
+\pgfkeys{
+	/boretmade/outer/sidebar/.cd,
+	.is choice,
+	plain/.code n args={4}{
+		% 1=right/left  2=height  3=width  4=totalheight
+		%\usecolortheme{sidebartab}
+		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
+		\setbeamersize{sidebar width #1=#3}
+		\setbeamertemplate{sidebar #1}[sidebar theme]
+  },
+	miniframes/.code n args={3}{
+		%\usecolortheme{sidebartab}
+		\useoutertheme[toth=#3\paperheight]{boretsidebarwithminiframes}
+		\setbeamersize{sidebar width #1=#2}
+		\setbeamertemplate{sidebar #1}[sidebar with miniframes]
+	}
+}
+
 \pgfkeys{
   /boretmade/outer/frametitlelayout/.cd,
   .is choice,
@@ -71,12 +77,12 @@
   \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
     \begin{tikzpicture}
       \useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-      \fill[mDarkBlue] (0,0) rectangle(\textwidth,1.2);
+      \fill[\frametitlebg] (0,0) rectangle(\textwidth,1.2);
       \ifx\insertframesubtitle\@empty
-        {\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
+        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
       \else
-        {\node[anchor=west, white, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
-        \node[anchor=west, white, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
+        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
+        \node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
       \fi
     \end{tikzpicture}
   \end{beamercolorbox}
@@ -88,12 +94,12 @@
       \useasboundingbox(0.0) rectangle(\paperwidth,1.2);
         %\filldraw[fill=mLightBlue] (0,6.7) -- (\textwidth,6.7);
       \ifx\insertframesubtitle\@empty{
-      \path (.05\textwidth,0.61) node[anchor=west, mLightBlue, font=\Large] {\insertframetitle};}
+      \path (.05\textwidth,0.61) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
       \else{
-        \path  (.05\textwidth,0.81) node[anchor=west, mLightBlue, font=\Large] {\insertframetitle}
-          (.05\textwidth,0.41) node[anchor=west, mLightBlue, font=\large] {\insertframesubtitle};}
+        \path  (.05\textwidth,0.81) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
+          (.05\textwidth,0.41) node[anchor=west, \midtone, font=\large] {\insertframesubtitle};}
       \fi
-      \fill[fg] (0,0) rectangle (\textwidth, 0.4pt);
+      \fill[\lighttone] (0,0) rectangle (\textwidth, 0.4pt);
     \end{tikzpicture}%
   \end{beamercolorbox}
 }
@@ -170,13 +176,10 @@
       \setlength{\boretmade@progressinheadfoot}{%
         \textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
       }%
-      \shade[top color=pbdark!50!pbclear,bottom color=pbdark!50!pbclear,middle color=pbclear!70!pbdark]
+      \shade[top color=topbg,bottom color=topbg,middle color=midbg]
         (0pt, 0pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
-
-      \shade[draw=pbdark,top color=pbdark!80!pbclear,bottom color=pbdark!80!pbclear,middle color=pbclear] %
+      \shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
         (0pt, 0pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
-      %\filldraw[bg] (0,0) rectangle (\textwidth, \boretmade@progressinheadfoot@linewidth);
-      %\filldraw[fg] (0,0) rectangle (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
     \end{tikzpicture}%
     \end{column}
 
@@ -216,28 +219,21 @@
   \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 \defbeamertemplate{footline}{reversed}{%
-  \setbeamercolor*{footline}{fg=mLightBlue, bg=mBgBlue}
-  \colorlet{pbclear}{mDarkBlue}
-  \colorlet{pbdark}{mBgblue}
-  \color{mBgBlue}
+	\colorlet{topbg}{\darktone!50!black}
+	\colorlet{midbg}{\midtone!50!black}
+	\colorlet{topfg}{\midtone!60!black}
+	\colorlet{midfg}{\lighttone!90!white}
+  \color{\midtone}
   \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 \defbeamertemplate{footline}{clearbg}{%
-  \colorlet{pbclear}{white!80!black}
-  \colorlet{pbdark}{mDarkBlue}
-  \color{mBgBlue}
+	\colorlet{topbg}{\darktone!40!white}
+	\colorlet{midbg}{\midtone!40!white}
+	\colorlet{topfg}{\midtone!70!black}
+	\colorlet{midfg}{\lighttone!90!black}
+  \color{\midtone}
   \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
-%\setbeamertemplate{sidebar right}{
-	%\ifbool{boolLogo}{
-		%\logo{\includegraphics[height=1.5cm]{\flLogo}}
-	%}
-	%\wlog{The logo is --> \flLogo}
-
-%}
-%\defbeamertemplate{sidebar right}{boret}{
-	%\usebeamertemplate{sidebar right}[sidebar theme]
-%}
 
 \newcommand\boretmade@placefootline{
   \setbeamertemplate{footline}[plain]

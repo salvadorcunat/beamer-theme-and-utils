@@ -1,4 +1,4 @@
-%\mode{presentation}
+%/* vim: cindent tabstop=2 shiftwidth=2
 % Settings
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamercolorthemeboretmade}[boretmade colors theme]
@@ -10,51 +10,109 @@
 
 \definecolor{mDarkBlue}{HTML}{303366}
 \definecolor{mDarkTeal}{HTML}{23373b}
+\definecolor{mDarkRed}{HTML}{280905}
+\definecolor{mDarkPink}{HTML}{432833}
+\definecolor{mDarkGreen}{HTML}{053110}
+\definecolor{mDarkOrange}{HTML}{492c00}
 \definecolor{mMedTeal}{HTML}{586d71}
+\definecolor{mMedRed}{HTML}{7e1c0f}
+\definecolor{mMedPink}{HTML}{9e5d78}
+\definecolor{mMedGreen}{HTML}{109f34}
+\definecolor{mMedOrange}{HTML}{9c5e01}
 \definecolor{mLightTeal}{HTML}{b4cbd0}
 \definecolor{mLightBrown}{HTML}{EB811B}
 \definecolor{mLightBlue}{HTML}{1420D6}
-\definecolor{mLightGreen}{HTML}{14B03D}
+\definecolor{mLightGreen}{HTML}{1bec4f}
+\definecolor{mLightRed}{HTML}{e93119}
+\definecolor{mLightPink}{HTML}{f48eb8}
+\definecolor{mLightOrange}{HTML}{ff9900}
 \definecolor{mBgBlue}{HTML}{7078FF}
 
-%\setbeamercolor*{title page header}{fg=white}
-%\setbeamercolor*{title page header}{fg=white!80!green}
-\setbeamercolor*{title page header}{fg=mLightTeal, bg=}
 
-\setbeamercolor*{title}{fg=mLightBlue}
-\setbeamercolor*{author}{fg=mDarkBlue}
-\setbeamercolor*{date}{fg=mDarkBlue}
-
-\setbeamercolor*{item}{fg=mBgBlue, bg=}
-\setbeamercolor*{normal text}{fg=mDarkBlue}
-
-%\setbeamercolor*{footline}{fg=mBgBlue, bg=white}
-%\setbeamercolor*{footline}{fg=white!80!green, bg=white!50!black}
-%\setbeamercolor*{footline}{fg=mLightTeal, bg=white!50!black}
+\newcommand{\frametitlebg}{}
+\newcommand{\frametitlefg}{}
+\newcommand{\midtone}{}
+\newcommand{\lighttone}{}
+\newcommand{\darktone}{}
 
 \pgfkeys{
-  /boretmade/color/blockcolors/.cd,
-  .is choice,
-  normal/.code={
-    \setbeamercolor*{block title}{fg=white, bg=mDarkBlue}
-    \setbeamercolor*{block body}{fg=black, bg=mBgBlue!60!white}
-  },
-  reversed/.code={
-    \setbeamercolor*{block title}{fg=mDarkBlue, bg=mBgBlue}
-    \setbeamercolor*{block body}{fg=black, bg=white}
-  },
-  plain/.code={
-    \setbeamercolor*{block title}{fg=mDarkTeal, bg=}
-    \setbeamercolor*{block body}{fg=mDarkBlue, bg=}
-    %\setbeamercolor*{block body}{fg=mMedTeal, bg=}
-
-  }
+	/boretmade/color/tone/.cd,
+	.is choice,
+		blue/.code={
+			\renewcommand{\midtone}{mBgBlue}
+			\renewcommand{\lighttone}{mLightBlue}
+			\renewcommand{\darktone}{mDarkBlue}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{white}
+		},
+		teal/.code={
+			\renewcommand{\midtone}{mMedTeal}
+			\renewcommand{\lighttone}{mLightTeal}
+			\renewcommand{\darktone}{mDarkTeal}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!white}
+		},
+		red/.code={
+			\renewcommand{\midtone}{mMedRed}
+			\renewcommand{\lighttone}{mLightRed}
+			\renewcommand{\darktone}{mDarkRed}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!white}
+		},
+		pink/.code={
+			\renewcommand{\midtone}{mMedPink}
+			\renewcommand{\lighttone}{mLightPink}
+			\renewcommand{\darktone}{mDarkPink}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!white}
+		},
+		green/.code={
+			\renewcommand{\midtone}{mMedGreen}
+			\renewcommand{\lighttone}{mLightGreen}
+			\renewcommand{\darktone}{mDarkGreen}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!white}
+		},
+		orange/.code={
+			\renewcommand{\midtone}{mMedOrange}
+			\renewcommand{\lighttone}{mLightOrange}
+			\renewcommand{\darktone}{mDarkOrange}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!white}
+		}
 }
+
+\pgfkeys{
+	/boretmade/color/blockcolors/.cd,
+	.is choice,
+	normal/.code={
+		\setbeamercolor*{block title}{fg=\frametitlefg, bg=\frametitlebg}
+		\setbeamercolor*{block body}{fg=black, bg=\midtone!20!white}
+	},
+	reversed/.code={
+		\setbeamercolor*{block title}{fg=\frametitlebg, bg=\frametitlefg}
+		\setbeamercolor*{block body}{fg=black, bg=}
+	},
+	plain/.code={
+		\setbeamercolor*{block title}{fg=\frametitlebg, bg=}
+		\setbeamercolor*{block body}{fg=\frametitlebg, bg=}
+	}
+}
+
+\setbeamercolor*{title page header}{fg=\lighttone, bg=}
+\setbeamercolor*{title}{fg=\lighttone}
+\setbeamercolor*{author}{fg=\darktone}
+\setbeamercolor*{date}{fg=\darktone}
+\setbeamercolor*{item}{fg=\midtone, bg=\darktone}
+\setbeamercolor*{normal text}{fg=\darktone}
+\setbeamercolor*{section in toc}{fg=\darktone, bg=}
+\setbeamercolor*{section in sidebar}{fg=\darktone, bg=}
+\setbeamercolor*{mini frame} {fg=\darktone, bg=}
+\setbeamercolor*{bibliography entry author}{fg=\lighttone}
+\setbeamercolor*{bibliography entry location}{fg=\lighttone!30!\darktone}
 
 \ProcessPgfPackageOptions{/boretmade/color}
 
 \mode
 <all>
 \endinput
-
-
