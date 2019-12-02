@@ -3,6 +3,18 @@
 \usepackage{xcolor}
 
 \pgfkeys{
+  /boretmade/outer/frametitlelayout/.cd,
+  .is choice,
+  blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
+  blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
+  boxes/.code={\setbeamertemplate{frametitle}[boxes]},
+  lines/.code={\setbeamertemplate{frametitle}[lines]},
+  reversed/.code={
+    \setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
+    \setbeamertemplate{frametitle}[reversed]}
+}
+
+\pgfkeys{
   /boretmade/outer/usefootline/.cd,
   .is choice,
   none/.code={
@@ -60,17 +72,25 @@
 	}
 }
 
-\pgfkeys{
-  /boretmade/outer/frametitlelayout/.cd,
-  .is choice,
-  boxes/.code={\setbeamertemplate{frametitle}[boxes]},
-  lines/.code={\setbeamertemplate{frametitle}[lines]},
-  reversed/.code={
-    \setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
-    \setbeamertemplate{frametitle}[reversed]}
-}
-
 % Frame title
+
+\defbeamertemplate*{frametitle}{blockwithlogo}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+		\begin{tikzpicture}
+      \useasboundingbox(0,0) rectangle(\paperwidth,1.2);
+      \fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth,1.25);
+			\ifdefstring{\logoposX}{left}
+					{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
+					{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
+      \ifx\insertframesubtitle\@empty
+        {\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.61){\insertframetitle};}
+      \else
+        {\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.81){\insertframetitle};
+					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, 0.41){\insertframesubtitle};}
+      \fi
+    \end{tikzpicture}
+  \end{beamercolorbox}
+}
 
 \defbeamertemplate*{frametitle}{boxes}{
   \vskip.25cm
