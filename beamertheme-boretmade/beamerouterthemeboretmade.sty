@@ -2,6 +2,8 @@
 \usepackage{xargs}
 \usepackage{xcolor}
 
+\def\sidebarside{}
+\def\sidebarwidth{}
 \pgfkeys{
   /boretmade/outer/frametitlelayout/.cd,
   .is choice,
@@ -60,13 +62,17 @@
 	plain/.code n args={4}{
 		% 1=right/left  2=height  3=width  4=totalheight
 		%\usecolortheme{sidebartab}
+		\def\sidebarside{#1}
+		\def\sidebarwidth{#3}
 		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
 		\setbeamersize{sidebar width #1=#3}
 		\setbeamertemplate{sidebar #1}[sidebar theme]
   },
 	miniframes/.code n args={3}{
 		%\usecolortheme{sidebartab}
-		\useoutertheme[toth=#3\paperheight]{boretsidebarwithminiframes}
+		\def\sidebarside{#1}
+		\def\sidebarwidth{#2}
+		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
 		\setbeamersize{sidebar width #1=#2}
 		\setbeamertemplate{sidebar #1}[sidebar with miniframes]
 	}
@@ -75,13 +81,14 @@
 % Frame title
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
-  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
 		\begin{tikzpicture}
-      \useasboundingbox(0,0) rectangle(\paperwidth,1.2);
-      \fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth,1.25);
+			\ifdefstring{\sidebarside}{left}
+				{\useasboundingbox(14pt+\sidebarwidth,0) rectangle(\paperwidth,1.2);}
+				{\useasboundingbox(14pt,0) rectangle(\paperwidth,1.2);}
+			\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth,1.25);
 			\ifdefstring{\logoposX}{left}
-					{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
-					{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
+				{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
+				{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
       \ifx\insertframesubtitle\@empty
         {\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.61){\insertframetitle};}
       \else
