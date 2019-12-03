@@ -17,13 +17,18 @@
 
 \ProvidesPackage{beamerouterthemeboretsidebarwithminiframes}[2019-11-24 v1.01 boret supplementary outer themes]
 
+\def\side{right}
 \newdimen\beamer@toth
 \beamer@toth=\paperheight
+\newdimen\beamer@sdbwidth
+\beamer@sdbwidth=.10\paperwidth
 
+\DeclareOptionBeamer{side}{\def\side{#1}}
+\DeclareOptionBeamer{width}{\beamer@sdbwidth=#1}
 \DeclareOptionBeamer{toth}{\beamer@toth=#1}
 \ProcessOptionsBeamer
 
-\useoutertheme[right, height=0, totheight=\beamer@toth]{boretsidebar}
+\useoutertheme[\side, width=\beamer@sdbwidth, height=0, totheight=\beamer@toth]{boretsidebar}
 
 \mode<presentation>
 
