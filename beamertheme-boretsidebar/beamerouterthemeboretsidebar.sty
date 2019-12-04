@@ -91,12 +91,13 @@
 		\beamer@tempdim=\beamer@sidebarwidth%
 		\setlength{\vskiplength}{(\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
-		\fbox{
-			\begin{minipage}[t][\beamer@totalheight][c]{\beamer@sidebarwidth}%
-				%\begin{tikzpicture}[overlay]
-					%\pgfpathrectanglecorners{\pgfpoint{0pt}{0pt}}{\pgfpoint{\beamer@sidebarwidth}{0-\beamer@totalheight}}
-					%\pgfusepath{draw}
-				%\end{tikzpicture}
+		\mbox{
+			\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
+				\begin{tikzpicture}[overlay]
+					\pgfpathrectanglecorners{\pgfpoint{-5pt}{5pt}}{\pgfpoint{\beamer@sidebarwidth + 5pt}{0-\beamer@totalheight}}
+					\pgfsetcolor{\midtone}
+					\pgfusepath{draw}
+				\end{tikzpicture}
 				\insertverticalnavigation{\beamer@sidebarwidth}%
 				\vfill
 				\ifx\beamer@sidebarside\beamer@lefttext%
