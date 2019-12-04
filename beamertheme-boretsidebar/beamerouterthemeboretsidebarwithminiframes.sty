@@ -111,11 +111,12 @@
 		\setlength{\vskiplength}{(\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
 		\mbox{
-			\begin{minipage}[t][\beamer@totalheight]{\beamer@sidebarwidth}%
+			\begin{minipage}[t][\beamer@totalheight][c]{\beamer@sidebarwidth}%
 				\begin{tikzpicture}[overlay]
 					\pgfpathrectanglecorners{\pgfpoint{-5pt}{5pt}}{\pgfpoint{\beamer@sidebarwidth + 5pt}{0-\beamer@totalheight}}
 					%\pgfsetfillcolor{mBgBlue}
 					%\pgfusepath{fill}
+					\pgfsetcolor{\midtone}
 					\pgfusepath{draw}
 				\end{tikzpicture}
 
