@@ -100,18 +100,20 @@
 
 \defbeamertemplate*{frametitle}{boxes}{
   \vskip.25cm
-  \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+  %\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
     \begin{tikzpicture}
-      \useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			\ifdefstring{\sidebarside}{left}
+				{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth,1.2);}
+				{\useasboundingbox(15pt,0) rectangle(\paperwidth,1.2);}
       \fill[\frametitlebg] (0,0) rectangle(\textwidth,1.2);
       \ifx\insertframesubtitle\@empty
-        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth, 0.61){\insertframetitle};}
+        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.61){\insertframetitle};}
       \else
-        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth, 0.81){\insertframetitle};
-        \node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth, 0.41){\insertframesubtitle};}
+        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.81){\insertframetitle};
+        \node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.41){\insertframesubtitle};}
       \fi
     \end{tikzpicture}
-  \end{beamercolorbox}
+  %\end{beamercolorbox}
 }
 
 \defbeamertemplate*{frametitle}{lines}{
