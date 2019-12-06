@@ -5,54 +5,54 @@
 \def\sidebarside{}
 \def\sidebarwidth{}
 \pgfkeys{
-  /boretmade/outer/frametitlelayout/.cd,
-  .is choice,
-  blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
-  blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
-  boxes/.code={\setbeamertemplate{frametitle}[boxes]},
-  lines/.code={\setbeamertemplate{frametitle}[lines]},
-  reversed/.code={
-    \setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
-    \setbeamertemplate{frametitle}[reversed]}
+	/boretmade/outer/frametitlelayout/.cd,
+	.is choice,
+	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
+	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
+	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
+	lines/.code={\setbeamertemplate{frametitle}[lines]},
+	reversed/.code={
+		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
+		\setbeamertemplate{frametitle}[reversed]}
 }
 
 \pgfkeys{
-  /boretmade/outer/usefootline/.cd,
-  .is choice,
-  none/.code={
-    \setbeamertemplate{footline}[default]
-  },
-  plain/.code={
-    \setbeamertemplate{footline}[plain]
-  },
-  reversed/.code={
-    \setbeamertemplate{footline}[reversed]
-  },
-  clearbg/.code={
-    \setbeamertemplate{footline}[clearbg]
-  },
-  infolines/.code={
-    \setbeamercolor{background canvas}{bg=}
-    \setbeamerfont*{normal text}{size=\tiny, family=sffamily}
-    \vskip0pt plus 1filll
-    \useoutertheme{infolines}
-    \setbeamertemplate{footline}[infolines theme]
-  },
-  split/.code={
-    \useoutertheme{split}
-    \setbeamertemplate{footline}[split theme]
-    \setbeamertemplate{headline}[default]
-  },
-  miniframes/.cd,
-    .is choice,
-    empty/.code={
-      \useoutertheme[subsection=false,footline=empty]{miniframes}
-      \setbeamertemplate{footline}[miniframes theme]
-    },
-    authortitle/.code={
-      \useoutertheme[subsection=false,footline=authortitle]{miniframes}
-      \setbeamertemplate{footline}[miniframes theme]
-    }
+	/boretmade/outer/usefootline/.cd,
+	.is choice,
+	none/.code={
+		\setbeamertemplate{footline}[default]
+	},
+	plain/.code={
+		\setbeamertemplate{footline}[plain]
+	},
+	reversed/.code={
+		\setbeamertemplate{footline}[reversed]
+	},
+	clearbg/.code={
+		\setbeamertemplate{footline}[clearbg]
+	},
+	infolines/.code={
+		\setbeamercolor{background canvas}{bg=}
+		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
+		\vskip0pt plus 1filll
+		\useoutertheme{infolines}
+		\setbeamertemplate{footline}[infolines theme]
+	},
+	split/.code={
+		\useoutertheme{split}
+		\setbeamertemplate{footline}[split theme]
+		\setbeamertemplate{headline}[default]
+	},
+	miniframes/.cd,
+		.is choice,
+		empty/.code={
+			\useoutertheme[subsection=false,footline=empty]{miniframes}
+			\setbeamertemplate{footline}[miniframes theme]
+		},
+		authortitle/.code={
+			\useoutertheme[subsection=false,footline=authortitle]{miniframes}
+			\setbeamertemplate{footline}[miniframes theme]
+		}
 
 }
 
@@ -60,14 +60,14 @@
 	/boretmade/outer/sidebar/.cd,
 	.is choice,
 	plain/.code n args={4}{
-		% 1=right/left  2=height  3=width  4=totalheight
+		% 1=right/left	2=height	3=width	4=totalheight
 		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#3}
 		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
 		\setbeamersize{sidebar width #1=#3}
 		\setbeamertemplate{sidebar #1}[sidebar theme]
-  },
+	},
 	miniframes/.code n args={3}{
 		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
@@ -89,74 +89,74 @@
 			\ifdefstring{\logoposX}{left}
 				{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
 				{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
-      \ifx\insertframesubtitle\@empty
-        {\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.61){\insertframetitle};}
-      \else
-        {\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.81){\insertframetitle};
+			\ifx\insertframesubtitle\@empty
+				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.61){\insertframetitle};}
+			\else
+				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.81){\insertframetitle};
 					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, 0.41){\insertframesubtitle};}
-      \fi
-    \end{tikzpicture}
+			\fi
+		\end{tikzpicture}
 }
 
 \defbeamertemplate*{frametitle}{boxes}{
-  \vskip.25cm
-  %\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
-    \begin{tikzpicture}
+	\vskip.25cm
+	%\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+		\begin{tikzpicture}
 			\ifdefstring{\sidebarside}{left}
 				{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth,1.2);}
 				{\useasboundingbox(15pt,0) rectangle(\paperwidth,1.2);}
-      \fill[\frametitlebg] (0,0) rectangle(\textwidth,1.2);
-      \ifx\insertframesubtitle\@empty
-        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.61){\insertframetitle};}
-      \else
-        {\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.81){\insertframetitle};
-        \node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.41){\insertframesubtitle};}
-      \fi
-    \end{tikzpicture}
-  %\end{beamercolorbox}
+			\fill[\frametitlebg] (0,0) rectangle(\textwidth,1.2);
+			\ifx\insertframesubtitle\@empty
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.61){\insertframetitle};}
+			\else
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.81){\insertframetitle};
+				\node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.41){\insertframesubtitle};}
+			\fi
+		\end{tikzpicture}
+	%\end{beamercolorbox}
 }
 
 \defbeamertemplate*{frametitle}{lines}{
-  \begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
-    \begin{tikzpicture}
-      \useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-        %\filldraw[fill=mLightBlue] (0,6.7) -- (\textwidth,6.7);
-      \ifx\insertframesubtitle\@empty{
-      \path (.05\textwidth,0.61) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
-      \else{
-        \path  (.05\textwidth,0.81) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
-          (.05\textwidth,0.41) node[anchor=west, \midtone, font=\large] {\insertframesubtitle};}
-      \fi
-      \fill[\lighttone] (0,0) rectangle (\textwidth, 0.4pt);
-    \end{tikzpicture}%
-  \end{beamercolorbox}
+	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
+		\begin{tikzpicture}
+			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+				%\filldraw[fill=mLightBlue] (0,6.7) -- (\textwidth,6.7);
+			\ifx\insertframesubtitle\@empty{
+			\path (.05\textwidth,0.61) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
+			\else{
+				\path	(.05\textwidth,0.81) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
+					(.05\textwidth,0.41) node[anchor=west, \midtone, font=\large] {\insertframesubtitle};}
+			\fi
+			\fill[\lighttone] (0,0) rectangle (\textwidth, 0.4pt);
+		\end{tikzpicture}%
+	\end{beamercolorbox}
 }
 
 \defbeamertemplate*{frametitle}{reversed}{
-  \begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
-    \begin{tikzpicture}
-      \useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-      \ifx\insertframesubtitle\@empty{
-      \path (.05\textwidth,0.61) node[anchor=west, font=\Large] {\insertframetitle};}
-      \else{
-        \path  (.05\textwidth,0.81) node[anchor=west, font=\Large] {\insertframetitle}
-          (.05\textwidth,0.41) node[anchor=west, font=\large] {\insertframesubtitle};}
-      \fi
-    \end{tikzpicture}%
-  \end{beamercolorbox}
+	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
+		\begin{tikzpicture}
+			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			\ifx\insertframesubtitle\@empty{
+			\path (.05\textwidth,0.61) node[anchor=west, font=\Large] {\insertframetitle};}
+			\else{
+				\path	(.05\textwidth,0.81) node[anchor=west, font=\Large] {\insertframetitle}
+					(.05\textwidth,0.41) node[anchor=west, font=\large] {\insertframesubtitle};}
+			\fi
+		\end{tikzpicture}%
+	\end{beamercolorbox}
 }
 
 \setbeamerfont*{page number in head/foot}{
-  size=\tiny, family=\sffamily
+	size=\tiny, family=\sffamily
 }
 
 % Footline definition and macros
-% Footline will be used with style  defined in header or none, unless we call
-%    (e.g.)    \logoinfootline{SVR_Fndo_Blanco}[1][0.5]
+% Footline will be used with style	defined in header or none, unless we call
+%		(e.g.)		\logoinfootline{SVR_Fndo_Blanco}[1][0.5]
 % which define a logo for the footline and optionally its position on the right
 % side of the footline.
-% We may also call \navsyminfootline{left}[0.6][0.1] and this will place  little
-% navigation bar on the right/left of the footline.  If on the left, the section
+% We may also call \navsyminfootline{left}[0.6][0.1] and this will place	little
+% navigation bar on the right/left of the footline.	If on the left, the section
 % won't be displayed
 
 %\def\flLogo{}
@@ -169,107 +169,107 @@
 	%\def\logoposY{#3}
 %}
 %\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
-  %\def\flNavSym{#1}
-  %\def\navposX{#2}
-  %\def\navposY{#3}
+	%\def\flNavSym{#1}
+	%\def\navposX{#2}
+	%\def\navposY{#3}
 %}
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
 \setbeamertemplate{progress bar in head/foot}{
-  \vskip0pt plus 1filll
-  \begin{minipage}[b]{\textwidth}
-  \begin{columns}
-    \begin{column}{.2\textwidth}
-      \ifdefstring{\flNavSym}{left}{
-        \setbeamertemplate{navigation symbols}{}
-        \begin{tikzpicture}[overlay]
-          \node[anchor=west] at (\navposX, \navposY){
-            \setbeamertemplate{navigation symbols}[horizontal]{
-            \insertsectionnavigationsymbol
-            \insertbackfindforwardnavigationsymbol
-            }
-          }
-        \end{tikzpicture}
-      }{
-        \begin{tikzpicture}
-          \useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
-	  \node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsectionhead};
-        \end{tikzpicture}%
-      }
-    \end{column}
+	\vskip0pt plus 1filll
+	\begin{minipage}[b]{\textwidth}
+	\begin{columns}
+		\begin{column}{.2\textwidth}
+			\ifdefstring{\flNavSym}{left}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=west] at (\navposX, \navposY){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+						\insertsectionnavigationsymbol
+						\insertbackfindforwardnavigationsymbol
+						}
+					}
+				\end{tikzpicture}
+			}{
+				\begin{tikzpicture}
+					\useasboundingbox(1,0) rectangle(2.25ex,2.5pt);
+		\node[anchor=west, font=\tiny] at (1, 2.5pt){\insertsectionhead};
+				\end{tikzpicture}%
+			}
+		\end{column}
 
-    \begin{column}{.6\textwidth}
-    \begin{tikzpicture}[rounded corners=2pt, very thin]
-      \setlength{\boretmade@progressinheadfoot}{%
-        \textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
-      }%
-      \shade[top color=topbg,bottom color=topbg,middle color=midbg]
-        (0pt, 0pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
-      \shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
-        (0pt, 0pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
-    \end{tikzpicture}%
-    \end{column}
+		\begin{column}{.6\textwidth}
+		\begin{tikzpicture}[rounded corners=2pt, very thin]
+			\setlength{\boretmade@progressinheadfoot}{%
+				\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
+			}%
+			\shade[top color=topbg,bottom color=topbg,middle color=midbg]
+				(0pt, 0pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
+			\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
+				(0pt, 0pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+		\end{tikzpicture}%
+		\end{column}
 
-    \begin{column}{.2\textwidth}
-        \begin{tikzpicture}[overlay]
-          \node[anchor=east, font=\tiny] at (0.5, 0.1){
-      	    \ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
-              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
-            }{
-              \usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
-            }
-	  }
-        \end{tikzpicture}
-      \ifbool{boolLogo}{
-        \begin{tikzpicture}[overlay]
-          \node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
-        \end{tikzpicture}
-      }{}
-      \ifdefstring{\flNavSym}{right}{
-        \setbeamertemplate{navigation symbols}{}
-        \begin{tikzpicture}[overlay]
-          \node[anchor=east] at (\navposX, \navposY){
-            \setbeamertemplate{navigation symbols}[horizontal]{
-              \insertsectionnavigationsymbol
-              \insertbackfindforwardnavigationsymbol
-            }
-          }  
-        \end{tikzpicture}
-      }{}
-    \end{column}
-  \end{columns}
-  \end{minipage}
+		\begin{column}{.2\textwidth}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east, font=\tiny] at (0.5, 0.1){
+						\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
+							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
+						}{
+							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
+						}
+		}
+				\end{tikzpicture}
+			\ifbool{boolLogo}{
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
+				\end{tikzpicture}
+			}{}
+			\ifdefstring{\flNavSym}{right}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=east] at (\navposX, \navposY){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+							\insertsectionnavigationsymbol
+							\insertbackfindforwardnavigationsymbol
+						}
+					}	
+				\end{tikzpicture}
+			}{}
+		\end{column}
+	\end{columns}
+	\end{minipage}
 }
 
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
-  \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 \defbeamertemplate{footline}{reversed}{%
 	\colorlet{topbg}{\darktone!50!black}
 	\colorlet{midbg}{\midtone!50!black}
 	\colorlet{topfg}{\midtone!60!black}
 	\colorlet{midfg}{\lighttone!90!white}
-  \color{\midtone}
-  \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+	\color{\midtone}
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 \defbeamertemplate{footline}{clearbg}{%
 	\colorlet{topbg}{\darktone!40!white}
 	\colorlet{midbg}{\midtone!40!white}
 	\colorlet{topfg}{\midtone!70!black}
 	\colorlet{midfg}{\lighttone!90!black}
-  \color{\midtone}
-  \usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+	\color{\midtone}
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 
 \newcommand\boretmade@placefootline{
-  \setbeamertemplate{footline}[plain]
-  \usebeamertemplate{footline}                                            
+	\setbeamertemplate{footline}[plain]
+	\usebeamertemplate{footline}																						
 }
 
 
-% Bibliography without brackets.  Call \nbcite{my stuff}
+% Bibliography without brackets.	Call \nbcite{my stuff}
 \newif\ifnobrackets
 \renewcommand\@cite[2]{\ifnobrackets\else[\fi{\textsuperscript{#1}\if@tempswa , #2\fi}\ifnobrackets\else]\fi\nobracketsfalse}
 \newcommand\nbcite{\nobracketstrue\cite}
