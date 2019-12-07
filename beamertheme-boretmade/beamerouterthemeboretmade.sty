@@ -3,7 +3,12 @@
 \usepackage{xcolor}
 
 \def\sidebarside{}
-\def\sidebarwidth{}
+\newlength{\sidebarheadheight}
+\newlength{\sidebarwidth}
+\newlength{\sidebarlength}
+\newlength{\boretmade@headerheight}
+\setlength{\boretmade@headerheight}{1.2cm}
+
 \pgfkeys{
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
@@ -64,17 +69,13 @@
 		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#3}
-		\useoutertheme[#1, height=#2, totheight=#4]{boretsidebar}
-		\setbeamersize{sidebar width #1=#3}
-		\setbeamertemplate{sidebar #1}[sidebar theme]
+		\useoutertheme[#1, height=#2, width=#3, totheight=#4]{boretsidebar}
 	},
 	miniframes/.code n args={3}{
 		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#2}
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
-		\setbeamersize{sidebar width #1=#2}
-		\setbeamertemplate{sidebar #1}[sidebar with miniframes]
 	}
 }
 
@@ -82,52 +83,57 @@
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
 		\begin{tikzpicture}
-			\ifdefstring{\sidebarside}{left}
-				{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,1.2);}
-				{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,1.2);}
-			\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth,1.25);
-			\ifdefstring{\logoposX}{left}
-				{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
-				{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\flLogo}};}
+			\ifdefvoid{\sidebarside}
+				{\useasboundingbox(28.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
+				{\ifdefstring{\sidebarside}{left}
+					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}
+					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}}
+			\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth+0.5pt,1.25);
+			\ifdefstring{\logoposXframe}{left}
+				{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\frmLogo}};}
+				{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\frmLogo}};}
 			\ifx\insertframesubtitle\@empty
-				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.61){\insertframetitle};}
+				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, .5\boretmade@headerheight){\insertframetitle};}
 			\else
-				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, 0.81){\insertframetitle};
-					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, 0.41){\insertframesubtitle};}
+				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, .666\boretmade@headerheight){\insertframetitle};
+					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, .333\boretmade@headerheight){\insertframesubtitle};}
 			\fi
 		\end{tikzpicture}
 }
 
 \defbeamertemplate*{frametitle}{boxes}{
-	\vskip.25cm
-	%\begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm]{frametitle}
+	\vskip.20cm
 		\begin{tikzpicture}
-			\ifdefstring{\sidebarside}{left}
-				{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth,1.2);}
-				{\useasboundingbox(15pt,0) rectangle(\paperwidth,1.2);}
-			\fill[\frametitlebg] (0,0) rectangle(\textwidth,1.2);
+			\ifdefvoid{\sidebarside}
+				{\useasboundingbox(30pt,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}
+				{\ifdefstring{\sidebarside}{left}
+					{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}
+					{\useasboundingbox(15pt,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}}
+			\fill[\frametitlebg] (0,0) rectangle(\textwidth,\boretmade@headerheight-0.20cm);
 			\ifx\insertframesubtitle\@empty
-				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.61){\insertframetitle};}
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.5\boretmade@headerheight-0.1cm){\insertframetitle};}
 			\else
-				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.81){\insertframetitle};
-				\node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.41){\insertframesubtitle};}
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.666\boretmade@headerheight-0.1cm){\insertframetitle};
+					\node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.333\boretmade@headerheight-0.1cm){\insertframesubtitle};}
 			\fi
 		\end{tikzpicture}
-	%\end{beamercolorbox}
 }
 
 \defbeamertemplate*{frametitle}{lines}{
 	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
 		\begin{tikzpicture}
-			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
-				%\filldraw[fill=mLightBlue] (0,6.7) -- (\textwidth,6.7);
+			\ifdefvoid{\sidebarside}
+				{\useasboundingbox(28.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
+				{\ifdefstring{\sidebarside}{left}
+					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
+					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
 			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,0.61) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
+			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
 			\else{
-				\path	(.05\textwidth,0.81) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
-					(.05\textwidth,0.41) node[anchor=west, \midtone, font=\large] {\insertframesubtitle};}
+				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
+					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \midtone, font=\small] {\insertframesubtitle};}
 			\fi
-			\fill[\lighttone] (0,0) rectangle (\textwidth, 0.4pt);
+			\fill[\midtone] (0,0) rectangle (\textwidth, 0.4pt);
 		\end{tikzpicture}%
 	\end{beamercolorbox}
 }
@@ -135,12 +141,16 @@
 \defbeamertemplate*{frametitle}{reversed}{
 	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
 		\begin{tikzpicture}
-			\useasboundingbox(0.0) rectangle(\paperwidth,1.2);
+			\ifdefvoid{\sidebarside}
+				{\useasboundingbox(28.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
+				{\ifdefstring{\sidebarside}{left}
+					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
+					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
 			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,0.61) node[anchor=west, font=\Large] {\insertframetitle};}
+			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \lighttone, font=\Large] {\insertframetitle};}
 			\else{
-				\path	(.05\textwidth,0.81) node[anchor=west, font=\Large] {\insertframetitle}
-					(.05\textwidth,0.41) node[anchor=west, font=\large] {\insertframesubtitle};}
+				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \lighttone, font=\Large] {\insertframetitle}
+					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \lighttone, font=\small] {\insertframesubtitle};}
 			\fi
 		\end{tikzpicture}%
 	\end{beamercolorbox}
@@ -178,9 +188,9 @@
 \setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
 \setbeamertemplate{progress bar in head/foot}{
 	\vskip0pt plus 1filll
-	\begin{minipage}[b]{\textwidth}
+	\begin{minipage}[c]{\paperwidth}
 	\begin{columns}
-		\begin{column}{.2\textwidth}
+		\begin{column}{.2\paperwidth}
 			\ifdefstring{\flNavSym}{left}{
 				\setbeamertemplate{navigation symbols}{}
 				\begin{tikzpicture}[overlay]
@@ -199,7 +209,7 @@
 			}
 		\end{column}
 
-		\begin{column}{.6\textwidth}
+		\begin{column}{.6\paperwidth}
 		\begin{tikzpicture}[rounded corners=2pt, very thin]
 			\setlength{\boretmade@progressinheadfoot}{%
 				\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
@@ -211,7 +221,7 @@
 		\end{tikzpicture}%
 		\end{column}
 
-		\begin{column}{.2\textwidth}
+		\begin{column}{.2\paperwidth}
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east, font=\tiny] at (0.5, 0.1){
 						\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
@@ -219,11 +229,11 @@
 						}{
 							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
 						}
-		}
+					}
 				\end{tikzpicture}
 			\ifbool{boolLogo}{
 				\begin{tikzpicture}[overlay]
-					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}}
+					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}};
 				\end{tikzpicture}
 			}{}
 			\ifdefstring{\flNavSym}{right}{

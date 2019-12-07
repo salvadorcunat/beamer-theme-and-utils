@@ -89,12 +89,13 @@
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}
 	{
 		\beamer@tempdim=\beamer@sidebarwidth%
-		\setlength{\vskiplength}{(\paperheight-\beamer@totalheight) / 2\relax}
+		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
+		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
 		\mbox{
 			\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
 				\begin{tikzpicture}[overlay]
-					\pgfpathrectanglecorners{\pgfpoint{-5pt}{5pt}}{\pgfpoint{\beamer@sidebarwidth + 5pt}{0-\beamer@totalheight}}
+					\pgfpathrectanglecorners{\pgfpoint{-3pt}{3pt}}{\pgfpoint{\beamer@sidebarwidth + 3pt}{0-\beamer@totalheight}}
 					\pgfsetcolor{\midtone}
 					\pgfusepath{draw}
 				\end{tikzpicture}
@@ -109,7 +110,7 @@
 					\ifdim\beamer@sidebarwidth>0pt%
 						\ifbool{boolLogo}{
 							\begin{tikzpicture}[overlay]
-								\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1cm]{\flLogo}}
+								\node[anchor=center] at (.5\beamer@sidebarwidth-1.5pt, 0.6){\includegraphics[height=1cm]{\flLogo}}
 							\end{tikzpicture}
 						}%
 					\fi%
