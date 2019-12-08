@@ -35,7 +35,20 @@
 		none/.code={},
 		centered/.code={
 			\defbeamertemplate*{title page}{boretmade}[1][]{
-				\usebeamercolor[fg]{title page header}
+				\begin{tikzpicture}[scale=1, transform shape]
+					\useasboundingbox(-5,-1.75) rectangle(.25\paperwidth, 1cm);
+					\usebeamercolor[fg]{title}
+					\ifx\inserttitle\@empty\else\node[anchor=center,font=\Huge] at (.13\textwidth, 0.0pt){\inserttitle};
+					\usebeamercolor[fg]{author}
+					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (-120pt, -100pt){\insertauthor};
+					\usebeamercolor[fg]{date}
+					\ifx\insertdate\@empty\else\node[anchor=west] at (-120pt, -120pt){\insertdate};
+				\end{tikzpicture}
+			}
+		},
+		reversed/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\usebeamercolor[bg]{title page header}
 				\begin{tikzpicture}[scale=1, transform shape]
 					\useasboundingbox(-5,-1.75) rectangle(.25\paperwidth, 1cm);
 					\ifx\inserttitle\@empty\else\node[anchor=center,font=\Huge] at (.13\textwidth, 0.0pt){\inserttitle};
