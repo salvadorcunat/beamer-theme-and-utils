@@ -89,7 +89,8 @@
 \setlength{\boretmade@titleseparator@linewidth}{0.4pt}
 \setbeamertemplate{title separator}{
 	\begin{tikzpicture}
-		\fill[\lighttone] (0,0) rectangle (\textwidth, \boretmade@titleseparator@linewidth);
+		\usecolortheme[fg]{title}
+		\fill (0,0) rectangle (\textwidth, \boretmade@titleseparator@linewidth);
 	\end{tikzpicture}%
 	\par%
 }
