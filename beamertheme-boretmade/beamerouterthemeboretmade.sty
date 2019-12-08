@@ -185,7 +185,7 @@
 %}
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
-\setlength{\boretmade@progressinheadfoot@linewidth}{2pt}
+\setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
 \setbeamertemplate{progress bar in head/foot}{
 	\vskip0pt plus 1filll
 	\begin{minipage}[c]{\paperwidth}
@@ -215,15 +215,16 @@
 				\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
 			}%
 			\shade[top color=topbg,bottom color=topbg,middle color=midbg]
-				(0pt, 0pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
+				(0pt, 0.5pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
 			\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
-				(0pt, 0pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+				(0pt, 0.5pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
 		\end{tikzpicture}%
 		\end{column}
 
 		\begin{column}{.2\paperwidth}
 				\begin{tikzpicture}[overlay]
-					\node[anchor=east, font=\tiny] at (0.5, 0.1){
+					\useasboundingbox(0.5,0) rectangle(2.25ex,2.5pt);
+					\node[anchor=east, font=\tiny] at (0.5, 0.05){
 						\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
 							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
 						}{
