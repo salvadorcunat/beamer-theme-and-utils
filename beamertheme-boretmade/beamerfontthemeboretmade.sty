@@ -1,11 +1,6 @@
 %/* vim: cindent tabstop=2 shiftwidth=2
-%%
+%% ---------------------------------------------------------------------------
 %% This is file `beamerfontthememetropolis.sty',
-%% generated with the docstrip utility.
-%%
-%% The original source files were:
-%%
-%% beamerfontthememetropolis.dtx	(with options: `package')
 %% ---------------------------------------------------------------------------
 %% Copyright 2015 Matthias Vogelgesang and the LaTeX community. A full list of
 %% contributors can be found at
@@ -18,82 +13,10 @@
 %% International License (https://creativecommons.org/licenses/by-sa/4.0/).
 %% ---------------------------------------------------------------------------
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerfontthemeboretfirst}[2017/01/23 Metropolis font theme]
+\ProvidesPackage{beamerfontthemeboretmade}[2019/12/14 Boretmade font theme, Metropolis based]
 \RequirePackage{etoolbox}
-\RequirePackage{ifxetex}
-\RequirePackage{ifluatex}
 \RequirePackage{pgfopts}
-\ifboolexpr{bool {xetex} or bool {luatex}}{
-	\@ifpackageloaded{fontspec}{
-		\PassOptionsToPackage{no-math}{fontspec}
-	}{
-		\RequirePackage[no-math]{fontspec}
-	}
-	\newcounter{fontsnotfound}
-	\newcommand{\checkfont}[1]{%
-		\suppressfontnotfounderror=1%
-		\font\x = "#1" at 10pt
-		\selectfont
-		\ifx\x\nullfont%
-			\stepcounter{fontsnotfound}%
-		\fi%
-		\suppressfontnotfounderror=0%
-	}
 
-	\newcommand{\iffontsavailable}[3]{%
-		\setcounter{fontsnotfound}{0}%
-		\expandafter\forcsvlist\expandafter%
-		\checkfont\expandafter{#1}%
-		\ifnum\value{fontsnotfound}=0%
-			#2%
-		\else%
-			#3%
-		\fi%
-	}
-	\iffontsavailable{Fira Sans Light,%
-										Fira Sans Light Italic,%
-										Fira Sans,%
-										Fira Sans Italic}%
-	{%
-		\setsansfont[ItalicFont={Fira Sans Light Italic},%
-							BoldFont={Fira Sans},%
-							BoldItalicFont={Fira Sans Italic}]%
-							{Fira Sans Light}%
-	}{%
-		\iffontsavailable{Fira Sans Light OT,%
-						Fira Sans Light Italic OT,%
-						Fira Sans OT,%
-						Fira Sans Italic OT}%
-		{
-			\setsansfont[ItalicFont={Fira Sans Light Italic OT},%
-								BoldFont={Fira Sans OT},%
-								BoldItalicFont={Fira Sans Italic OT}]%
-								{Fira Sans Light OT}%
-		}{%
-			\PackageWarning{beamerthemeboretfirst}{%
-				Could not find Fira Sans fonts%
-			}
-		}
-	}
-	\iffontsavailable{Fira Mono, Fira Mono Bold}{%
-		\setmonofont[BoldFont={Fira Mono Medium}]{Fira Mono}%
-	}{%
-		\iffontsavailable{Fira Mono OT, Fira Mono Bold OT}{%
-			\setmonofont[BoldFont={Fira Mono Medium OT}]{Fira Mono OT}%
-		}{%
-			\PackageWarning{beamerthemeboretfirst}{%
-				Could not find Fira Mono fonts%
-			}
-		}
-	}
-	\AtBeginEnvironment{tabular}{%
-		\addfontfeature{Numbers={Monospaced}}%
-	}
-}{%
-	\PackageWarning{beamerthemeboretfirst}{%
-		You need to compile with XeLaTeX or LuaLaTeX to use the Fira fonts%
-	}
-}
 \setbeamerfont{title}{size=\Large,%
 				series=\bfseries}
 \setbeamerfont{author}{size=\small}
@@ -122,193 +45,154 @@
 \setbeamerfont{standout}{size=\Large,%
 							series=\bfseries}
 \pgfkeys{
-	/boretfirst/font/titleformat title/.cd,
+	/boretmade/font/titleformat title/.cd,
 		.is choice,
 		regular/.code={%
-			\let\boretfirst@titleformat\@empty%
+			\let\boretmade@titleformat\@empty%
 			\setbeamerfont{title}{shape=\normalfont}%
 		},
 		smallcaps/.code={%
-			\let\boretfirst@titleformat\@empty%
+			\let\boretmade@titleformat\@empty%
 			\setbeamerfont{title}{shape=\scshape}%
 		},
 		allsmallcaps/.code={%
-			\let\boretfirst@titleformat\lowercase%
+			\let\boretmade@titleformat\lowercase%
 			\setbeamerfont{title}{shape=\scshape}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat title=allsmallcaps can lead to problems%
 			}
 		},
 		allcaps/.code={%
-			\let\boretfirst@titleformat\uppercase%
+			\let\boretmade@titleformat\uppercase%
 			\setbeamerfont{title}{shape=\normalfont}
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat title=allcaps can lead to problems%
 			}
 		},
 }
 \pgfkeys{
-	/boretfirst/font/titleformat subtitle/.cd,
+	/boretmade/font/titleformat subtitle/.cd,
 		.is choice,
 		regular/.code={%
-			\let\boretfirst@subtitleformat\@empty%
+			\let\boretmade@subtitleformat\@empty%
 			\setbeamerfont{subtitle}{shape=\normalfont}%
 		},
 		smallcaps/.code={%
-			\let\boretfirst@subtitleformat\@empty%
+			\let\boretmade@subtitleformat\@empty%
 			\setbeamerfont{subtitle}{shape=\scshape}%
 		},
 		allsmallcaps/.code={%
-			\let\boretfirst@subtitleformat\lowercase%
+			\let\boretmade@subtitleformat\lowercase%
 			\setbeamerfont{subtitle}{shape=\scshape}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat subtitle=allsmallcaps can lead to problems%
 			}
 		},
 		allcaps/.code={%
-			\let\boretfirst@subtitleformat\uppercase%
+			\let\boretmade@subtitleformat\uppercase%
 			\setbeamerfont{subtitle}{shape=\normalfont}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat subtitle=allcaps can lead to problems%
 			}
 		},
 }
 \pgfkeys{
-	/boretfirst/font/titleformat section/.cd,
+	/boretmade/font/titleformat section/.cd,
 		.is choice,
 		regular/.code={%
-			\let\boretfirst@sectiontitleformat\@empty%
+			\let\boretmade@sectiontitleformat\@empty%
 			\setbeamerfont{section title}{shape=\normalfont}%
 		},
 		smallcaps/.code={%
-			\let\boretfirst@sectiontitleformat\@empty%
+			\let\boretmade@sectiontitleformat\@empty%
 			\setbeamerfont{section title}{shape=\scshape}%
 		},
 		allsmallcaps/.code={%
-			\let\boretfirst@sectiontitleformat\MakeLowercase%
+			\let\boretmade@sectiontitleformat\MakeLowercase%
 			\setbeamerfont{section title}{shape=\scshape}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat section=allsmallcaps can lead to problems%
 			}
 		},
 		allcaps/.code={%
-			\let\boretfirst@sectiontitleformat\MakeUppercase%
+			\let\boretmade@sectiontitleformat\MakeUppercase%
 			\setbeamerfont{section title}{shape=\normalfont}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat section=allcaps can lead to problems%
 			}
 		},
 }
 \pgfkeys{
-	/boretfirst/font/titleformat frame/.cd,
+	/boretmade/font/titleformat frame/.cd,
 		.is choice,
 		regular/.code={%
-			\let\boretfirst@frametitleformat\@empty%
+			\let\boretmade@frametitleformat\@empty%
 			\setbeamerfont{frametitle}{shape=\normalfont}%
 		},
 		smallcaps/.code={%
-			\let\boretfirst@frametitleformat\@empty%
+			\let\boretmade@frametitleformat\@empty%
 			\setbeamerfont{frametitle}{shape=\scshape}%
 		},
 		allsmallcaps/.code={%
-			\let\boretfirst@frametitleformat\MakeLowercase%
+			\let\boretmade@frametitleformat\MakeLowercase%
 			\setbeamerfont{frametitle}{shape=\scshape}%
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat frame=allsmallcaps can lead to problems%
 			}
 		},
 		allcaps/.code={%
-			\let\boretfirst@frametitleformat\MakeUppercase%
+			\let\boretmade@frametitleformat\MakeUppercase%
 			\setbeamerfont{frametitle}{shape=\normalfont}
-			\PackageWarning{beamerthemeboretfirst}{%
+			\PackageWarning{beamerthemeboretmade}{%
 				Be aware that titleformat frame=allcaps can lead to problems%
 			}
 		},
 }
 \pgfkeys{
-	/boretfirst/font/.cd,
+	/boretmade/font/.cd,
 	titleformattitle/.code=\pgfkeysalso{titleformat title=#1},
 	titleformatsubtitle/.code=\pgfkeysalso{titleformat subtitle=#1},
 	titleformatsection/.code=\pgfkeysalso{titleformat section=#1},
 	titleformatframe/.code=\pgfkeysalso{titleformat frame=#1},
 }
-\newcommand{\boretfirst@font@setdefaults}{
-	\pgfkeys{/boretfirst/font/.cd,
-		titleformat title=regular,
+\pgfkeys{
+	/boretmade/font/defaultfont/.cd,
+		.is choice,
+			fira/.code={
+				\usepackage[LGR,T1]{fontenc}
+				\usepackage[sfdefault]{FiraSans}
+				\usepackage[nomap]{FiraMono}
+			},
+			go/.code={
+				\usepackage[LGR,T1]{fontenc}
+				\usepackage[sfdefault]{GoSans}
+				\usepackage{GoMono}
+			},
+			arimo/.code={
+				\usepackage[T1]{fontenc}
+				\usepackage[sfdefault]{arimo}
+			},
+			gillius2/.code={
+				\usepackage[T1]{fontenc}
+				\usepackage[sfdefault]{gillius2}
+			},
+			carlito/.code={
+				\usepackage[T1]{fontenc}
+				\usepackage[sfdefault]{carlito}
+			}
+}
+\newcommand{\boretmade@font@setdefaults}{
+	\pgfkeys{/boretmade/font/.cd,
+		defaultfont=fira,
+		titleformat title=bold,
 		titleformat subtitle=regular,
 		titleformat section=regular,
 		titleformat frame=regular,
 	}
 }
-\def\boretfirst@titleformat#1{#1}
-\def\boretfirst@subtitleformat#1{#1}
-\def\boretfirst@sectiontitleformat#1{#1}
-\def\boretfirst@frametitleformat#1{#1}
-\patchcmd{\beamer@title}%
-	{\def\inserttitle{#2}}%
-	{\def\inserttitle{\boretfirst@titleformat{#2}}}%
-	{}%
-	{\PackageError{beamerfontthemeboretfirst}{Patching title failed}\@ehc}
-\patchcmd{\beamer@subtitle}%
-	{\def\insertsubtitle{#2}}%
-	{\def\insertsubtitle{\boretfirst@subtitleformat{#2}}}%
-	{}%
-	{\PackageError{beamerfontthemeboretfirst}{Patching subtitle failed}\@ehc}
-\patchcmd{\sectionentry}
-	{\def\insertsectionhead{#2}}
-	{\def\insertsectionhead{\boretfirst@sectiontitleformat{#2}}}
-	{}
-	{\PackageError{beamerfontthemeboretfirst}{Patching section title failed}\@ehc}
-\@tempswafalse
-\patchcmd{\beamer@section}
-	{\def\insertsectionhead{\hyperlink{Navigation\the\c@page}{#1}}}
-	{\def\insertsectionhead{\hyperlink{Navigation\the\c@page}{%
-		\boretfirst@sectiontitleformat{#1}}}}
-	{\@tempswatrue}
-	{}
-\patchcmd{\beamer@section}
-	{\protected@edef\insertsectionhead{\noexpand\hyperlink{Navigation\the\c@page}{#1}}}
-	{\protected@edef\insertsectionhead{\noexpand\hyperlink{Navigation\the\c@page}{%
-		\noexpand\boretfirst@sectiontitleformat{#1}}}}
-	{\@tempswatrue}
-	{}
-\if@tempswa\else
-	\PackageError{beamerfontthemeboretfirst}{Patching section title failed}\@ehc
-\fi
-\@tempswafalse
-\patchcmd{\beamer@subsection}
-	{\def\insertsubsectionhead{\hyperlink{Navigation\the\c@page}{#1}}}
-	{\def\insertsubsectionhead{\hyperlink{Navigation\the\c@page}{%
-		\boretfirst@sectiontitleformat{#1}}}}
-	{\@tempswatrue}
-	{}
-\patchcmd{\beamer@subsection}
-	{\protected@edef\insertsubsectionhead{\noexpand\hyperlink{Navigation\the\c@page}{#1}}}
-	{\protected@edef\insertsubsectionhead{\noexpand\hyperlink{Navigation\the\c@page}{%
-		\noexpand\boretfirst@sectiontitleformat{#1}}}}
-	{\@tempswatrue}
-	{}
-\if@tempswa\else
-	\PackageError{beamerfontthemeboretfirst}{Patching section title failed}\@ehc
-\fi
-\patchcmd{\beamer@@frametitle}
-	{{%
-			\gdef\insertframetitle{{#2\ifnum\beamer@autobreakcount>0\relax{}\space%
-			\usebeamertemplate*{frametitle continuation}\fi}}%
-		\gdef\beamer@frametitle{#2}%
-		\gdef\beamer@shortframetitle{#1}%
-		}}
-	{{%
-			\gdef\insertframetitle{{\boretfirst@frametitleformat{#2}\ifnum%
-			\beamer@autobreakcount>0\relax{}\space%
-			\usebeamertemplate*{frametitle continuation}\fi}}%
-		\gdef\beamer@frametitle{#2}%
-		\gdef\beamer@shortframetitle{#1}%
-		}}
-	{}
-	{\PackageError{beamerfontthemeboretfirst}{Patching frame title failed}\@ehc}
-\boretfirst@font@setdefaults
-\ProcessPgfPackageOptions{/boretfirst/font}
+
+\boretmade@font@setdefaults
+\ProcessPgfPackageOptions{/boretmade/font}
 \endinput
 %%
-%% End of file `beamerfontthemeboretfirst.sty'.
+%% End of file `beamerfontthemeboretmade.sty'.
