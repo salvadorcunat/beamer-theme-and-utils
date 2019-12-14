@@ -36,6 +36,9 @@
 	clearbg/.code={
 		\setbeamertemplate{footline}[clearbg]
 	},
+	checker/.code={
+		\setbeamertemplate{footline}[checkered]
+	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
 		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
@@ -183,11 +186,11 @@
 	%\def\navposX{#2}
 	%\def\navposY{#3}
 %}
-%\newlength{\boretmade@progressinheadfoot}
-%\newlength{\boretmade@progressinheadfoot@linewidth}
-%\setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
+\newlength{\sidelen}
+\newlength{\boretmade@progressinheadfoot}
+\newlength{\boretmade@progressinheadfoot@linewidth}
+\setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
 \setbeamertemplate{progress bar in head/foot}{
-	\vskip0pt plus 1filll
 	\begin{minipage}[c][2.0em][b]{\paperwidth}
 	\begin{columns}
 		\begin{column}{.2\paperwidth}
@@ -208,55 +211,30 @@
 				\end{tikzpicture}%
 			}
 		\end{column}
-
 		\begin{column}{.6\paperwidth}
-		%\begin{tikzpicture}[rounded corners=2pt, very thin]
-			%\setlength{\boretmade@progressinheadfoot}{%
-				%\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
-			%}%
-			%\shade[top color=topbg,bottom color=topbg,middle color=midbg]
-				%(0pt, 0.5pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
-			%\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
-				%(0pt, 0.5pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
-		%\end{tikzpicture}%
-	\begin{figure}[htpb]
-		\begin{tikzpicture}[xscale=1.0, yscale=0.5]
-		\newlength{\sidelen}
-		\setlength{\sidelen}{\textwidth/\inserttotalframenumber}
-		\typeout{side = \the\sidelen}
-		\foreach \x in {1,3,...,\inserttotalframenumber}
-			{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
-				\pgfsetcolor{\midtone};
-				\pgfusepath{fill};
-				\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \sidelen / 2) {\x};}
-		\foreach \x in {2,4,...,\inserttotalframenumber}
-			{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
-				\pgfsetcolor{\lighttone};
-				\pgfusepath{fill};
-				\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \sidelen / 2) {\x};}
-		\pgfpathrectanglecorners{\pgfpoint{\insertframenumber*\sidelen}{0}}{\pgfpoint{\sidelen*(\insertframenumber+1.0)}{\sidelen}};
-			\pgfsetcolor{white};
-			\pgfusepath{fill};
-		\foreach \x in {1,2,...,\inserttotalframenumber}
-			{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
-				\pgfsetcolor{\darktone};
-				\pgfusepath{draw};}
-			\node[anchor=center, \darktone, font=\Tiny] at (\insertframenumber*\sidelen+\sidelen/2, \sidelen / 2) {\insertframenumber};
-	\end{tikzpicture}
-	\end{figure}
+			\begin{figure}[htpb]
+				\begin{tikzpicture}[rounded corners=2pt, very thin]
+					\setlength{\boretmade@progressinheadfoot}{%
+						\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
+					}%
+					\shade[top color=topbg,bottom color=topbg,middle color=midbg]
+						(0pt, 0.5pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
+					\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
+						(0pt, 0.5pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+				\end{tikzpicture}%
+			\end{figure}
 		\end{column}
-
 		\begin{column}{.2\paperwidth}
-				\begin{tikzpicture}[overlay]
-					\useasboundingbox(0.5,0) rectangle(2.25ex,2.5pt);
-					\node[anchor=nord east, font=\tiny] at (0.5, -1.3em){
-						\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
-							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
-						}{
-							\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
-						}
+			\begin{tikzpicture}[overlay]
+				\useasboundingbox(0.5,0) rectangle(2.25ex,2.5pt);
+				\node[anchor=nord east, font=\tiny] at (0.5, -1.3em){
+					\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}{\true}{\false}}}{
+						\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
+					}{
+						\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
 					}
-				\end{tikzpicture}
+				}
+			\end{tikzpicture}
 			\ifbool{boolLogo}{
 				\begin{tikzpicture}[overlay]
 					\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}};
@@ -278,9 +256,83 @@
 	\end{minipage}
 }
 
+\setbeamertemplate{checker bar in head/foot}{
+	\begin{minipage}[c][2.0em][b]{\paperwidth}
+	\begin{columns}
+		\begin{column}{.2\paperwidth}
+			\ifdefstring{\flNavSym}{left}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=west] at (\navposX, \navposY){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+						\insertsectionnavigationsymbol
+						\insertbackfindforwardnavigationsymbol
+						}
+					}
+				\end{tikzpicture}
+			}{
+				\begin{tikzpicture}
+					\useasboundingbox(0,0) rectangle(-2.25ex,2.5pt);
+					\node[anchor=center, font=\tiny] at (.5\textwidth,-1.0em){\insertsectionhead};
+				\end{tikzpicture}%
+			}
+		\end{column}
+
+		\begin{column}{.7\paperwidth}
+			\begin{figure}[htpb]
+				\begin{tikzpicture}[xscale=1.0, yscale=0.5]
+					\setlength{\sidelen}{\textwidth/\inserttotalframenumber}
+					\typeout{side = \the\sidelen}
+					\foreach \x in {1,3,...,\inserttotalframenumber}
+						{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
+							\pgfsetcolor{\midtone};
+							\pgfusepath{fill};
+							\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \sidelen / 2) {\x};}
+					\foreach \x in {2,4,...,\inserttotalframenumber}
+						{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
+							\pgfsetcolor{\lighttone};
+							\pgfusepath{fill};
+							\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \sidelen / 2) {\x};}
+					\pgfpathrectanglecorners{\pgfpoint{\insertframenumber*\sidelen}{0}}{\pgfpoint{\sidelen*(\insertframenumber+1.0)}{\sidelen}};
+						\pgfsetcolor{\darktone};
+						\pgfusepath{fill};
+					\foreach \x in {1,2,...,\inserttotalframenumber}
+						{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{0}}{\pgfpoint{\sidelen*(\x+1.0)}{\sidelen}};
+							\pgfsetcolor{\darktone};
+							\pgfusepath{draw};}
+					\node[anchor=center, \lighttone, font=\Tiny] at (\insertframenumber*\sidelen+\sidelen/2, \sidelen / 2) {\insertframenumber};
+				\end{tikzpicture}
+			\end{figure}
+		\end{column}
+
+		\begin{column}{.1\paperwidth}
+			\ifbool{boolLogo}{
+				\begin{tikzpicture}[overlay]
+					\node[anchor=center] at (.5\textwidth, 2.5pt){\includegraphics[height=1.0cm]{\flLogo}};
+				\end{tikzpicture}
+			}{}
+			\ifdefstring{\flNavSym}{right}{
+				\setbeamertemplate{navigation symbols}{}
+				\begin{tikzpicture}[overlay]
+					\node[anchor=center] at (\navposX, \navposY-1.0em){
+						\setbeamertemplate{navigation symbols}[horizontal]{
+							\insertsectionnavigationsymbol
+							\insertbackfindforwardnavigationsymbol
+						}
+					}
+				\end{tikzpicture}
+			}{}
+		\end{column}
+	\end{columns}
+	\end{minipage}
+}
+
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+}
+\defbeamertemplate{footline}{checkered}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{checker bar in head/foot}}%
 }
 \defbeamertemplate{footline}{reversed}{%
 	\colorlet{topbg}{\darktone!50!black}
