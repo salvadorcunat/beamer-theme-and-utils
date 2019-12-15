@@ -34,11 +34,13 @@
 \newcommand{\midtone}{}
 \newcommand{\lighttone}{}
 \newcommand{\darktone}{}
+\newcommand{\solvent}{}
 
 \pgfkeys{
 	/boretmade/color/tone/.cd,
 	.is choice,
 		blue/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mBgBlue}
 			\renewcommand{\lighttone}{mLightBlue}
 			\renewcommand{\darktone}{mDarkBlue}
@@ -46,43 +48,49 @@
 			\renewcommand{\frametitlefg}{white}
 		},
 		teal/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mMedTeal}
 			\renewcommand{\lighttone}{mLightTeal}
 			\renewcommand{\darktone}{mDarkTeal}
 			\renewcommand{\frametitlebg}{\darktone}
-			\renewcommand{\frametitlefg}{\lighttone!50!white}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
 		},
 		red/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mMedRed}
 			\renewcommand{\lighttone}{mLightRed}
 			\renewcommand{\darktone}{mDarkRed}
 			\renewcommand{\frametitlebg}{\darktone}
-			\renewcommand{\frametitlefg}{\lighttone!50!white}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
 		},
 		pink/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mMedPink}
 			\renewcommand{\lighttone}{mLightPink}
 			\renewcommand{\darktone}{mDarkPink}
 			\renewcommand{\frametitlebg}{\darktone}
-			\renewcommand{\frametitlefg}{\lighttone!50!white}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
 		},
 		green/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mMedGreen}
 			\renewcommand{\lighttone}{mLightGreen}
 			\renewcommand{\darktone}{mDarkGreen}
 			\renewcommand{\frametitlebg}{\darktone}
-			\renewcommand{\frametitlefg}{\lighttone!50!white}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
 		},
 		orange/.code={
+			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mMedOrange}
 			\renewcommand{\lighttone}{mLightOrange}
 			\renewcommand{\darktone}{mDarkOrange}
 			\renewcommand{\frametitlebg}{\darktone}
-			\renewcommand{\frametitlefg}{\lighttone!50!white}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
 		},
 		blackandwhite/.code={
-			\renewcommand{\midtone}{black!75!white}
-			\renewcommand{\lighttone}{black!25!white}
+			\renewcommand{\solvent}{white}
+			\renewcommand{\midtone}{black!75!\solvent}
+			\renewcommand{\lighttone}{black!25!\solvent}
 			\renewcommand{\darktone}{black}
 			\renewcommand{\frametitlebg}{\darktone}
 			\renewcommand{\frametitlefg}{\lighttone}
@@ -94,7 +102,7 @@
 	.is choice,
 	normal/.code={
 		\setbeamercolor*{block title}{fg=\frametitlefg, bg=\frametitlebg}
-		\setbeamercolor*{block body}{fg=black, bg=\midtone!20!white}
+		\setbeamercolor*{block body}{fg=black, bg=\midtone!20!\solvent}
 	},
 	reversed/.code={
 		\setbeamercolor*{block title}{fg=\frametitlebg, bg=\frametitlefg}
