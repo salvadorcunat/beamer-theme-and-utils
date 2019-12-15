@@ -172,20 +172,21 @@
 % navigation bar on the right/left of the footline.	If on the left, the section
 % won't be displayed
 
-%\def\flLogo{}
-%\providebool{boolLogo}
-%\def\flNavSym{}
-%\newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
-	%\booltrue{boolLogo}
-	%\def\flLogo{#1}
-	%\def\logoposX{#2}
-	%\def\logoposY{#3}
-%}
-%\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
-	%\def\flNavSym{#1}
-	%\def\navposX{#2}
-	%\def\navposY{#3}
-%}
+\def\flLogo{}
+\providebool{boolLogo}
+\def\flNavSym{}
+\newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
+	\booltrue{boolLogo}
+	\def\flLogo{#1}
+	\def\logoposX{#2}
+	\def\logoposY{#3}
+}
+\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
+	\def\flNavSym{#1}
+	\def\navposX{#2}
+	\def\navposY{#3}
+}
+\providebool{isPbar}
 \newlength{\sidelen}
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
