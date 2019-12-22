@@ -39,6 +39,9 @@
 	checker/.code={
 		\setbeamertemplate{footline}[checkered]
 	},
+	infochecker/.code={
+		\setbeamertemplate{footline}[infochecker]
+	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
 		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
@@ -213,7 +216,7 @@
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
 		\useasboundingbox(0.5,0) rectangle( #4, #5);
-		\node[anchor=nord east, font=\tiny] at ( #2, #3){
+		\node[anchor=north east, font=\tiny] at ( #2, #3){
 			\ifbool{isPbar}{
 				\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
@@ -311,6 +314,108 @@
 		\end{columns}
 	\end{minipage}
 }
+\def\inserttotalsectionnumber{\beamer@sectionmax}
+\newcounter{factor}
+\setcounter{factor}{0}
+
+% Getting section names other than current is pretty hackish.
+% Thanks David Carlisle for your contibution in
+% https://tex.stackexchange.com/questions/15778/accessing-other-slides-titles-in-beamer/16933#16933
+%
+\g@addto@macro\beamer@lastminutepatches{%
+  {%
+    \def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}}}%
+    \def\slideentry#1#2#3#4#5#6{}%
+    \dohead%
+  }%
+}
+\newcommand*{\getsection}[1][1]{
+	\setcounter{factor}{#1 - \c@section}
+	\bgroup\advance\c@section by \value{factor}\relax
+	\@ifstar{\@nameuse{secnameshort\the\c@section}\egroup}{\@nameuse{secname\the\c@section}\egroup}
+}
+
+\setbeamertemplate{infochecker in head/foot}{
+	\begin{minipage}[t][2.0em][b]{\paperwidth}
+		\begin{columns}
+			\begin{column}{.9\paperwidth}
+				\begin{figure}[htpb]
+					\begin{tikzpicture}	%[xscale=1.0, yscale=0.5]
+						\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
+						\foreach \x in {1,3,...,\inserttotalsectionnumber}
+							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								\pgfsetcolor{\midtone};
+								\pgfusepath{fill};
+								\typeout{    get head = \getsection{\x} }
+								\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\getsection[\x]};}
+						\foreach \x in {2,4,...,\inserttotalsectionnumber}
+							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								\pgfsetcolor{\lighttone};
+								\pgfusepath{fill};
+								\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\getsection[\x]};}
+						\foreach \x in {1,2,...,\inserttotalsectionnumber}
+							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								\pgfsetcolor{\darktone};
+								\pgfusepath{draw};}
+						\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertsectionnumber+1.0)}{\lenY}};
+							\pgfsetcolor{\darktone};
+							\pgfusepath{fill};
+						\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sidelen+\sidelen/2, \numpos) {\insertsectionhead};
+
+
+
+						%\begin{figure}[htpb]
+					%\begin{tikzpicture}	%[xscale=1.0, yscale=0.5]
+						%% Save current section number
+						%\setcounter{currentsecnum}{\c@section}
+						%\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
+%%debug
+						%\typeout{Last section = \the\inserttotalsectionnumber}
+						%\typeout{sectioncount = \the\beamer@sectioncount}
+						%\typeout{csection = \the\c@section}
+						%\typeout{cpage = \the\c@page}
+						%\typeout{currentsecnum = \arabic{currentsecnum}}
+						%\typeout{side length = \the\sidelen}
+%%debug
+						%\foreach \x in {1,3,...,\inserttotalsectionnumber}
+							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								%\pgfsetcolor{\midtone};
+								%\pgfusepath{fill};
+								%\setcounter{section}{\x}
+								%%\hyperlink{Navigation\beamer@startpageofsection}
+%%debug
+								%\typeout{ Sección \arabic{section} --> \insertsectionhead }
+%%debug
+								%%\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\insertsectionhead};}
+								%\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\hyperlink{Navigation\the\c@section}};}
+						%\foreach \x in {2,4,...,\inserttotalsectionnumber}
+							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								%\pgfsetcolor{\lighttone};
+								%\pgfusepath{fill};
+								%\setcounter{section}{\x}
+								%%\hyperlink{Navigation\beamer@startpageofsection}
+								%\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\hyperlink{Navigation\the\c@section}};}
+						%\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertsectionnumber+1.0)}{\lenY}};
+							%\pgfsetcolor{\darktone};
+							%\pgfusepath{fill};
+						%\foreach \x in {1,2,...,\inserttotalsectionnumber}
+							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
+								%\pgfsetcolor{\darktone};
+								%\pgfusepath{draw};}
+						%\setcounter{section}{\arabic{currentsecnum}}
+						%%\hyperlink{Navigation\beamer@startpageofsection}
+						%\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sidelen+\sidelen/2, \numpos) {\insertsectionnavigationhorizontal{\textwidth}{}{}};
+						%\insertsectionnavigationhorizontal{\textwidth}{}{}
+					\end{tikzpicture}
+				\end{figure}
+				%\boretmade@dohead
+			\end{column}
+			\begin{column}{.1\paperwidth}
+				\placelastcolinfootline{c}{0.5}{-1.3em}
+			\end{column}
+		\end{columns}
+	\end{minipage}
+}
 
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
@@ -318,6 +423,9 @@
 }
 \defbeamertemplate{footline}{checkered}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{checker bar in head/foot}}%
+}
+\defbeamertemplate{footline}{infochecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{infochecker in head/foot}}%
 }
 \defbeamertemplate{footline}{reversed}{%
 	\colorlet{topbg}{\darktone!50!black}
@@ -336,10 +444,10 @@
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
 
-\newcommand\boretmade@placefootline{
-	\setbeamertemplate{footline}[plain]
-	\usebeamertemplate{footline}
-}
+%\newcommand\boretmade@placefootline{
+	%\setbeamertemplate{footline}[plain]
+	%\usebeamertemplate{footline}
+%}
 
 
 % Bibliography without brackets.	Call \nbcite{my stuff}
