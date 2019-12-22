@@ -314,12 +314,13 @@
 		\end{columns}
 	\end{minipage}
 }
+
 \def\inserttotalsectionnumber{\beamer@sectionmax}
 \newcounter{factor}
 \setcounter{factor}{0}
 
 % Getting section names other than current is pretty hackish.
-% Thanks David Carlisle for your contibution in
+% Thanks to David Carlisle for his superb contribution in
 % https://tex.stackexchange.com/questions/15778/accessing-other-slides-titles-in-beamer/16933#16933
 %
 \g@addto@macro\beamer@lastminutepatches{%
@@ -335,12 +336,15 @@
 	\@ifstar{\@nameuse{secnameshort\the\c@section}\egroup}{\@nameuse{secname\the\c@section}\egroup}
 }
 
+% Draw a checkered box footline with the sections in it, highlighting the
+% current one. Useful up to 5/7 sections.
+%
 \setbeamertemplate{infochecker in head/foot}{
 	\begin{minipage}[t][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{.9\paperwidth}
 				\begin{figure}[htpb]
-					\begin{tikzpicture}	%[xscale=1.0, yscale=0.5]
+					\begin{tikzpicture}
 						\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
 						\foreach \x in {1,3,...,\inserttotalsectionnumber}
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
@@ -361,54 +365,8 @@
 							\pgfsetcolor{\darktone};
 							\pgfusepath{fill};
 						\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sidelen+\sidelen/2, \numpos) {\insertsectionhead};
-
-
-
-						%\begin{figure}[htpb]
-					%\begin{tikzpicture}	%[xscale=1.0, yscale=0.5]
-						%% Save current section number
-						%\setcounter{currentsecnum}{\c@section}
-						%\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
-%%debug
-						%\typeout{Last section = \the\inserttotalsectionnumber}
-						%\typeout{sectioncount = \the\beamer@sectioncount}
-						%\typeout{csection = \the\c@section}
-						%\typeout{cpage = \the\c@page}
-						%\typeout{currentsecnum = \arabic{currentsecnum}}
-						%\typeout{side length = \the\sidelen}
-%%debug
-						%\foreach \x in {1,3,...,\inserttotalsectionnumber}
-							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								%\pgfsetcolor{\midtone};
-								%\pgfusepath{fill};
-								%\setcounter{section}{\x}
-								%%\hyperlink{Navigation\beamer@startpageofsection}
-%%debug
-								%\typeout{ Sección \arabic{section} --> \insertsectionhead }
-%%debug
-								%%\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\insertsectionhead};}
-								%\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\hyperlink{Navigation\the\c@section}};}
-						%\foreach \x in {2,4,...,\inserttotalsectionnumber}
-							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								%\pgfsetcolor{\lighttone};
-								%\pgfusepath{fill};
-								%\setcounter{section}{\x}
-								%%\hyperlink{Navigation\beamer@startpageofsection}
-								%\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\hyperlink{Navigation\the\c@section}};}
-						%\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertsectionnumber+1.0)}{\lenY}};
-							%\pgfsetcolor{\darktone};
-							%\pgfusepath{fill};
-						%\foreach \x in {1,2,...,\inserttotalsectionnumber}
-							%{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								%\pgfsetcolor{\darktone};
-								%\pgfusepath{draw};}
-						%\setcounter{section}{\arabic{currentsecnum}}
-						%%\hyperlink{Navigation\beamer@startpageofsection}
-						%\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sidelen+\sidelen/2, \numpos) {\insertsectionnavigationhorizontal{\textwidth}{}{}};
-						%\insertsectionnavigationhorizontal{\textwidth}{}{}
 					\end{tikzpicture}
 				\end{figure}
-				%\boretmade@dohead
 			\end{column}
 			\begin{column}{.1\paperwidth}
 				\placelastcolinfootline{c}{0.5}{-1.3em}
@@ -443,12 +401,6 @@
 	\color{\midtone}
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
-
-%\newcommand\boretmade@placefootline{
-	%\setbeamertemplate{footline}[plain]
-	%\usebeamertemplate{footline}
-%}
-
 
 % Bibliography without brackets.	Call \nbcite{my stuff}
 \newif\ifnobrackets
