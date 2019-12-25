@@ -204,7 +204,8 @@
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
 
 % Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
-\newcommandx{\placefirstcolinfootline}[4][3=-2.25ex, 4=2.5pt]{
+\newcommandx{\placefirstcolinfootline}[2]{
+				\begin{figure}[htpb]
 	\ifdefstring{\flNavSym}{left}{
 		\setbeamertemplate{navigation symbols}{}
 		\begin{tikzpicture}[overlay]
@@ -217,9 +218,15 @@
 		\end{tikzpicture}
 	}{
 		\begin{tikzpicture}
-			\useasboundingbox(0,0) rectangle( #3, #4);
-			\node[anchor=center, font=\tiny] at ( #1, #2){\insertsectionhead};
+				\pgfpathrectanglecorners{\pgfpoint{-.1\textwidth}{0.0}}{\pgfpoint{\textwidth}{-2em}};
+				\pgfsetcolor{\midtone!50!\lighttone};
+				\pgfusepath{fill};
+				\pgfpathrectanglecorners{\pgfpoint{-.1\textwidth}{0.0}}{\pgfpoint{\textwidth}{-2em}};
+				\pgfsetcolor{\darktone};
+				\pgfusepath{draw};
+				\node[anchor=center, color=\darktone, font=\tiny] at ( #1, #2){\insertsectionhead};
 		\end{tikzpicture}%
+	\end{figure}
 	}
 }
 
