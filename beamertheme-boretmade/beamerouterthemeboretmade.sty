@@ -197,6 +197,8 @@
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
+
+% Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
 \newcommandx{\placefirstcolinfootline}[4][3=-2.25ex, 4=2.5pt]{
 	\ifdefstring{\flNavSym}{left}{
 		\setbeamertemplate{navigation symbols}{}
@@ -215,11 +217,14 @@
 		\end{tikzpicture}%
 	}
 }
+
+%Macro for the right side column ( 1=p if progressbar; 2&3 = x&y positions; 4&5 = x&y offsets)
 \newcommandx{\placelastcolinfootline}[5][4=-2.25ex, 5=2.5pt]{
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
 		\useasboundingbox(0.5,0) rectangle( #4, #5);
 		\node[anchor=north east, font=\tiny] at ( #2, #3){
+			% For progress bar show frame number of frame/total depending on avaliable room	
 			\ifbool{isPbar}{
 				\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
@@ -229,11 +234,13 @@
 			}{}
 		}
 	\end{tikzpicture}
+	%place logo if needed
 	\ifbool{boolLogo}{
 		\begin{tikzpicture}[overlay]
 			\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}};
 		\end{tikzpicture}
 	}{}
+	%place shortened navigation symbols if needed
 	\ifdefstring{\flNavSym}{right}{
 		\setbeamertemplate{navigation symbols}{}
 		\begin{tikzpicture}[overlay]
@@ -247,6 +254,7 @@
 	}{}
 }
 
+% Full footline for progress bar / 3 columns environment
 \setbeamertemplate{progress bar in head/foot}{
 	\begin{minipage}[c][2.0em][b]{\paperwidth}
 		\begin{columns}
@@ -254,6 +262,7 @@
 				\placefirstcolinfootline{.5\textwidth}{-1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
+				% set the progress bar itself
 				\begin{figure}[htpb]
 					\begin{tikzpicture}[rounded corners=2pt, very thin]
 						\setlength{\boretmade@progressinheadfoot}{%
@@ -273,14 +282,16 @@
 	\end{minipage}
 }
 
+% An horizontal checker bar that show the frame numbers
+% highlighting the current one.
 \newlength{\lenY}
-\deflength{\lenY}{0.8em}
+\deflength{\lenY}{0.8em}				% height of the bar
 \newlength{\baseY}
-\deflength{\baseY}{0.2em}
+\deflength{\baseY}{0.2em}				% y offset
 \newlength{\numpos}
-\deflength{\numpos}{(\lenY+\baseY)/2}
+\deflength{\numpos}{(\lenY+\baseY)/2}	% Y position of the frame number (center of box)
 \setbeamertemplate{checker bar in head/foot}{
-	\setlength{\colcenterwidth}{.7\paperwidth}
+	\setlength{\colcenterwidth}{.7\paperwidth}	% set columns width, left uses default
 	\setlength{\colrightwidth}{.1\paperwidth}
 	\begin{minipage}[t][2.0em][b]{\paperwidth}
 		\begin{columns}
@@ -290,25 +301,30 @@
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[htpb]
 					\begin{tikzpicture}
+						% set the width of the boxes
 						\setlength{\sidelen}{\textwidth/\inserttotalframenumber}
-						\typeout{side = \the\sidelen}
+						% place odd boxes and its frame numbers
 						\foreach \x in {1,3,...,\inserttotalframenumber}
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
 								\pgfsetcolor{\midtone};
 								\pgfusepath{fill};
 								\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\x};}
+						% place even boxes and its frame numbers			
 						\foreach \x in {2,4,...,\inserttotalframenumber}
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
 								\pgfsetcolor{\lighttone};
 								\pgfusepath{fill};
 								\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\x};}
+						% draw current frame box in highlighted color	
 						\pgfpathrectanglecorners{\pgfpoint{\insertframenumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertframenumber+1.0)}{\lenY}};
 							\pgfsetcolor{\darktone};
 							\pgfusepath{fill};
+						% draw a frame around the boxes
 						\foreach \x in {1,2,...,\inserttotalframenumber}
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
 								\pgfsetcolor{\darktone};
 								\pgfusepath{draw};}
+						% place current frame number in reversed color
 						\node[anchor=center, \lighttone, font=\Tiny] at (\insertframenumber*\sidelen+\sidelen/2, \numpos) {\insertframenumber};
 					\end{tikzpicture}
 				\end{figure}
@@ -338,7 +354,7 @@
 \newcommand*{\getsection}[1][1]{
 	\setcounter{factor}{#1 - \c@section}
 	\bgroup\advance\c@section by \value{factor}\relax
-	\@ifstar{\@nameuse{secnameshort\the\c@section}\egroup}{\@nameuse{secname\the\c@section}\egroup}
+	\@ifstar{\@nameuse{secname\the\c@section}\egroup}{\@nameuse{secnameshort\the\c@section}\egroup}
 }
 
 % Draw a checkered box footline with the sections in it, highlighting the
