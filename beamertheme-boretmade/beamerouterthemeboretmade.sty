@@ -205,18 +205,18 @@
 
 % Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
 \newcommandx{\placefirstcolinfootline}[2]{
-				\begin{figure}[htpb]
-	\ifdefstring{\flNavSym}{left}{
-		\setbeamertemplate{navigation symbols}{}
-		\begin{tikzpicture}[overlay]
-			\node[anchor=west] at (\navposX, \navposY){
-				\setbeamertemplate{navigation symbols}[horizontal]{
-					\insertsectionnavigationsymbol
-					\insertbackfindforwardnavigationsymbol
+	\begin{figure}[htpb]
+		\ifdefstring{\flNavSym}{left}{
+			\setbeamertemplate{navigation symbols}{}
+			\begin{tikzpicture}[overlay]
+				\node[anchor=west] at (\navposX, \navposY){
+					\setbeamertemplate{navigation symbols}[horizontal]{
+						\insertsectionnavigationsymbol
+						\insertbackfindforwardnavigationsymbol
+					}
 				}
-			}
-		\end{tikzpicture}
-	}{
+			\end{tikzpicture}
+		}{
 		\begin{tikzpicture}
 				\pgfpathrectanglecorners{\pgfpoint{-.1\textwidth}{0.0}}{\pgfpoint{\textwidth}{-2em}};
 				\pgfsetcolor{\midtone!50!\lighttone};
