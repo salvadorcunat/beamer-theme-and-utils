@@ -177,14 +177,19 @@
 
 \def\flLogo{}
 \providebool{boolLogo}
+\providebool{boolflLogo}
 \def\flNavSym{}
-\newcommandx{\logoinfootline}[3][2=1, 3=0.5]{
-	\booltrue{boolLogo}
+\newcommandx{\logoinfootline}[3][2=1, 3=0.5]{	% 1=logo file 2&3 = X&Y positions
+	\booltrue{boolflLogo}
 	\def\flLogo{#1}
 	\def\logoposX{#2}
 	\def\logoposY{#3}
 }
-\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{
+\newcommandx{\logoinsidebar}[1]{	% 1=logo file. Positions hardcoded in sidebar theme
+	\booltrue{boolLogo}
+	\def\flLogo{#1}
+}
+\newcommandx{\navsyminfootline}[3][2=1, 3=0.2]{	% 1=left/right 2&3 = X&Y positions
 	\def\flNavSym{#1}
 	\def\navposX{#2}
 	\def\navposY{#3}
@@ -223,10 +228,10 @@
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
 		\useasboundingbox(0.5,0) rectangle( #4, #5);
-		\node[anchor=north east, font=\tiny] at ( #2, #3){
+		\node[anchor=east, font=\tiny] at ( #2, #3){
 			% For progress bar show frame number of frame/total depending on avaliable room	
 			\ifbool{isPbar}{
-				\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}}}{
+				\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
 				}{
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
@@ -235,9 +240,9 @@
 		}
 	\end{tikzpicture}
 	%place logo if needed
-	\ifbool{boolLogo}{
+	\ifbool{boolflLogo}{
 		\begin{tikzpicture}[overlay]
-			\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[height=1.0cm]{\flLogo}};
+			\node[anchor=east] at (\logoposX, \logoposY){\includegraphics[width=1.0cm]{\flLogo}};
 		\end{tikzpicture}
 	}{}
 	%place shortened navigation symbols if needed
@@ -362,7 +367,7 @@
 %
 \setbeamertemplate{infochecker in head/foot}{
 	% set columns sizes so we can use the full paper size if there is no navsym or logo
-	\ifboolexpr{test{\ifdefstring{\flLogo}{right}} or test{\ifdefstring{\flNavSym}{right}}}{
+	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 		\setlength{\colcenterwidth}{.9\paperwidth}
 		\setlength{\colrightwidth}{.1\paperwidth}
 	}{
@@ -378,7 +383,6 @@
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
 								\pgfsetcolor{\midtone};
 								\pgfusepath{fill};
-								\typeout{    get head = \getsection{\x} }
 								\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\getsection[\x]};}
 						\foreach \x in {2,4,...,\inserttotalsectionnumber}
 							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
@@ -396,7 +400,7 @@
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
-			\ifboolexpr{bool{boolLogo} or test{\ifdefstring{\flNavSym}{right}}}{
+			\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 				\begin{column}{\colrightwidth}
 					\placelastcolinfootline{c}{0.5}{-1.3em}
 				\end{column}
