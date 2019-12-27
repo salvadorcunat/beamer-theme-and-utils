@@ -199,6 +199,8 @@
 \newlength{\colleftwidth}\setlength{\colleftwidth}{.2\paperwidth}			% set default column sizes for footline
 \newlength{\colcenterwidth}\setlength{\colcenterwidth}{.6\paperwidth}
 \newlength{\colrightwidth}\setlength{\colrightwidth}{.2\paperwidth}
+\def\framenumXpos{-7em} 	%set default X positions for frame numbers
+\def\framenumYpos{0}			%set default Y positions for frame numbers
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
@@ -231,10 +233,11 @@
 }
 
 %Macro for the right side column ( 1=p if progressbar; 2&3 = x&y positions; 4&5 = x&y offsets)
-\newcommandx{\placelastcolinfootline}[5][4=-2.25ex, 5=2.5pt]{
+\newcommandx{\placelastcolinfootline}[3]{
+	\begin{figure}[htpb]
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
-		\useasboundingbox(0.5,0) rectangle( #4, #5);
+		%\useasboundingbox(0.5,0) rectangle( #4, #5);
 		\node[anchor=east, font=\tiny] at ( #2, #3){
 			% For progress bar show frame number of frame/total depending on avaliable room	
 			\ifbool{isPbar}{
@@ -264,10 +267,18 @@
 			}
 		\end{tikzpicture}
 	}{}
+\end{figure}
 }
 
 % Full footline for progress bar / 3 columns environment
 \setbeamertemplate{progress bar in head/foot}{
+	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
+		% do nothing, default measures if logo or navsym on right side
+	}{
+		\setlength{\colcenterwidth}{.7\paperwidth}
+		\setlength{\colrightwidth}{.1\paperwidth}
+		\def\framenumXpos{0}
+	}
 	\begin{minipage}[c][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{\colleftwidth}
@@ -288,7 +299,7 @@
 				\end{figure}
 			\end{column}
 			\begin{column}{\colrightwidth}
-				\placelastcolinfootline{p}{0.5}{-1.3em}
+				\placelastcolinfootline{p}{\framenumXpos}{\framenumYpos}
 			\end{column}
 		\end{columns}
 	\end{minipage}
