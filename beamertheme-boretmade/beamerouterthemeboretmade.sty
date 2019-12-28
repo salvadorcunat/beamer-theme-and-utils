@@ -207,7 +207,7 @@
 
 % Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
 \newcommandx{\placefirstcolinfootline}[2]{
-	\begin{figure}[htpb]
+	\begin{figure}[b]
 		\ifdefstring{\flNavSym}{left}{
 			\setbeamertemplate{navigation symbols}{}
 			\begin{tikzpicture}[overlay]
@@ -234,7 +234,7 @@
 
 %Macro for the right side column ( 1=p if progressbar; 2&3 = x&y positions; 4&5 = x&y offsets)
 \newcommandx{\placelastcolinfootline}[3]{
-	\begin{figure}[htpb]
+	\begin{figure}[b]
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
 		%\useasboundingbox(0.5,0) rectangle( #4, #5);
@@ -286,7 +286,7 @@
 			\end{column}
 			\begin{column}{\colcenterwidth}
 				% set the progress bar itself
-				\begin{figure}[htpb]
+				\begin{figure}[b]
 					\begin{tikzpicture}[rounded corners=2pt, very thin]
 						\setlength{\boretmade@progressinheadfoot}{%
 							\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
@@ -322,7 +322,7 @@
 				\placefirstcolinfootline{.5\textwidth}{-1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
-				\begin{figure}[htpb]
+				\begin{figure}[b]
 					\begin{tikzpicture}
 						% set the width of the boxes
 						\setlength{\sidelen}{\textwidth/\inserttotalframenumber}
@@ -394,7 +394,7 @@
 	\begin{minipage}[t][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{\colcenterwidth}
-				\begin{figure}[htpb]
+				\begin{figure}[b]
 					\begin{tikzpicture}
 						\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
 						\foreach \x in {1,3,...,\inserttotalsectionnumber}
