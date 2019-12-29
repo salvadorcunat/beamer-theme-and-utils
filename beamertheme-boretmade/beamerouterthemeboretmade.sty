@@ -208,16 +208,13 @@
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
-\newlength{\lenY}
-\setlength{\lenY}{0.5em}				% height of the bar
+\newlength{\lenY}\setlength{\lenY}{0.8em}				% height of the bar
 \newlength{\framebaseY}
 \setlength{\framebaseY}{0pt}				% y offset
 \newlength{\sectionbaseY}
 \setlength{\sectionbaseY}{0pt}				% y offset
 \newlength{\framenumpos}
 \newlength{\sectionnumpos}
-\setlength{\framenumpos}{(\lenY+\framebaseY)/2}	% Y position of the frame number (center of box)
-\setlength{\sectionnumpos}{(\lenY+\sectionbaseY)/2}	% Y position of the section short name (center of box)
 \def\inserttotalsectionnumber{\beamer@sectionmax}
 \newcounter{factor}\setcounter{factor}{0}	% tmp counter to get sections names
 \newcounter{tmpval}	% a temp variable for integers
@@ -305,6 +302,7 @@
 }
 
 \newcommandx\drawinfochecker[3]{		% 1=whidth 2=height 3= y offset
+	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
 	\setlength{\sectionsidelen}{#1/\inserttotalsectionnumber}
 	\foreach \x in {1,3,...,\inserttotalsectionnumber}
 		{\setcounter{tmpval}{\x - 1}
@@ -330,6 +328,8 @@
 }
 
 \newcommandx\drawframechecker[3]{
+	% Y position of the frame number (center of box)
+	\setlength{\framenumpos}{(#2 + \framebaseY)/2}
 	% set the width of the boxes
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
 	% place odd boxes and its frame numbers
@@ -457,9 +457,9 @@
 				\begin{figure}[b]
 					\begin{center}
 						\begin{tikzpicture}
-							\drawframechecker{\textwidth}{\lenY}{0}
-							\pgftransformyshift{\lenY}
-							\drawinfochecker{\textwidth}{\lenY}{0}
+							\drawframechecker{\textwidth}{.7\lenY}{0}
+							\pgftransformyshift{.7\lenY}
+							\drawinfochecker{\textwidth}{.7\lenY}{0}
 						\end{tikzpicture}
 					\end{center}
 				\end{figure}
