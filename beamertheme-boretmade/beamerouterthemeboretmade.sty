@@ -203,13 +203,13 @@
 \newlength{\colleftwidth}\setlength{\colleftwidth}{.2\paperwidth}			% set default column sizes for footline
 \newlength{\colcenterwidth}\setlength{\colcenterwidth}{.6\paperwidth}
 \newlength{\colrightwidth}\setlength{\colrightwidth}{.2\paperwidth}
-\def\framenumXpos{-7em} 	%set default X positions for frame numbers
-\def\framenumYpos{0}			%set default Y positions for frame numbers
+\def\framenumXpos{-7em} 	%set default X positions for frame numbers in progressbar
+\def\framenumYpos{0}			%set default Y positions for frame numbers in progressbar
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
 \newlength{\lenY}
-\setlength{\lenY}{0.8em}				% height of the bar
+\setlength{\lenY}{0.5em}				% height of the bar
 \newlength{\framebaseY}
 \setlength{\framebaseY}{0pt}				% y offset
 \newlength{\sectionbaseY}
@@ -217,9 +217,9 @@
 \newlength{\framenumpos}
 \newlength{\sectionnumpos}
 \setlength{\framenumpos}{(\lenY+\framebaseY)/2}	% Y position of the frame number (center of box)
-\setlength{\sectionnumpos}{(\lenY+\sectionbaseY)/2}	% Y position of the frame number (center of box)
+\setlength{\sectionnumpos}{(\lenY+\sectionbaseY)/2}	% Y position of the section short name (center of box)
 \def\inserttotalsectionnumber{\beamer@sectionmax}
-\newcounter{factor}\setcounter{factor}{0}
+\newcounter{factor}\setcounter{factor}{0}	% tmp counter to get sections names
 \newcounter{tmpval}	% a temp variable for integers
 
 % Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
@@ -249,7 +249,7 @@
 	}
 }
 
-%Macro for the right side column ( 1=p if progressbar; 2&3 = x&y positions; 4&5 = x&y offsets)
+%Macro for the right side column ( 1=p if progressbar; 2&3 = x&y positions )
 \newcommandx{\placelastcolinfootline}[3]{
 	\begin{figure}[b]
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
