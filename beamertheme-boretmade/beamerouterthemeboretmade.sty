@@ -42,6 +42,9 @@
 	infochecker/.code={
 		\setbeamertemplate{footline}[infochecker]
 	},
+	fullchecker/.code={
+		\setbeamertemplate{footline}[fullchecker]
+	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
 		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
@@ -195,7 +198,8 @@
 	\def\navposY{#3}
 }
 \providebool{isPbar}
-\newlength{\sidelen}
+\newlength{\framesidelen}
+\newlength{\sectionsidelen}
 \newlength{\colleftwidth}\setlength{\colleftwidth}{.2\paperwidth}			% set default column sizes for footline
 \newlength{\colcenterwidth}\setlength{\colcenterwidth}{.6\paperwidth}
 \newlength{\colrightwidth}\setlength{\colrightwidth}{.2\paperwidth}
@@ -204,9 +208,22 @@
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
+\newlength{\lenY}
+\setlength{\lenY}{0.8em}				% height of the bar
+\newlength{\framebaseY}
+\setlength{\framebaseY}{0pt}				% y offset
+\newlength{\sectionbaseY}
+\setlength{\sectionbaseY}{0pt}				% y offset
+\newlength{\framenumpos}
+\newlength{\sectionnumpos}
+\setlength{\framenumpos}{(\lenY+\framebaseY)/2}	% Y position of the frame number (center of box)
+\setlength{\sectionnumpos}{(\lenY+\sectionbaseY)/2}	% Y position of the frame number (center of box)
+\def\inserttotalsectionnumber{\beamer@sectionmax}
+\newcounter{factor}\setcounter{factor}{0}
+\newcounter{tmpval}	% a temp variable for integers
 
 % Macro for the left side column (1&2 = x&y positions; 3&4 = x&y offsets)
-\newcommandx{\placefirstcolinfootline}[2]{
+\newcommandx{\placefirstcolinfootline}[4]{
 	\begin{figure}[b]
 		\ifdefstring{\flNavSym}{left}{
 			\setbeamertemplate{navigation symbols}{}
@@ -220,10 +237,10 @@
 			\end{tikzpicture}
 		}{
 		\begin{tikzpicture}
-				\pgfpathrectanglecorners{\pgfpoint{-.1\textwidth}{0.0}}{\pgfpoint{\textwidth}{-2em}};
+				\pgfpathrectanglecorners{\pgfpoint{#3}{#4}}{\pgfpoint{\textwidth}{-1.0em}};
 				\pgfsetcolor{\midtone!50!\lighttone};
 				\pgfusepath{fill};
-				\pgfpathrectanglecorners{\pgfpoint{-.1\textwidth}{0.0}}{\pgfpoint{\textwidth}{-2em}};
+				\pgfpathrectanglecorners{\pgfpoint{#3}{#4}}{\pgfpoint{\textwidth}{-1.0em}};
 				\pgfsetcolor{\darktone};
 				\pgfusepath{draw};
 				\node[anchor=center, color=\darktone, font=\tiny] at ( #1, #2){\insertsectionhead};
@@ -270,6 +287,95 @@
 \end{figure}
 }
 
+% Getting section names other than current is pretty hackish.
+% Thanks to David Carlisle for his superb contribution in
+% https://tex.stackexchange.com/questions/15778/accessing-other-slides-titles-in-beamer/16933#16933
+%
+\g@addto@macro\beamer@lastminutepatches{%
+  {%
+    \def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}}}%
+    \def\slideentry#1#2#3#4#5#6{}%
+    \dohead%
+  }%
+}
+\newcommand*{\getsection}[1][1]{
+	\setcounter{factor}{#1 - \c@section}
+	\bgroup\advance\c@section by \value{factor}\relax
+	\@ifstar{\@nameuse{secname\the\c@section}\egroup}{\@nameuse{secnameshort\the\c@section}\egroup}
+}
+
+\newcommandx\drawinfochecker[3]{		% 1=whidth 2=height 3= y offset
+	%\begin{figure}[b]
+		%\begin{tikzpicture}
+			\setlength{\sectionsidelen}{#1/\inserttotalsectionnumber}
+			\typeout{ total section = \the\inserttotalsectionnumber}
+			\typeout{ sections max width = \the\#1 }
+			\typeout{ paper width = \the\paperwidth }
+			\typeout{ sections side = \the\sectionsidelen }
+			\foreach \x in {1,3,...,\inserttotalsectionnumber}
+				{\setcounter{tmpval}{\x - 1}
+				\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+					\pgfsetcolor{\midtone};
+					\pgfusepath{fill};
+					\node[anchor=center,\lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
+			\foreach \x in {2,4,...,\inserttotalsectionnumber}
+				{\setcounter{tmpval}{\x - 1}
+				\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+					\pgfsetcolor{\lighttone};
+					\pgfusepath{fill};
+				\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
+			\foreach \x in {1,2,...,\inserttotalsectionnumber}
+				{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+					\pgfsetcolor{\darktone};
+					\pgfusepath{draw};}
+			\pgfpathrectanglecorners{\pgfpoint{(\insertsectionnumber-1.0)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
+			\pgfsetcolor{\darktone};
+			\pgfusepath{fill};
+			\setcounter{tmpval}{\insertsectionnumber - 1}
+			\node[anchor=center, \lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
+		%\end{tikzpicture}
+	%\end{figure}
+}
+
+\newcommandx\drawframechecker[3]{
+				%\begin{figure}[b]
+					%\begin{tikzpicture}
+						% set the width of the boxes
+						\setlength{\framesidelen}{#1/\inserttotalframenumber}
+			\typeout{ total frames = \the\inserttotalframenumber}
+			\typeout{ frames max width = \the\#1 }
+			\typeout{ paper width = \the\paperwidth }
+			\typeout{ frame side = \the\framesidelen }
+						% place odd boxes and its frame numbers
+						\foreach \x in {1,3,...,\inserttotalframenumber}
+							{\setcounter{tmpval}{\x - 1}
+							\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
+								\pgfsetcolor{\midtone};
+								\pgfusepath{fill};
+								\node[anchor=center,\lighttone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\x};}
+						% place even boxes and its frame numbers			
+						\foreach \x in {2,4,...,\inserttotalframenumber}
+							{\setcounter{tmpval}{\x - 1}
+							\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
+								\pgfsetcolor{\lighttone};
+								\pgfusepath{fill};
+								\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\x};}
+						% draw a frame around the boxes
+						\foreach \x in {1,2,...,\inserttotalframenumber}
+							{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
+								\pgfsetcolor{\darktone};
+								\pgfusepath{draw};}
+						% draw current frame box in highlighted color	
+						\pgfpathrectanglecorners{\pgfpoint{(\insertframenumber-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\insertframenumber}{#2}};
+						\pgfsetcolor{\darktone};
+						\pgfusepath{fill};
+						% place current frame number in reversed color
+						\setcounter{tmpval}{\insertframenumber - 1}
+						\node[anchor=center, \lighttone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\insertframenumber};
+					%\end{tikzpicture}
+				%\end{figure}
+}
+
 % Full footline for progress bar / 3 columns environment
 \setbeamertemplate{progress bar in head/foot}{
 	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
@@ -307,48 +413,19 @@
 
 % An horizontal checker bar that show the frame numbers
 % highlighting the current one.
-\newlength{\lenY}
-\deflength{\lenY}{0.8em}				% height of the bar
-\newlength{\baseY}
-\deflength{\baseY}{0.2em}				% y offset
-\newlength{\numpos}
-\deflength{\numpos}{(\lenY+\baseY)/2}	% Y position of the frame number (center of box)
+
 \setbeamertemplate{checker bar in head/foot}{
 	\setlength{\colcenterwidth}{.7\paperwidth}	% set columns width, left uses default
 	\setlength{\colrightwidth}{.1\paperwidth}
 	\begin{minipage}[t][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{\colleftwidth}
-				\placefirstcolinfootline{.5\textwidth}{-1.0em}
+				\placefirstcolinfootline{.5\textwidth}{\framebaseY}{-.1\textwidth}{1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						% set the width of the boxes
-						\setlength{\sidelen}{\textwidth/\inserttotalframenumber}
-						% place odd boxes and its frame numbers
-						\foreach \x in {1,3,...,\inserttotalframenumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\midtone};
-								\pgfusepath{fill};
-								\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\x};}
-						% place even boxes and its frame numbers			
-						\foreach \x in {2,4,...,\inserttotalframenumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\lighttone};
-								\pgfusepath{fill};
-								\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\x};}
-						% draw current frame box in highlighted color	
-						\pgfpathrectanglecorners{\pgfpoint{\insertframenumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertframenumber+1.0)}{\lenY}};
-							\pgfsetcolor{\darktone};
-							\pgfusepath{fill};
-						% draw a frame around the boxes
-						\foreach \x in {1,2,...,\inserttotalframenumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\darktone};
-								\pgfusepath{draw};}
-						% place current frame number in reversed color
-						\node[anchor=center, \lighttone, font=\Tiny] at (\insertframenumber*\sidelen+\sidelen/2, \numpos) {\insertframenumber};
+						\drawframechecker{\textwidth}{\lenY}{\framebaseY}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
@@ -357,27 +434,6 @@
 			\end{column}
 		\end{columns}
 	\end{minipage}
-}
-
-\def\inserttotalsectionnumber{\beamer@sectionmax}
-\newcounter{factor}
-\setcounter{factor}{0}
-
-% Getting section names other than current is pretty hackish.
-% Thanks to David Carlisle for his superb contribution in
-% https://tex.stackexchange.com/questions/15778/accessing-other-slides-titles-in-beamer/16933#16933
-%
-\g@addto@macro\beamer@lastminutepatches{%
-  {%
-    \def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}}}%
-    \def\slideentry#1#2#3#4#5#6{}%
-    \dohead%
-  }%
-}
-\newcommand*{\getsection}[1][1]{
-	\setcounter{factor}{#1 - \c@section}
-	\bgroup\advance\c@section by \value{factor}\relax
-	\@ifstar{\@nameuse{secname\the\c@section}\egroup}{\@nameuse{secnameshort\the\c@section}\egroup}
 }
 
 % Draw a checkered box footline with the sections in it, highlighting the
@@ -396,25 +452,7 @@
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						\setlength{\sidelen}{\textwidth/\inserttotalsectionnumber}
-						\foreach \x in {1,3,...,\inserttotalsectionnumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\midtone};
-								\pgfusepath{fill};
-								\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\getsection[\x]};}
-						\foreach \x in {2,4,...,\inserttotalsectionnumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\lighttone};
-								\pgfusepath{fill};
-								\node[anchor=center,\midtone, font=\Tiny] at (\x*\sidelen+\sidelen/2, \numpos) {\getsection[\x]};}
-						\foreach \x in {1,2,...,\inserttotalsectionnumber}
-							{\pgfpathrectanglecorners{\pgfpoint{\x*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\x+1.0)}{\lenY}};
-								\pgfsetcolor{\darktone};
-								\pgfusepath{draw};}
-						\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sidelen}{\baseY}}{\pgfpoint{\sidelen*(\insertsectionnumber+1.0)}{\lenY}};
-							\pgfsetcolor{\darktone};
-							\pgfusepath{fill};
-						\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sidelen+\sidelen/2, \numpos) {\insertsectionhead};
+						\drawinfochecker{\textwidth}{\lenY}{\sectionbaseY}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
@@ -427,6 +465,26 @@
 	\end{minipage}
 }
 
+% A full checkered footline containing sections and frame numbers
+\setbeamertemplate{full checker in head/foot}{
+			\begin{minipage}[b][2.0em][b]{\paperwidth}
+		\begin{columns}
+			\begin{column}{\textwidth}
+	\begin{figure}[b]
+		\begin{center}
+		\begin{tikzpicture}
+			\typeout{ textwidth = \the\textwidth }
+			\typeout{ paperwidth = \the\paperwidth }
+			\drawframechecker{\textwidth}{\lenY}{-\lenY}
+			\drawinfochecker{\textwidth}{\lenY}{0}
+		\end{tikzpicture}
+	\end{center}
+	\end{figure}
+\end{column}
+\end{columns}
+			\end{minipage}
+}
+
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
@@ -436,6 +494,9 @@
 }
 \defbeamertemplate{footline}{infochecker}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{infochecker in head/foot}}%
+}
+\defbeamertemplate{footline}{fullchecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
 }
 \defbeamertemplate{footline}{reversed}{%
 	\colorlet{topbg}{\darktone!50!black}
