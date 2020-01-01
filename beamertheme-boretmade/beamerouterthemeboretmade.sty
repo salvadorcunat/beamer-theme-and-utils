@@ -307,30 +307,34 @@
 \newcounter{framesinsection}
 \newcommand*{\getsectionframes}[1][1]{
 	\ifnumequal{#1}{\inserttotalsectionnumber}
-		{\setcounter{framesinsection}{\@nameuse{maxframes} - \@nameuse{secfirstframe#1} + 1}}
+		{
+			\ifnumcomp{\@nameuse{secfirstframe#1}}{>}{0}{
+			\setcounter{framesinsection}{\@nameuse{maxframes} - \@nameuse{secfirstframe#1} + 1}}
+		{}}
 		{
 			\setcounter{factor}{#1 - \c@section}
 			\bgroup\advance\c@section by \value{factor}\relax
 			\setcounter{secbeginframe}{\@nameuse{secfirstframe\the\c@section}}
 			\bgroup\advance\c@section by 1\relax
-			\setcounter{framesinsection}{\@nameuse{secfirstframe\the\c@section} - \value{secbeginframe}}\egroup\egroup
-		}
+			\setcounter{framesinsection}{\@nameuse{secfirstframe\the\c@section} - \value{secbeginframe}}\egroup\egroup}
 	\csnumgdef{framesinsection#1}{\value{framesinsection}}
 }
 
 
 \newlength{\tmplen}
 \newcommandx\calcsectionsXoffset{
-	\foreach \sec in {1,2,...,\inserttotalsectionnumber}{
-		\csdimgdef{section\sec Xoffset}{\tmplen}
-		\dimdef{\tmplena}{\framesidelen * \@nameuse{framesinsection\sec}}
-		\global\advance\tmplen by \tmplena\relax
+	\ifnumcomp{\inserttotalsectionnumber}{>}{0}{
+		\foreach \sec in {1,2,...,\inserttotalsectionnumber}{
+			\csdimgdef{section\sec Xoffset}{\tmplen}
+			\dimdef{\tmplena}{\framesidelen * \@nameuse{framesinsection\sec}}
+			\global\advance\tmplen by \tmplena\relax
 %debug
 		%\typeout{ Calculated offset for section \sec = \@nameuse{section\sec Xoffset}}
 %debug
-	}
-	\global\advance\tmplen by -\tmplen  % reset temp lengths for reuse
-	\undef{\tmplena}
+		}
+		\global\advance\tmplen by -\tmplen  % reset temp lengths for reuse
+		\undef{\tmplena}}
+	{}
 }
 
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
