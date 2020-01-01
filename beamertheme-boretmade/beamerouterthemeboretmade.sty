@@ -383,11 +383,11 @@
 		\pgfusepath{draw};
 	}
 				\typeout{  LLevamos acumulado \the\tmplen }
-	\pgfpathrectanglecorners{\pgfpoint{(\insertsectionnumber-1.0)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
-	\pgfsetcolor{\darktone};
-	\pgfusepath{fill};
-	\setcounter{tmpval}{\insertsectionnumber - 1}
-	\node[anchor=center, \lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
+	%\pgfpathrectanglecorners{\pgfpoint{(\insertsectionnumber-1.0)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
+	%\pgfsetcolor{\darktone};
+	%\pgfusepath{fill};
+	%\setcounter{tmpval}{\insertsectionnumber - 1}
+	%\node[anchor=center, \lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
 	\global\advance\tmplen by -\tmplen
 }
 
