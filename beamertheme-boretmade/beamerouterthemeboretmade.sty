@@ -365,20 +365,20 @@
 		\typeout{ framesidelen vale \the\framesidelen }
 		\typeout{ Ahora sectionsidelen vale \the\sectionsidelen }
 		%\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
-		\pgfpathrectanglecorners{\pgfpoint{\tmplen}{#3}}{\pgfpoint{\tmplen + \sectionsidelen}{#2}};
+		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\global\advance\tmplen by \sectionsidelen \relax
 				\typeout{  LLevamos acumulado \the\tmplen }
 		\ifodd\x{
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
+			\node[anchor=center,\lighttone, font=\Tiny] at ((\@nameuse{section\x Xoffset}+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
 		}\else{
 			\pgfsetcolor{\lighttone};
 			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
+			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
 		}\fi
 		%\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
-		\pgfpathrectanglecorners{\pgfpoint{\tmplen}{#3}}{\pgfpoint{\tmplen + \sectionsidelen}{#2}};
+		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\pgfsetcolor{\darktone};
 		\pgfusepath{draw};
 	}
