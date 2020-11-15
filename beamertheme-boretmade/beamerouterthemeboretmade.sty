@@ -361,41 +361,29 @@
 }
 
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
+	\setlength{\framesidelen}{#1/\inserttotalframenumber}
 	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{
 		\getsectionframes[\x]
-%debug
-		\typeout{ Frames en sección \x = \@nameuse{framesinsection\x} }
-		\typeout{ Slidefactor en sección \x = \arabic{slidefactcount} }
-%debug
 	}
 	\calcsectionsXoffset
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
-	{\setcounter{tmpval}{\x -1}
-				%\getsectionframes[\x]
-		%\ifnumequal{\x}{\inserttotalsectionnumber}
-		%{\csnumdef{framesinsection\x}{\inserttotalframenumber-\number\c@tmpvala}
-				%\typeout { Sección \x frames = \@nameuse{framesinsection\x} }
-			%}
-			%{
-				%\getsectionframes[\x]
-				%\advance\c@tmpvala by \@nameuse{framesinsection\x}\relax
-				%\typeout{  advance\c@tmpvala by \@nameuse{framesinsection\x}}
-				%\typeout{  Sección \x ~tiene \@nameuse{framesinsection\x} ~frames}
-				%\ifstrequal{#4}{0pt}
-					%{\typeout{ ---> True }
-						%\setlength{\sectionsidelen}{#1/\inserttotalsectionnumber}}
-			%}
+	{%
 		\setlength{\sectionsidelen}{\framesidelen*\@nameuse{framesinsection\x}}
+%debug
 		\typeout{ Frames en sección \x = \@nameuse{framesinsection\x} }
 		\typeout{ Calculated offset for section \x = \@nameuse{section\x Xoffset}}
 		\typeout{ framesidelen vale \the\framesidelen }
 		\typeout{ Ahora sectionsidelen vale \the\sectionsidelen }
-		%\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+%debug
 		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\global\advance\tmplen by \sectionsidelen \relax
-				\typeout{  LLevamos acumulado \the\tmplen }
+%debug
+		\typeout{  LLevamos acumulado \the\tmplen }
+		\typeout{  Como máximo debería ser \the\paperwidth }
+		\typeout{  O, si hay logo, \the#1 }
+%debug
 		\ifodd\x{
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
@@ -405,17 +393,11 @@
 			\pgfusepath{fill};
 			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
 		}\fi
-		%\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
 		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\pgfsetcolor{\darktone};
 		\pgfusepath{draw};
 	}
-				\typeout{  LLevamos acumulado \the\tmplen }
-	%\pgfpathrectanglecorners{\pgfpoint{(\insertsectionnumber-1.0)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
-	%\pgfsetcolor{\darktone};
-	%\pgfusepath{fill};
-	%\setcounter{tmpval}{\insertsectionnumber - 1}
-	%\node[anchor=center, \lighttone, font=\Tiny] at ((\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
+	% Reset tmplen counter
 	\global\advance\tmplen by -\tmplen
 }
 
@@ -529,7 +511,7 @@
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						\drawinfochecker{\textwidth}{\lenY}{\sectionbaseY}
+						\drawinfochecker{\colcenterwidth}{\lenY}{0}{\the\framesidelen}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
