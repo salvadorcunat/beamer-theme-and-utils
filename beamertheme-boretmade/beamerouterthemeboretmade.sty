@@ -233,12 +233,11 @@
 		\ifdefstring{\flNavSym}{left}{
 			\setbeamertemplate{navigation symbols}{}
 			\begin{tikzpicture}[overlay]
-				\node[anchor=west] at (\navposX, \navposY){
-					\setbeamertemplate{navigation symbols}[horizontal]{
-						\insertsectionnavigationsymbol
-						\insertbackfindforwardnavigationsymbol
+				\node[anchor=west] at (\navposX, \navposY){\setbeamertemplate{navigation symbols}[horizontal]{%
+						\insertsectionnavigationsymbol%
+						\insertbackfindforwardnavigationsymbol%
 					}
-				}
+				};
 			\end{tikzpicture}
 		}{
 		\begin{tikzpicture}
@@ -260,16 +259,16 @@
 	\ifstrequal{#1}{p}{\booltrue{isPbar}}{\boolfalse{isPbar}}
 	\begin{tikzpicture}[overlay]
 		%\useasboundingbox(0.5,0) rectangle( #4, #5);
-		\node[anchor=east, font=\tiny] at ( #2, #3){
+		\node[anchor=east, font=\tiny] at ( #2, #3){%
 			% For progress bar show frame number of frame/total depending on avaliable room
-			\ifbool{isPbar}{
-				\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
+			\ifbool{isPbar}{%
+				\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{%
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber}
-				}{
+				}{%
 					\usebeamertemplate{frame numbering}{\usebeamerfont{page number in head/foot}\insertframenumber/\inserttotalframenumber}
 				}
 			}{}
-		}
+		};
 	\end{tikzpicture}
 	%place logo if needed
 	\ifbool{boolflLogo}{
@@ -462,8 +461,7 @@
 
 % Full footline for progress bar / 3 columns environment
 \setbeamertemplate{progress bar in head/foot}{
-	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
-		% do nothing, default measures if logo or navsym on right side
+	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{%
 	}{
 		\setlength{\colcenterwidth}{.7\paperwidth}
 		\setlength{\colrightwidth}{.1\paperwidth}
@@ -475,16 +473,11 @@
 				\placefirstcolinfootline{.5\textwidth}{-1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
-				% set the progress bar itself
 				\begin{figure}[b]
 					\begin{tikzpicture}[rounded corners=2pt, very thin]
-						\setlength{\boretmade@progressinheadfoot}{%
-							\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}%
-						}%
-						\shade[top color=topbg,bottom color=topbg,middle color=midbg]
-							(0pt, 0.5pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
-						\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg] %
-							(0pt, 0.5pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
+						\setlength{\boretmade@progressinheadfoot}{\textwidth * \ratio{\insertframenumber-1 pt}{\inserttotalframenumber pt}};
+						\shade[top color=topbg,bottom color=topbg,middle color=midbg](0pt, 0.5pt) rectangle ++ (\textwidth, \boretmade@progressinheadfoot@linewidth);
+						\shade[draw=midfg, top color=topfg,bottom color=topfg,middle color=midfg](0pt, 0.5pt) rectangle ++ (\boretmade@progressinheadfoot, \boretmade@progressinheadfoot@linewidth);
 					\end{tikzpicture}%
 				\end{figure}
 			\end{column}
@@ -572,15 +565,6 @@
 \defbeamertemplate{footline}{plain}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
 }
-\defbeamertemplate{footline}{checkered}{%
-	\usebeamertemplate*{frame footer}{\usebeamertemplate{checker bar in head/foot}}%
-}
-\defbeamertemplate{footline}{infochecker}{%
-	\usebeamertemplate*{frame footer}{\usebeamertemplate{infochecker in head/foot}}%
-}
-\defbeamertemplate{footline}{fullchecker}{%
-	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
-}
 \defbeamertemplate{footline}{reversed}{%
 	\colorlet{topbg}{\darktone!50!black}
 	\colorlet{midbg}{\midtone!50!black}
@@ -596,6 +580,15 @@
 	\colorlet{midfg}{\lighttone!90!black}
 	\color{\midtone}
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
+}
+\defbeamertemplate{footline}{checkered}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{checker bar in head/foot}}%
+}
+\defbeamertemplate{footline}{infochecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{infochecker in head/foot}}%
+}
+\defbeamertemplate{footline}{fullchecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
 }
 
 % Bibliography without brackets.	Call \nbcite{my stuff}
