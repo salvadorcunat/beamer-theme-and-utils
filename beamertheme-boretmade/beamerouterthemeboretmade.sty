@@ -216,12 +216,8 @@
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
 \newlength{\lenY}\setlength{\lenY}{0.8em}				% height of the bar
-\newlength{\framebaseY}
-\setlength{\framebaseY}{0pt}				% y offset
-\newlength{\sectionbaseY}
-\setlength{\sectionbaseY}{0pt}				% y offset
-\newlength{\framenumpos}
-\newlength{\sectionnumpos}
+\newlength{\baseY}
+\setlength{\baseY}{0pt}				% y offset
 \def\inserttotalsectionnumber{\beamer@sectionmax}
 \newcounter{factor}\setcounter{factor}{0}	% tmp counter to get sections names
 \newcounter{tmpval}	% a temp variable for integers
@@ -360,36 +356,63 @@
 	{}
 }
 
-\newcommandx\drawsectionchecker[4][4=0pt]{
-	\setlength{\sectionsidelen}{#1/\inserttotalsectionnumber}
-	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
-	\foreach \x in {1,3,...,\inserttotalsectionnumber}
+% A function to draw the checkered bars.
+% It's used in both sectionchecker and framechecker.
+\def\x{}
+\newlength{\sidelen}
+\newlength{\numpos}
+\newcommandx\drawchecker[5][5=0pt]{% 1=mode(frame or section) 2=width 3=height 4= y offset
+% Set variables depending on #1 selection
+	\ifstrequal{#1}{frame}{
+		\def\inserttotal{\inserttotalframenumber}
+		\def\insertnumber{\insertframenumber}
+		\def\inserthead{\insertframenumber}
+		\def\prtext{\x}
+	}{
+		\def\inserttotal{\inserttotalsectionnumber}
+		\def\insertnumber{\insertsectionnumber}
+		\def\inserthead{\insertsectionhead}
+		\def\prtext{\getsection[\x]}
+	}
+	% Y position of the frame/section number/shortname (center of box)
+	\setlength{\numpos}{(#3 + \baseY)/2}
+	% set the width of the boxes
+	\setlength{\sidelen}{#2/\inserttotal}
+	% place odd boxes and its frame/section numbers/shortnames
+	\foreach \x in {1,3,...,\inserttotal}
 		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{\value{tmpval}*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
-	\foreach \x in {2,4,...,\inserttotalsectionnumber}
+			\node[anchor=center,\lighttone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\prtext};}
+	% place even boxes and its frame/section numbers/shortnames
+	\foreach \x in {2,4,...,\inserttotal}
 		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{\value{tmpval}*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
+		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
 			\pgfsetcolor{\lighttone};
 			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
-	\foreach \x in {1,2,...,\inserttotalsectionnumber}
-		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{\value{tmpval}*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x)}{#2}};
+			\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\prtext};}
+	% draw a frame around the boxes
+	\foreach \x in {1,2,...,\inserttotal}
+		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
 			\pgfsetcolor{\darktone};
 			\pgfusepath{draw};}
-	\setcounter{tmpval}{\insertsectionnumber - 1}
-	\pgfpathrectanglecorners{\pgfpoint{\value{tmpval}*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
+	% draw current frame box in highlighted color
+	\pgfpathrectanglecorners{\pgfpoint{(\insertnumber-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\insertnumber}{#3}};
 	\pgfsetcolor{\darktone};
 	\pgfusepath{fill};
-	\node[anchor=center, \lighttone, font=\Tiny] at (\value{tmpval}*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
-}
+	% place current frame/section number/shortname in reversed color
+	\setcounter{tmpval}{\insertnumber - 1}
+	\node[anchor=center, \lighttone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\inserthead};
+	\undef{\inserttotal}
+	\undef{\insertnumber}
+	\undef{\inserthead}
+	\undef{\prtext}
+	}
 
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
-	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
+	\setlength{\numpos}{(#2 + \baseY)/2}	% Y position of the section short name (center of box)
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{
 		\getsectionframes[\x]
@@ -414,11 +437,11 @@
 		\ifodd\x{
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
+			\node[anchor=center,\lighttone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\else{
 			\pgfsetcolor{\lighttone};
 			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};
+			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\fi
 		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\pgfsetcolor{\darktone};
@@ -426,46 +449,6 @@
 	}
 	% Reset tmplen counter
 	\global\advance\tmplen by -\tmplen
-}
-
-\newcommandx\drawframechecker[3]{
-	% Y position of the frame number (center of box)
-	\setlength{\framenumpos}{(#2 + \framebaseY)/2}
-	% set the width of the boxes
-	\setlength{\framesidelen}{#1/\inserttotalframenumber}
-	% place odd boxes and its frame numbers
-	\foreach \x in {1,3,...,\inserttotalframenumber}
-		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
-			\pgfsetcolor{\midtone};
-			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\x};}
-	% place even boxes and its frame numbers
-	\foreach \x in {2,4,...,\inserttotalframenumber}
-		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
-			\pgfsetcolor{\lighttone};
-			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\x};}
-	% draw a frame around the boxes
-	\foreach \x in {1,2,...,\inserttotalframenumber}
-		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\x}{#2}};
-			\pgfsetcolor{\darktone};
-			\pgfusepath{draw};}
-	% draw current frame box in highlighted color
-	\pgfpathrectanglecorners{\pgfpoint{(\insertframenumber-1)*\framesidelen}{#3}}{\pgfpoint{\framesidelen*\insertframenumber}{#2}};
-	\pgfsetcolor{\darktone};
-	\pgfusepath{fill};
-	% place current frame number in reversed color
-	\setcounter{tmpval}{\insertframenumber - 1}
-	\node[anchor=center, \lighttone, font=\Tiny] at (\value{tmpval}*\framesidelen+\framesidelen/2, \framenumpos) {\insertframenumber};
-%debug
-			\typeout{ ---> beamer@slideinframe \insertframenumber = \number\beamer@slideinframe }
-			\bgroup\advance\c@framenumber by -1
-			\typeout{ ---> Page: \insertpagenumber{} of \insertdocumentendpage}
-			\typeout{ ---> Testing insertframeendpage - insertframestartpage+1 = \insertframeendpage-\insertframestartpage+1}
-			\typeout{ ---> Now we're at \insertframenumber and we have \number\beamer@slideinframe slides in the frame \the\c@framenumber}\egroup
-%debug
 }
 
 % Full footline for progress bar / 3 columns environment
@@ -479,7 +462,7 @@
 	\begin{minipage}[c][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{\colleftwidth}
-				\placefirstcolinfootline{.5\textwidth}{\framebaseY}{-.1\textwidth}{1.0em}
+				\placefirstcolinfootline{.5\textwidth}{\baseY}{-.1\textwidth}{1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
@@ -506,12 +489,12 @@
 	\begin{minipage}[t][2.0em][b]{\paperwidth}
 		\begin{columns}
 			\begin{column}{\colleftwidth}
-				\placefirstcolinfootline{.5\textwidth}{\framebaseY}{-.1\textwidth}{1.0em}
+				\placefirstcolinfootline{.5\textwidth}{\baseY}{-.1\textwidth}{1.0em}
 			\end{column}
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						\drawframechecker{\textwidth}{\lenY}{\framebaseY}
+						\drawchecker{frame}{\textwidth}{\lenY}{\baseY}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
@@ -538,7 +521,7 @@
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						\drawsectionchecker{\colcenterwidth}{\lenY}{0}{\the\framesidelen}
+						\drawchecker{section}{\colcenterwidth}{\lenY}{0}{\the\framesidelen}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
@@ -559,9 +542,9 @@
 				\begin{figure}[b]
 					\begin{center}
 						\begin{tikzpicture}
-							\drawframechecker{\textwidth}{.7\lenY}{0}
+							\drawchecker{frame}{\textwidth}{.7\lenY}{0}
 							\pgftransformyshift{.7\lenY}
-							\drawsectionchecker{\textwidth}{.7\lenY}{0}{\the\framesidelen}
+							\drawchecker{section}{\textwidth}{.7\lenY}{0}{\the\framesidelen}
 						\end{tikzpicture}
 					\end{center}
 				\end{figure}
