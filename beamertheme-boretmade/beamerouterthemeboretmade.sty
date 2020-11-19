@@ -3,8 +3,8 @@
 % Boret's variation on Metropolis outer theme
 % Selectables:
 %		- Title frame:	blocksimple. blockwithlogo, boxes, lines, reversed
-%		- Foot line:		none, plain, reversed, clearbg, checker, infochecker,
-%										infolines, split, miniframes.
+%		- Foot line:		none, plain, reversed, clearbg, checker, sectionchecker,
+%										fullchecker, infolines, split, miniframes.
 %
 \usepackage{xargs}
 \usepackage{xcolor}
@@ -46,8 +46,8 @@
 	checker/.code={
 		\setbeamertemplate{footline}[checkered]
 	},
-	infochecker/.code={
-		\setbeamertemplate{footline}[infochecker]
+	sectionchecker/.code={
+		\setbeamertemplate{footline}[sectionchecker]
 	},
 	fullchecker/.code={
 		\setbeamertemplate{footline}[fullchecker]
@@ -360,6 +360,29 @@
 	{}
 }
 
+\newcommandx\drawsectionchecker[4][4=0pt]{
+	\setlength{\sectionsidelen}{\textwidth/\inserttotalsectionnumber}
+	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
+	\foreach \x in {1,3,...,\inserttotalsectionnumber}
+		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+			\pgfsetcolor{\midtone};
+			\pgfusepath{fill};
+			\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
+	\foreach \x in {2,4,...,\inserttotalsectionnumber}
+		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+			\pgfsetcolor{\lighttone};
+			\pgfusepath{fill};
+			\node[anchor=center,\midtone, font=\Tiny] at (\x*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
+	\foreach \x in {1,2,...,\inserttotalsectionnumber}
+		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+			\pgfsetcolor{\darktone};
+			\pgfusepath{draw};}
+	\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\insertsectionnumber+1.0)}{\lenY}};
+		\pgfsetcolor{\darktone};
+		\pgfusepath{fill};
+	\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
+}
+
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
 	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
@@ -498,7 +521,7 @@
 % Draw a checkered box footline with the sections in it, highlighting the
 % current one. Useful up to 5/7 sections.
 %
-\setbeamertemplate{infochecker in head/foot}{
+\setbeamertemplate{sectionchecker in head/foot}{
 	% set columns sizes so we can use the full paper size if there is no navsym or logo
 	\ifboolexpr{bool{boolflLogo} or test{\ifdefstring{\flNavSym}{right}}}{
 		\setlength{\colcenterwidth}{.9\paperwidth}
@@ -511,7 +534,7 @@
 			\begin{column}{\colcenterwidth}
 				\begin{figure}[b]
 					\begin{tikzpicture}
-						\drawinfochecker{\colcenterwidth}{\lenY}{0}{\the\framesidelen}
+						\drawsectionchecker{\colcenterwidth}{\lenY}{0}{\the\framesidelen}
 					\end{tikzpicture}
 				\end{figure}
 			\end{column}
@@ -566,8 +589,8 @@
 \defbeamertemplate{footline}{checkered}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{checker bar in head/foot}}%
 }
-\defbeamertemplate{footline}{infochecker}{%
-	\usebeamertemplate*{frame footer}{\usebeamertemplate{infochecker in head/foot}}%
+\defbeamertemplate{footline}{sectionchecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{sectionchecker in head/foot}}%
 }
 \defbeamertemplate{footline}{fullchecker}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
