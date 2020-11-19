@@ -361,25 +361,25 @@
 }
 
 \newcommandx\drawsectionchecker[4][4=0pt]{
-	\setlength{\sectionsidelen}{\textwidth/\inserttotalsectionnumber}
+	\setlength{\sectionsidelen}{#1/\inserttotalsectionnumber}
 	\setlength{\sectionnumpos}{(#2 + \sectionbaseY)/2}	% Y position of the section short name (center of box)
 	\foreach \x in {1,3,...,\inserttotalsectionnumber}
-		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
 			\node[anchor=center,\lighttone, font=\Tiny] at (\x*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
 	\foreach \x in {2,4,...,\inserttotalsectionnumber}
-		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x}{#2}};
 			\pgfsetcolor{\lighttone};
 			\pgfusepath{fill};
 			\node[anchor=center,\midtone, font=\Tiny] at (\x*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\getsection[\x]};}
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
-		{\pgfpathrectanglecorners{\pgfpoint{\x*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\x+1.0)}{\lenY}};
+		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\x)}{#2}};
 			\pgfsetcolor{\darktone};
 			\pgfusepath{draw};}
-	\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sectionsidelen}{\baseY}}{\pgfpoint{\sectionsidelen*(\insertsectionnumber+1.0)}{\lenY}};
-		\pgfsetcolor{\darktone};
-		\pgfusepath{fill};
+	\pgfpathrectanglecorners{\pgfpoint{\insertsectionnumber*\sectionsidelen}{#3}}{\pgfpoint{\sectionsidelen*\insertsectionnumber}{#2}};
+	\pgfsetcolor{\darktone};
+	\pgfusepath{fill};
 	\node[anchor=center, \lighttone, font=\Tiny] at (\insertsectionnumber*\sectionsidelen+\sectionsidelen/2, \sectionnumpos) {\insertsectionhead};
 }
 
@@ -557,7 +557,7 @@
 						\begin{tikzpicture}
 							\drawframechecker{\textwidth}{.7\lenY}{0}
 							\pgftransformyshift{.7\lenY}
-							\drawinfochecker{\textwidth}{.7\lenY}{0}{\the\framesidelen}
+							\drawsectionchecker{\textwidth}{.7\lenY}{0}{\the\framesidelen}
 						\end{tikzpicture}
 					\end{center}
 				\end{figure}
