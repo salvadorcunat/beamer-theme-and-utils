@@ -1,0 +1,95 @@
+%/* vim: cindent tabstop=2 shiftwidth=2
+%
+% Boret's package for commands NO theme related.
+% Title page styles: centered, line, reversed
+%
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{boretmade_test}[2020/11/26 boretmade_test self commands]
+
+\newcommand\myTitlePageBg{}
+\newcommand\myPagesBg{}
+\newcommand{\mybackground}[1][\myPagesBg]{
+	\backgroundsetup{
+		scale=1,
+		color=black,
+		opacity=1,
+		angle=0,
+		contents={
+			\expandafter\includegraphics\expandafter[width=\paperwidth,height=\paperheight]{#1}
+		}
+	}
+}
+
+% For tablestyles
+\setuptablestyle{boret}{
+	\resettablestyle%
+	\centering%
+	\sffamily%
+	\upshape%
+	\tablealtcolored%
+	\setuptablefontsize{head}{\bfseries\footnotesize}%
+	\setuptablefontsize{body}{\scriptsize}%
+	\setuptablecolor{body}{\midtone!20!\solvent}%
+	\setuptablecolor{row}{\midtone!10!\solvent}%
+	\setuptablecolor{head}{\midtone!70!\solvent}%{cyan!60}%
+	\renewcommand{\thead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tsubhead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tbody}{%
+		\tablefontsize{body}%
+		\ignorespaces
+	}%
+}
+
+% Command for tables definition (requires xparse and tablestyles)
+\NewDocumentCommand{\mRow}{>{\SplitList{;}}m}{
+		\ProcessList{#1}{\insertcellcontent}
+}
+\newcommand{\insertcellcontent}[1]{\tbody#1&}
+\NewDocumentCommand{\mSplitRows}{>{\SplitList{|}}m}{
+	\ProcessList{#1}{\mRow}
+}
+
+\NewDocumentCommand{\mRowHeader}{>{\SplitList{;}}m}{
+		\ProcessList{#1}{\insertheadcontent}
+}
+\newcommand{\insertheadcontent}[1]{\thead#1&}
+
+\newcommand\mTableStyle[4]{% 1- Style, 2- tabular opts 3- Headers 4- Rows
+	\begin{table}[]
+		\tablestyle[#1]
+		\begin{tabular}{#2}%
+			\theadstart
+				\mRowHeader{#3}
+			\theadend
+			\mSplitRows{#4}
+			\tend
+		\end{tabular}
+	\end{table}
+}
+
+% Style for pgf tables. compatible with tablestyles
+\pgfplotsset{compat=1.17}
+\pgfplotstableset{
+	empty cells with={---},
+	every head row/.style={
+		before row=\theadstart,
+		after row=\hrule\theadend
+		},
+	every last row/.style={after row=\tend},
+	every row/.style={after row=\midrule},
+	column type/.add={|}{	},
+	every last column/.style={
+		column type/.add={	}{|}
+	}
+}
+
+% Bibliography without brackets.	Call \nbcite{my stuff}
+\newif\ifnobrackets
+\renewcommand\@cite[2]{\ifnobrackets\else[\fi{\textsuperscript{#1}\if@tempswa , #2\fi}\ifnobrackets\else]\fi\nobracketsfalse}
+\newcommand\nbcite{\nobracketstrue\cite}
