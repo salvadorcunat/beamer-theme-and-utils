@@ -18,6 +18,7 @@
 \pgfkeys{
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
+	plain/.code={\setbeamertemplate{frametitle}[plain]},
 	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
 	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
 	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
@@ -95,6 +96,24 @@
 }
 
 % Frame title
+
+\defbeamertemplate*{frametitle}{plain}{
+	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
+		\begin{tikzpicture}
+			\ifdefvoid{\sidebarside}
+				{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
+				{\ifdefstring{\sidebarside}{left}
+					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
+					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
+			\ifx\insertframesubtitle\@empty{
+			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
+			\else{
+				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
+					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \midtone, font=\small] {\insertframesubtitle};}
+			\fi
+		\end{tikzpicture}%
+	\end{beamercolorbox}
+}
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
 		\begin{tikzpicture}
