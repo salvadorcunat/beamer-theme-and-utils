@@ -132,6 +132,42 @@
 	\par%
 }
 
+\pgfkeys{
+	/boretmade/inner/itemstyle/.cd,
+	.is choice,
+	default/.code={},
+	arrows/.code={
+		\setbeamertemplate{itemize item}{\faArrowRight}
+		\setbeamertemplate{itemize subitem}{\faArrowRight}
+		\setbeamertemplate{itemize subsubitem}{\faArrowRight}
+	},
+	check/.code={
+		\setbeamertemplate{itemize item}{\faCheck}
+		\setbeamertemplate{itemize subitem}{\faCheck}
+		\setbeamertemplate{itemize subsubitem}{\faCheck}
+	},
+	checksquare/.code={
+		\setbeamertemplate{itemize item}{\faCheckSquare}
+		\setbeamertemplate{itemize subitem}{\faCheckSquare}
+		\setbeamertemplate{itemize subsubitem}{\faCheckSquare}
+	},
+	finger/.code={
+		\setbeamertemplate{itemize item}{\faHandPointRight}
+		\setbeamertemplate{itemize subitem}{\faHandPointRight}
+		\setbeamertemplate{itemize subsubitem}{\faHandPointRight}
+	},
+	hashtag/.code={
+		\setbeamertemplate{itemize item}{\faHashtag}
+		\setbeamertemplate{itemize subitem}{\faHashtag}
+		\setbeamertemplate{itemize subsubitem}{\faHashtag}
+	},
+	plus/.code={
+		\setbeamertemplate{itemize item}{\faPlus}
+		\setbeamertemplate{itemize subitem}{\faPlus}
+		\setbeamertemplate{itemize subsubitem}{\faPlus}
+	},
+}
+
 % Items
 \setbeamertemplate{items}[ball]
 \setbeamertemplate{sections/subsections in toc}[square]
