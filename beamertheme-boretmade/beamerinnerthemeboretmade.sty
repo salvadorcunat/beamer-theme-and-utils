@@ -17,6 +17,7 @@
 \RequirePackage{background}
 \RequirePackage{xargs}
 \RequirePackage{pgfplotstable} % Generates table from .csv
+\RequirePackage{enumitem}
 
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
@@ -134,13 +135,15 @@
 
 % Items
 \pgfkeys{
-	/boretmade/inner/itemstyle/.code={
-		\setbeamertemplate{itemize item}{\@nameuse{#1}}
-		\setbeamertemplate{itemize subitem}{\@nameuse{#1}}
-		\setbeamertemplate{itemize subsubitem}{\@nameuse{#1}}
+	/boretmade/inner/itemstyle/.cd,
+	.default={faGenderless}{faAngleRight}{faAngleDoubleRight},
+	.code n args={3}{
+		\setlist[itemize,1]{label=\@nameuse{#1}}
+		\setlist[itemize,2]{label=\@nameuse{#2}}
+		\setlist[itemize,3]{label=\@nameuse{#3}}
 	}
 }
-\setbeamertemplate{items}[ball]
+\pgfkeys{/boretmade/inner/itemstyle}
 \setbeamertemplate{sections/subsections in toc}[square]
 
 % Blocks
