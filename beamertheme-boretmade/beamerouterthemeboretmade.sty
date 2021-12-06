@@ -319,12 +319,12 @@
 		}{
 		\begin{tikzpicture}
 				\pgfpathrectanglecorners{\pgfpoint{#3}{#4}}{\pgfpoint{\textwidth}{-1.0em}};
-				\pgfsetcolor{\midtone!50!\lighttone};
+				\pgfsetcolor{\darktone};
 				\pgfusepath{fill};
 				\pgfpathrectanglecorners{\pgfpoint{#3}{#4}}{\pgfpoint{\textwidth}{-1.0em}};
-				\pgfsetcolor{\darktone};
+				\pgfsetcolor{\lighttone};
 				\pgfusepath{draw};
-				\node[anchor=center, color=\darktone, font=\tiny] at ( #1, #2){\insertsectionhead};
+				\node[anchor=center, color=\lighttone, font=\tiny] at ( #1, #2){\insertsectionhead};
 		\end{tikzpicture}%
 	\end{figure}
 	}
