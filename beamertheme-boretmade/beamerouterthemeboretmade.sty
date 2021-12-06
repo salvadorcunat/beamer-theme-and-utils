@@ -43,6 +43,9 @@
 	reversed/.code={
 		\setbeamertemplate{footline}[reversed]
 	},
+	numbered/.code={
+		\setbeamertemplate{footline}[numbered]
+	},
 	clearbg/.code={
 		\setbeamertemplate{footline}[clearbg]
 	},
@@ -631,6 +634,33 @@
 	\end{minipage}
 }
 
+% A progress bar shamelessly taken from lalic theme
+\setbeamertemplate{numbered progressbar in head/foot}{
+	\setlength{\colcenterwidth}{.7\paperwidth}	% set columns width, left uses default
+	\setlength{\colrightwidth}{.1\paperwidth}
+	\begin{minipage}[c][2.0em][b]{\paperwidth}
+		\begin{columns}
+			\begin{column}{\colleftwidth}
+				\placefirstcolinfootline{.5\textwidth}{\baseY}{-.1\textwidth}{1.0em}
+			\end{column}
+			\begin{column}{\colcenterwidth}
+				\begin{figure}[b]
+					\begin{tikzpicture}%[overlay, remember picture]
+						\pgfmathparse{\insertframenumber/\inserttotalframenumber}
+						\coordinate (bigpoint) at (\pgfmathresult * \linewidth, 0);
+						\draw[\darktone, thick] (0, 0) -- (bigpoint);
+						\draw[\darktone, dotted] (bigpoint) -- (\linewidth, 0);
+						\node[fill = \lighttone, rounded corners, draw, anchor = east] at (bigpoint) {\insertframenumber};
+					\end{tikzpicture}
+				\end{figure}
+			\end{column}
+			\begin{column}{\colrightwidth}
+				\placelastcolinfootline{c}{0.5}{-1.3em}
+			\end{column}
+		\end{columns}
+	\end{minipage}
+}
+
 \defbeamertemplate{frame footer}{custom}[1]{ #1 }
 \defbeamertemplate{footline}{plain}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{progress bar in head/foot}}%
@@ -659,6 +689,9 @@
 }
 \defbeamertemplate{footline}{fullchecker}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
+}
+\defbeamertemplate{footline}{numbered}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{numbered progressbar in head/foot}}
 }
 
 % Bibliography without brackets.	Call \nbcite{my stuff}
