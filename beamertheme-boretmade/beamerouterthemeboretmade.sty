@@ -7,6 +7,8 @@
 %										fullchecker, infolines, split, miniframes.
 %
 \usepackage{xargs}
+\RequirePackage{tikz}
+\usetikzlibrary{positioning, calc, shapes.misc, math}
 
 \def\sidebarside{}
 \newlength{\sidebarheadheight}
@@ -23,6 +25,7 @@
 	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
 	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
 	lines/.code={\setbeamertemplate{frametitle}[lines]},
+	boxrounded/.code={\setbeamertemplate{frametitle}[boxrounded]},
 	reversed/.code={
 		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
 		\setbeamertemplate{frametitle}[reversed]}
@@ -188,6 +191,59 @@
 			\fi
 		\end{tikzpicture}%
 	\end{beamercolorbox}
+}
+
+\defbeamertemplate*{frametitle}{boxrounded}{
+    \begin{beamercolorbox}[wd=\paperwidth, ht=1.1cm]{frametitle}
+		\begin{tikzpicture}[
+				overlay, remember picture, 
+				titlebar/.style = {
+					fill = \frametitlebg,
+					rounded rectangle,
+					rounded rectangle west arc = 20, 
+					rounded rectangle west arc = none, 
+					minimum height = 2.5em,
+					minimum width = 0.995\paperwidth,
+					anchor = south west,
+				},
+				titlefont/.style = {
+					color = \frametitlefg,
+					anchor = west, 
+					text depth = 0.25ex,
+					font = \Large\bfseries,
+				},
+				subtitlefont/.style = {
+					color = \frametitlefg,
+					anchor = west, 
+					text depth = 0.25ex,
+					font = \normalsize,
+				},
+			]
+			    
+				\node (fulltitlebar) [titlebar] at (0, 0) {};%
+				
+				\ifx\insertframesubtitle\@empty{%
+					\draw[line width = 1pt, line cap = round,
+						draw = \frametitlefg]%
+						($(fulltitlebar.south west) + (0, 0.5em)$) --
+							++(\textwidth, 0);
+					\node[titlefont] at ($(fulltitlebar.west) + (0, 0.1em)$) {\insertframetitle};
+				}
+				\else{%
+					\draw[line width = 1pt, line cap = round,
+						draw = \frametitlefg]%
+						($(fulltitlebar.west) - (0, 0.15em)$) --
+						++(\textwidth, 0);
+					\node[titlefont]%
+						at ($(fulltitlebar.north west) - (0, 0.7em)$) {\insertframetitle};
+					\node[subtitlefont]%
+						at ($(fulltitlebar.south west) + (0, 0.5em)$) %
+						{\raisebox{0.25ex}{$\rhd$}%
+							\hspace{0.5em}\insertframesubtitle};
+				}
+				\fi
+		\end{tikzpicture}
+    \end{beamercolorbox}
 }
 
 \setbeamerfont*{page number in head/foot}{
