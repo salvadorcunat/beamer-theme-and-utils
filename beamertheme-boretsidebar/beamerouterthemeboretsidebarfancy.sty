@@ -145,6 +145,18 @@
 							\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
 							\pgfusepath{draw, fill}
 						}
+						\ifbool{boolLogo}{
+							\ifdefstring{\beamer@sidebarside}{left}{
+								\node[anchor=center] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -.95\beamer@totalheight){
+									\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+								}
+							}{
+								\node[anchor=center] at (.55\beamer@sidebarwidth-\beamer@sidebaroffset, -.10\beamer@totalheight){
+									\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+								}
+							}
+						}%
+						\fi
 					\end{tikzpicture}
 					% Move the sidebar to the center of the frame, so it's not
 					% directly on the border
@@ -160,13 +172,6 @@
 						\usebeamercolor{normal text}%
 						\llap{\usebeamertemplate***{navigation symbols}}%
 						\vskip2pt%
-					\fi%
-					\ifdim\beamer@sidebarwidth>0pt%
-						\ifbool{boolLogo}{
-							\begin{tikzpicture}[overlay]
-								\node[anchor=center] at (.5\beamer@sidebarwidth-1.5pt, 0.6){\includegraphics[width=1cm]{\flLogo}}
-							\end{tikzpicture}
-						}%
 					\fi%
 				\end{minipage}
 		\hskip0.1\textwidth
