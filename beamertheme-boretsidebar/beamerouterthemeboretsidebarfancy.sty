@@ -112,15 +112,22 @@
 		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
 		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
-			\ifdefstring{\beamer@sidebarside}{left}{
 				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
 					\begin{tikzpicture}[rounded corners=5pt, overlay]
-						\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+						\ifdefstring{\beamer@sidebarside}{left}{
+							\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+						}{
+							\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{4-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3+\beamer@totalheight}}
+						}
 						\pgfsetcolor{\darktone!70!\solvent}
 						\pgfsetstrokecolor{\darktone}
 						\pgfusepath{draw, fill}
 					\end{tikzpicture}
-					\hspace*{\beamer@sidebaroffset}
+					\ifdefstring{\beamer@sidebarside}{left}{
+						\hspace*{\beamer@sidebaroffset}
+					}{
+						\hspace*{-\beamer@sidebaroffset}
+					}
 					\insertverticalnavigation{\beamer@sidebarwidth}%
 					\vfill
 					\ifx\beamer@sidebarside\beamer@lefttext%
@@ -137,32 +144,6 @@
 						}%
 					\fi%
 				\end{minipage}
-			}{
-				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
-					\begin{tikzpicture}[rounded corners=5pt, overlay]
-						\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{2-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3+\beamer@totalheight}}
-						\pgfsetcolor{\darktone!70!\solvent}
-						\pgfsetstrokecolor{\darktone}
-						\pgfusepath{draw, fill}
-					\end{tikzpicture}
-					\hspace*{-\beamer@sidebaroffset}
-					\insertverticalnavigation{\beamer@sidebarwidth}%
-					\vfill
-					\ifx\beamer@sidebarside\beamer@lefttext%
-					\else%
-						\usebeamercolor{normal text}%
-						\llap{\usebeamertemplate***{navigation symbols}}%
-						\vskip2pt%
-					\fi%
-					\ifdim\beamer@sidebarwidth>0pt%
-						\ifbool{boolLogo}{
-							\begin{tikzpicture}[overlay]
-								\node[anchor=center] at (.5\beamer@sidebarwidth-1.5pt, 0.6){\includegraphics[width=1cm]{\flLogo}}
-							\end{tikzpicture}
-						}%
-					\fi%
-				\end{minipage}
-			}
 		\hskip0.1\textwidth
 	}%
 
