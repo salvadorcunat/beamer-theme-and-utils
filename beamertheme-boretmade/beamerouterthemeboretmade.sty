@@ -99,12 +99,12 @@
 		\def\sidebarwidth{#2}
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
 	},
-	fancy/.code n args={4}{
+	fancy/.code n args={6}{
 		% 1=right/left	2=height	3=width	4=totalheight
 		\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#3}
-		\useoutertheme[#1, height=#2, width=#3, totheight=#4]{boretsidebarfancy}
+		\useoutertheme[#1, height=#2, width=#3, totheight=#4, framestyle=#5, sidebarbg=#6]{boretsidebarfancy}
 	}
 }
 

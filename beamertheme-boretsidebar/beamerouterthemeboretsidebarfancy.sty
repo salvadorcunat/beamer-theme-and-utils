@@ -36,6 +36,8 @@
 \DeclareOptionBeamer{totheight}{\beamer@totalheight=#1}
 \DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
+\DeclareOptionBeamer{framestyle}{\def\boretmade@sidebarframe{#1}} % rounded or square
+\DeclareOptionBeamer{sidebarbg}{\def\boretmade@sidebarbg{#1}}     % none or one of predefined or basic colors
 \ExecuteOptionsBeamer{left}
 \ProcessOptionsBeamer
 
@@ -43,6 +45,12 @@
 \mode<presentation>
 
 \beamer@sidebaroffset=.10\beamer@sidebarwidth
+% Reseting colors is needed or it takes the default from sidebar
+%
+\setbeamercolor*{section in sidebar}{fg=\darktone, bg=}
+\setbeamercolor*{subsection in sidebar}{fg=\darktone, bg=}
+\setbeamercolor*{section in sidebar shaded}{fg=\lighttone, bg=}
+\setbeamercolor*{subsection in sidebar shaded}{fg=\lighttone, bg=}
 
 \def\beamer@sidebarformat#1#2#3{%
 	\begin{beamercolorbox}[wd=\beamer@sidebarwidth,leftskip=#1,rightskip=1ex plus1fil, dp=.5ex]{#2}
@@ -101,6 +109,15 @@
 	}
 }
 
+% radius rounded borders if defined, 0 for squares
+%
+\newlength{\boretmade@frameradius}
+\ifdefstring{\boretmade@sidebarframe}{rounded}{
+	\setlength{\boretmade@frameradius}{5pt}
+	}{
+	\setlength{\boretmade@frameradius}{0pt}
+}
+
 \newlength{\vskiplength}
 \ifdim\beamer@sidebarwidth>0pt
 
@@ -112,17 +129,25 @@
 		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
 		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
+				% Set the sidebar frame and background if any
 				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
-					\begin{tikzpicture}[rounded corners=5pt, overlay]
+					\begin{tikzpicture}[overlay, rounded corners=\boretmade@frameradius]
 						\ifdefstring{\beamer@sidebarside}{left}{
 							\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
 						}{
 							\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{4-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3+\beamer@totalheight}}
 						}
-						\pgfsetcolor{\darktone!70!\solvent}
-						\pgfsetstrokecolor{\darktone}
-						\pgfusepath{draw, fill}
+						\ifdefstring{\boretmade@sidebarbg}{none}{
+							\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+							\pgfusepath{draw}
+						}{
+							\pgfsetcolor{\boretmade@sidebarbg!50!\solvent}
+							\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+							\pgfusepath{draw, fill}
+						}
 					\end{tikzpicture}
+					% Move the sidebar to the center of the frame, so it's not
+					% directly on the border
 					\ifdefstring{\beamer@sidebarside}{left}{
 						\hspace*{\beamer@sidebaroffset}
 					}{
