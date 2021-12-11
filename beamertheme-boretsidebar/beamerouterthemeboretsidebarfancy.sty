@@ -1,0 +1,181 @@
+%/* vim: cindent tabstop=2 shiftwidth=2
+% Copyright 2007 by Till Tantau
+% Copyright 2015 by Vedran Mileti\'c, Joseph Wright
+% Copyright 2017,2018 by Louis Stuart, Joseph Wright
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file doc/licenses/LICENSE for more details.
+
+% Boret's variation in sidebar original theme to add fancy frames
+% and colours. Position, size and background can be can be passed
+% to the class via boretmade outer theme settings in preamble.
+
+\RequirePackage{xargs}
+
+\newdimen\beamer@sidebarwidth
+\newdimen\beamer@headheight
+\newdimen\beamer@totalheight
+\newdimen\beamer@sidebaroffset
+\usebeamerfont{frametitle}
+\beamer@sidebarwidth=2.5\baselineskip
+\beamer@headheight=2.5\baselineskip
+\beamer@totalheight=\paperheight
+\reset@font
+
+\def\beamer@lefttext{left}
+
+\DeclareOptionBeamer{hideothersubsections}[]{\beamer@nav@subsectionstyle{show/show/hide}}
+\DeclareOptionBeamer{hideallsubsections}[]{\beamer@nav@subsectionstyle{hide}}
+
+\DeclareOptionBeamer{width}{\beamer@sidebarwidth=#1}
+\DeclareOptionBeamer{height}{\beamer@headheight=#1}
+\DeclareOptionBeamer{totheight}{\beamer@totalheight=#1}
+\DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
+\DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
+\ExecuteOptionsBeamer{left}
+\ProcessOptionsBeamer
+
+
+\mode<presentation>
+
+\beamer@sidebaroffset=.10\beamer@sidebarwidth
+
+\def\beamer@sidebarformat#1#2#3{%
+	\begin{beamercolorbox}[wd=\beamer@sidebarwidth,leftskip=#1,rightskip=1ex plus1fil, dp=.5ex]{#2}
+		\vbox{}%
+		#3\par%
+		\vbox{}%
+		\vskip-1.5ex%
+	\end{beamercolorbox}
+}
+
+\defbeamertemplate*{section in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip2ex%
+		\beamer@sidebarformat{3pt}{section in sidebar}{\insertsectionheadnumber~\insertsectionhead}%
+	}%
+}
+
+\defbeamertemplate*{section in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip2ex%
+		\beamer@sidebarformat{3pt}{section in sidebar shaded}{\insertsectionheadnumber~\insertsectionhead}%
+	}%
+}
+
+\defbeamertemplate*{subsection in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{5pt}{subsection in sidebar}{\insertsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsection in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{5pt}{subsection in sidebar shaded}{\insertsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsubsection in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{7pt}{subsubsection in sidebar}{\insertsubsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsubsection in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{7pt}{subsubsection in sidebar shaded}{\insertsubsubsectionhead}%
+	}
+}
+
+\newlength{\vskiplength}
+\ifdim\beamer@sidebarwidth>0pt
+
+																% Sidebar
+	\setbeamersize{sidebar width \beamer@sidebarside=\beamer@sidebarwidth}
+	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}
+	{
+		\beamer@tempdim=\beamer@sidebarwidth%
+		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
+		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
+		\vskip \vskiplength%
+			\ifdefstring{\beamer@sidebarside}{left}{
+				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
+					\begin{tikzpicture}[rounded corners=5pt, overlay]
+						\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+						\pgfsetcolor{\darktone!70!\solvent}
+						\pgfsetstrokecolor{\darktone}
+						\pgfusepath{draw, fill}
+					\end{tikzpicture}
+					\hspace*{\beamer@sidebaroffset}
+					\insertverticalnavigation{\beamer@sidebarwidth}%
+					\vfill
+					\ifx\beamer@sidebarside\beamer@lefttext%
+					\else%
+						\usebeamercolor{normal text}%
+						\llap{\usebeamertemplate***{navigation symbols}}%
+						\vskip2pt%
+					\fi%
+					\ifdim\beamer@sidebarwidth>0pt%
+						\ifbool{boolLogo}{
+							\begin{tikzpicture}[overlay]
+								\node[anchor=center] at (.5\beamer@sidebarwidth-1.5pt, 0.6){\includegraphics[width=1cm]{\flLogo}}
+							\end{tikzpicture}
+						}%
+					\fi%
+				\end{minipage}
+			}{
+				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
+					\begin{tikzpicture}[rounded corners=5pt, overlay]
+						\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{2-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3+\beamer@totalheight}}
+						\pgfsetcolor{\darktone!70!\solvent}
+						\pgfsetstrokecolor{\darktone}
+						\pgfusepath{draw, fill}
+					\end{tikzpicture}
+					\hspace*{-\beamer@sidebaroffset}
+					\insertverticalnavigation{\beamer@sidebarwidth}%
+					\vfill
+					\ifx\beamer@sidebarside\beamer@lefttext%
+					\else%
+						\usebeamercolor{normal text}%
+						\llap{\usebeamertemplate***{navigation symbols}}%
+						\vskip2pt%
+					\fi%
+					\ifdim\beamer@sidebarwidth>0pt%
+						\ifbool{boolLogo}{
+							\begin{tikzpicture}[overlay]
+								\node[anchor=center] at (.5\beamer@sidebarwidth-1.5pt, 0.6){\includegraphics[width=1cm]{\flLogo}}
+							\end{tikzpicture}
+						}%
+					\fi%
+				\end{minipage}
+			}
+		\hskip0.1\textwidth
+	}%
+
+	\ifx\beamer@sidebarside\beamer@lefttext%
+		\defbeamertemplate*{sidebar right}{sidebar theme}
+		{%
+			\vfill%
+			\llap{\usebeamertemplate***{navigation symbols}\hskip0.1cm}%
+			\vskip2pt}
+	\fi
+																% Margins
+	\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\fi
+
+\mode
+<all>
