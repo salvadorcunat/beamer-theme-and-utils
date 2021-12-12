@@ -126,64 +126,58 @@
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}
 	{
 		\beamer@tempdim=\beamer@sidebarwidth%
+		% We choose to make right side sidebar vertically centered on the page, while left sidebar
+		% is a bit lower positioned. This is because most frame title styles are left justified, leaving 
+		% more room on the right side. Thus, left sidebar will work on most frametitles, while right
+		% sidebar would to big for, e.g. blockwithlogo frametitle style.
 		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
 		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
-				% Set the sidebar frame and background if any
-				\begin{minipage}[t][\beamer@totalheight][s]{\beamer@sidebarwidth}%
-					\begin{tikzpicture}[overlay, rounded corners=\boretmade@frameradius]
-						\ifdefstring{\beamer@sidebarside}{left}{
-							\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
-						}{
-							\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{-.17\beamer@totalheight}}{\pgfpoint{4-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3+.83\beamer@totalheight}}
-						}
-						\ifdefstring{\boretmade@sidebarbg}{none}{
-							\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
-							\pgfusepath{draw}
-						}{
-							\pgfsetcolor{\boretmade@sidebarbg!50!\solvent}
-							\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
-							\pgfusepath{draw, fill}
-						}
-						\ifbool{boolLogo}{
-							\ifdefstring{\beamer@sidebarside}{left}{
-								\node[anchor=center] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -.95\beamer@totalheight){
-									\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
-								}
-							}{
-								\node[anchor=center] at (.55\beamer@sidebarwidth-\beamer@sidebaroffset, -.10\beamer@totalheight){
-									\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
-								}
-							}
-						}%
-						\fi
-					\end{tikzpicture}
-					% Move the sidebar to the center of the frame, so it's not
-					% directly on the border
+		% Set the sidebar frame and background if any. beamer@sidebaroffset "pushes" the figure to the center
+		% of the frame, leaving a bit of room between the sidebar frame and the slide border.
+			\begin{tikzpicture}[overlay, baseline=-\textheight, rounded corners=\boretmade@frameradius]
+				\ifdefstring{\beamer@sidebarside}{left}{
+					\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+				}{
+					\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{2-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+				}
+				\ifdefstring{\boretmade@sidebarbg}{none}{
+					\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+					\pgfusepath{draw}
+				}{
+					\pgfsetcolor{\boretmade@sidebarbg!50!\solvent}
+					\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+					\pgfusepath{draw, fill}
+				}
+		% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
+				\ifbool{boolLogo}{
 					\ifdefstring{\beamer@sidebarside}{left}{
-						\hspace*{\beamer@sidebaroffset}
+						\node[anchor=center] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -.95\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+						}
 					}{
-						\hspace*{-\beamer@sidebaroffset}
+						\node[anchor=center] at (.52\beamer@sidebarwidth-\beamer@sidebaroffset, -.95\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+						}
 					}
-					\insertverticalnavigation{\beamer@sidebarwidth}%
-					\vfill
-					\ifx\beamer@sidebarside\beamer@lefttext%
-					\else%
-						\usebeamercolor{normal text}%
-						\llap{\usebeamertemplate***{navigation symbols}}%
-						\vskip2pt%
-					\fi%
-				\end{minipage}
+				}%
+				\fi
+			\end{tikzpicture}
+			\vskip2pt
+		% if there's no logo we need to push the text up
+			\notbool{boolLogo}{\vskip -\textheight}{}
+		% Push the sidebar to the center of the frame, so it's not
+		% directly on the border
+			\ifdefstring{\beamer@sidebarside}{left}{
+				\hspace*{\beamer@sidebaroffset}
+			}{
+				\hspace*{-\beamer@sidebaroffset}
+			}
+			\insertverticalnavigation{\beamer@sidebarwidth}%
+			\vfill
 		\hskip0.1\textwidth
 	}%
 
-	\ifx\beamer@sidebarside\beamer@lefttext%
-		\defbeamertemplate*{sidebar right}{sidebar theme}
-		{%
-			\vfill%
-			\llap{\usebeamertemplate***{navigation symbols}\hskip0.1cm}%
-			\vskip2pt}
-	\fi
 																% Margins
 	\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
 \fi
