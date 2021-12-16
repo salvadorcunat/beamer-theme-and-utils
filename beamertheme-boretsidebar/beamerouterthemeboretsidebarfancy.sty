@@ -167,12 +167,12 @@
 		% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
 				\ifbool{boolLogo}{
 					\ifdefstring{\beamer@sidebarside}{left}{
-						\node[anchor=center] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -.95\beamer@totalheight){
-							\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+						\node[anchor=south] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth]{\flLogo}
 						}
 					}{
-						\node[anchor=center] at (.52\beamer@sidebarwidth-\beamer@sidebaroffset, -.95\beamer@totalheight){
-							\includegraphics[width=.90\beamer@sidebarwidth, height=.10\beamer@totalheight]{\flLogo}
+						\node[anchor=south] at (.52\beamer@sidebarwidth-\beamer@sidebaroffset, -\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth]{\flLogo}
 						}
 					}
 				}%
