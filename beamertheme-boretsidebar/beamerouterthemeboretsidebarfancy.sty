@@ -134,12 +134,10 @@
 
 \newlength{\vskiplength}
 \ifdim\beamer@sidebarwidth>0pt
-
 																% Sidebar
 	\setbeamersize{sidebar width \beamer@sidebarside=\beamer@sidebarwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}
 	{
-		\beamer@tempdim=\beamer@sidebarwidth%
 		% We choose to make right side sidebar vertically centered on the page, while left sidebar
 		% is a bit lower positioned. This is because most frame title styles are left justified, leaving 
 		% more room on the right side. Thus, left sidebar will work on most frametitles, while right
