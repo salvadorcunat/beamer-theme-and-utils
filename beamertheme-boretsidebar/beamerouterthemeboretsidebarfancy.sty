@@ -118,17 +118,20 @@
 }
 
 % Try to be smart about sidebar height.
-% We are going to count the sections, add the size of the logo if any, and the size of interlines 
-% and skipped space at the top and bottom of the bar.
-% We are assuming there are no longer than wide logod, so worst case would be square ones.
+% 0 length will mean we want it to be calculated. Otherwise the given height will be repected. 
+% For auto, we are going to count the sections, add the size of the logo if any, and the size
+% of interlines and skipped space at the top and bottom of the bar.
+% We are assuming there are no longer than wide logos, so worst case would be square ones.
 \newlength{\interlined}{\baseline}
 \addtolength{\interlined}{2ex}
 \newcommand\calculatesidebarheight{
-	\notbool{boolLogo}{
-		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
-	}{
-		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
-	}
+	\ifdimequal{\beamer@totalheight}{0}{
+		\notbool{boolLogo}{
+			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
+		}{
+			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
+		}
+	}{}
 }
 
 \newlength{\vskiplength}

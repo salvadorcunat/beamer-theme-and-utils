@@ -13,9 +13,7 @@
 \usetikzlibrary{positioning, calc, shapes.misc, math}
 
 \def\sidebarside{}
-\newlength{\sidebarheadheight}
 \newlength{\sidebarwidth}
-\newlength{\sidebarlength}
 \newlength{\boretmade@headerheight}
 \setlength{\boretmade@headerheight}{1.2cm}
 
@@ -102,8 +100,7 @@
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
 	},
 	fancy/.code n args={5}{
-		% 1=right/left	2=width	3=totalheight 4= square or rounded 5=none or color (basic or theme defined)
-		%\usecolortheme{sidebartab}
+		% 1=right/left	2=width	3=sidebar height 0 for auto  4= square or rounded 5=none or color (basic or theme defined)
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#2}
 		\useoutertheme[#1, width=#2, totheight=#3, framestyle=#4, sidebarbg=#5, hideallsubsections]{boretsidebarfancy}
