@@ -1,0 +1,199 @@
+%/* vim: cindent tabstop=2 shiftwidth=2
+% Copyright 2007 by Till Tantau
+% Copyright 2015 by Vedran Mileti\'c, Joseph Wright
+% Copyright 2017,2018 by Louis Stuart, Joseph Wright
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file doc/licenses/LICENSE for more details.
+
+% Boret's variation in sidebar original theme to add fancy frames
+% and colours. Position, size and background can be can be passed
+% to the class via boretmade outer theme settings in preamble.
+
+\RequirePackage{xargs}
+
+\newdimen\beamer@sidebarwidth
+\newdimen\beamer@headheight
+\newdimen\beamer@totalheight
+\newdimen\beamer@sidebaroffset
+\usebeamerfont{frametitle}
+\beamer@sidebarwidth=2.5\baselineskip
+\beamer@headheight=2.5\baselineskip
+\beamer@totalheight=\paperheight
+\reset@font
+
+\def\beamer@lefttext{left}
+
+\DeclareOptionBeamer{hideothersubsections}[]{\beamer@nav@subsectionstyle{show/show/hide}}
+\DeclareOptionBeamer{hideallsubsections}[]{\beamer@nav@subsectionstyle{hide}}
+
+\DeclareOptionBeamer{width}{\beamer@sidebarwidth=#1}
+\DeclareOptionBeamer{height}{\beamer@headheight=#1}
+\DeclareOptionBeamer{totheight}{\beamer@totalheight=#1}
+\DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
+\DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
+\DeclareOptionBeamer{framestyle}{\def\boretmade@sidebarframe{#1}} % rounded or square
+\DeclareOptionBeamer{sidebarbg}{\def\boretmade@sidebarbg{#1}}     % none or one of predefined or basic colors
+\ExecuteOptionsBeamer{left}
+\ProcessOptionsBeamer
+
+
+\mode<presentation>
+
+\beamer@sidebaroffset=.10\beamer@sidebarwidth
+% Reseting colors is needed or it takes the default from sidebar
+%
+\setbeamercolor*{section in sidebar}{fg=\darktone, bg=}
+\setbeamercolor*{subsection in sidebar}{fg=\darktone, bg=}
+\setbeamercolor*{section in sidebar shaded}{fg=\lighttone, bg=}
+\setbeamercolor*{subsection in sidebar shaded}{fg=\lighttone, bg=}
+
+\def\beamer@sidebarformat#1#2#3{%
+	\begin{beamercolorbox}[wd=\beamer@sidebarwidth,leftskip=#1,rightskip=1ex plus1fil, dp=.5ex]{#2}
+		\vbox{}%
+		#3\par%
+		\vbox{}%
+		\vskip-1.5ex%
+	\end{beamercolorbox}
+}
+
+\defbeamertemplate*{section in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip2ex%
+		\beamer@sidebarformat{3pt}{section in sidebar}{\insertsectionheadnumber~\insertsectionhead}%
+	}%
+}
+
+\defbeamertemplate*{section in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip2ex%
+		\beamer@sidebarformat{3pt}{section in sidebar shaded}{\insertsectionheadnumber~\insertsectionhead}%
+	}%
+}
+
+\defbeamertemplate*{subsection in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{5pt}{subsection in sidebar}{\insertsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsection in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{5pt}{subsection in sidebar shaded}{\insertsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsubsection in sidebar}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{7pt}{subsubsection in sidebar}{\insertsubsubsectionhead}%
+	}
+}
+
+\defbeamertemplate*{subsubsection in sidebar shaded}{sidebar theme}
+{%
+	\vbox{%
+		\vskip1ex%
+		\beamer@sidebarformat{7pt}{subsubsection in sidebar shaded}{\insertsubsubsectionhead}%
+	}
+}
+
+% radius rounded borders if defined, 0 for squares
+%
+\newlength{\boretmade@frameradius}
+\ifdefstring{\boretmade@sidebarframe}{rounded}{
+	\setlength{\boretmade@frameradius}{5pt}
+	}{
+	\setlength{\boretmade@frameradius}{0pt}
+}
+
+% Try to be smart about sidebar height.
+% We are going to count the sections, add the size of the logo if any, and the size of interlines 
+% and skipped space at the top and bottom of the bar.
+% We are assuming there are no longer than wide logod, so worst case would be square ones.
+\newlength{\interlined}{\baseline}
+\addtolength{\interlined}{2ex}
+\newcommand\calculatesidebarheight{
+	\notbool{boolLogo}{
+		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
+	}{
+		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
+	}
+}
+
+\newlength{\vskiplength}
+\ifdim\beamer@sidebarwidth>0pt
+																% Sidebar
+	\setbeamersize{sidebar width \beamer@sidebarside=\beamer@sidebarwidth}
+	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}
+	{
+		% We choose to make right side sidebar vertically centered on the page, while left sidebar
+		% is a bit lower positioned. This is because most frame title styles are left justified, leaving 
+		% more room on the right side. Thus, left sidebar will work on most frametitles, while right
+		% sidebar would to big for, e.g. blockwithlogo frametitle style.
+		\calculatesidebarheight%
+		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
+		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
+		\vskip \vskiplength%
+		% Set the sidebar frame and background if any. beamer@sidebaroffset "pushes" the figure to the center
+		% of the frame, leaving a bit of room between the sidebar frame and the slide border.
+			\begin{tikzpicture}[overlay, baseline=-\textheight, rounded corners=\boretmade@frameradius]
+				\ifdefstring{\beamer@sidebarside}{left}{
+					\pgfpathrectanglecorners{\pgfpoint{\beamer@sidebaroffset}{0pt}}{\pgfpoint{2+\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+				}{
+					\pgfpathrectanglecorners{\pgfpoint{-\beamer@sidebaroffset}{0pt}}{\pgfpoint{2-\beamer@sidebaroffset+\beamer@sidebarwidth}{-3-\beamer@totalheight}}
+				}
+				\ifdefstring{\boretmade@sidebarbg}{none}{
+					\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+					\pgfusepath{draw}
+				}{
+					\pgfsetcolor{\boretmade@sidebarbg!50!\solvent}
+					\pgfsetstrokecolor{\darktone}							% keep the theme color for the frame
+					\pgfusepath{draw, fill}
+				}
+		% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
+				\ifbool{boolLogo}{
+					\ifdefstring{\beamer@sidebarside}{left}{
+						\node[anchor=south] at (.52\beamer@sidebarwidth+\beamer@sidebaroffset, -\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth]{\flLogo}
+						}
+					}{
+						\node[anchor=south] at (.52\beamer@sidebarwidth-\beamer@sidebaroffset, -\beamer@totalheight){
+							\includegraphics[width=.90\beamer@sidebarwidth]{\flLogo}
+						}
+					}
+				}%
+				\fi
+			\end{tikzpicture}
+			\vskip2pt
+		% if there's no logo we need to push the text up
+			\notbool{boolLogo}{\vskip -\textheight}{}
+		% Push the sidebar to the center of the frame, so it's not
+		% directly on the border
+			\ifdefstring{\beamer@sidebarside}{left}{
+				\hspace*{\beamer@sidebaroffset}
+			}{
+				\hspace*{-\beamer@sidebaroffset}
+			}
+			\insertverticalnavigation{\beamer@sidebarwidth}%
+			\vfill
+		\hskip0.1\textwidth
+	}%
+
+																% Margins
+	\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\fi
+
+\mode
+<all>

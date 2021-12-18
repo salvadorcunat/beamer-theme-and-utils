@@ -100,6 +100,13 @@
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#2}
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
+	},
+	fancy/.code n args={6}{
+		% 1=right/left	2=height	3=width	4=totalheight 5= square or rounded 6=none or color (basic or theme defined)
+		\usecolortheme{sidebartab}
+		\def\sidebarside{#1}
+		\def\sidebarwidth{#3}
+		\useoutertheme[#1, height=#2, width=#3, totheight=#4, framestyle=#5, sidebarbg=#6, hideallsubsections]{boretsidebarfancy}
 	}
 }
 
