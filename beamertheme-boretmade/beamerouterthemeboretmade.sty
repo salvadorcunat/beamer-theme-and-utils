@@ -136,8 +136,8 @@
 					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}}
 			\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth+0.5pt,1.25);
 			\ifdefstring{\logoposXframe}{left}
-				{\node[anchor=east] at (.085\paperwidth, 0.6){\includegraphics[width=1.2cm]{\frmLogo}};}
-				{\node[anchor=west] at (.915\paperwidth, 0.6){\includegraphics[width=1.2cm]{\frmLogo}};}
+				{\node[anchor=east] at (.1\textwidth, 0.6){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+				{\node[anchor=west] at (.91\paperwidth, 0.6){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
 			\ifx\insertframesubtitle\@empty
 				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, .5\boretmade@headerheight){\insertframetitle};}
 			\else
