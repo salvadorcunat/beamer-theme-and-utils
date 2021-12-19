@@ -37,7 +37,10 @@
 \definecolor{mLightPink}{HTML}{f48eb8}
 \definecolor{mLightOrange}{HTML}{ff9900}
 \definecolor{mBgBlue}{HTML}{7078FF}
-
+\definecolor{lafelogo}{HTML}{1562A8}
+\definecolor{reumaDark}{HTML}{164450}
+\definecolor{reumaMedium}{HTML}{2C89A0}
+\definecolor{reumaLight}{HTML}{b3b3b3}
 
 \newcommand{\frametitlebg}{}
 \newcommand{\frametitlefg}{}
@@ -49,6 +52,14 @@
 \pgfkeys{
 	/boretmade/color/tone/.cd,
 	.is choice,
+		reuma/.code={
+			\renewcommand{\solvent}{white}
+			\renewcommand{\midtone}{reumaMedium}
+			\renewcommand{\lighttone}{reumaLight}
+			\renewcommand{\darktone}{reumaDark}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{white}
+		},
 		blue/.code={
 			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{mBgBlue}
