@@ -38,6 +38,13 @@
 \definecolor{mLightOrange}{HTML}{ff9900}
 \definecolor{mBgBlue}{HTML}{7078FF}
 \definecolor{lafelogo}{HTML}{1562A8}
+\definecolor{lafetitles}{HTML}{008080}
+\definecolor{lafebackground}{HTML}{10737f}
+\definecolor{lafetext}{HTML}{565353}
+\definecolor{lafedarkbar}{HTML}{333333}
+\definecolor{lafebarlight}{HTML}{3ebdbd}
+\definecolor{lafebarmedium}{HTML}{2b8887}
+\definecolor{lafebardark}{HTML}{215e5f}
 \definecolor{reumaDark}{HTML}{164450}
 \definecolor{reumaMedium}{HTML}{2C89A0}
 \definecolor{reumaLight}{HTML}{b3b3b3}
@@ -52,6 +59,16 @@
 \pgfkeys{
 	/boretmade/color/tone/.cd,
 	.is choice,
+		lafe/.code={
+			\renewcommand{\solvent}{white}
+			\renewcommand{\midtone}{lafebarmedium}
+			\renewcommand{\lighttone}{lafebarlight}
+			\renewcommand{\darktone}{lafedarkbar}
+			\renewcommand{\frametitlebg}{lafebackground}
+			\renewcommand{\frametitlefg}{white}
+			\setbeamercolor*{block title}{fg=lafebarlight!40!\solvent, bg=lafebackground}
+			\setbeamercolor*{block body}{fg=lafedarkbar, bg=\midtone!20!\solvent}
+		},
 		reuma/.code={
 			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{reumaMedium}
