@@ -13,9 +13,7 @@
 \usetikzlibrary{positioning, calc, shapes.misc, math}
 
 \def\sidebarside{}
-\newlength{\sidebarheadheight}
 \newlength{\sidebarwidth}
-\newlength{\sidebarlength}
 \newlength{\boretmade@headerheight}
 \setlength{\boretmade@headerheight}{1.2cm}
 
@@ -101,12 +99,11 @@
 		\def\sidebarwidth{#2}
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
 	},
-	fancy/.code n args={6}{
-		% 1=right/left	2=height	3=width	4=totalheight 5= square or rounded 6=none or color (basic or theme defined)
-		\usecolortheme{sidebartab}
+	fancy/.code n args={5}{
+		% 1=right/left	2=width	3=sidebar height 0 for auto  4= square or rounded 5=none or color (basic or theme defined)
 		\def\sidebarside{#1}
-		\def\sidebarwidth{#3}
-		\useoutertheme[#1, height=#2, width=#3, totheight=#4, framestyle=#5, sidebarbg=#6, hideallsubsections]{boretsidebarfancy}
+		\def\sidebarwidth{#2}
+		\useoutertheme[#1, width=#2, totheight=#3, framestyle=#4, sidebarbg=#5, hideallsubsections]{boretsidebarfancy}
 	}
 }
 
@@ -206,7 +203,7 @@
 }
 
 \defbeamertemplate*{frametitle}{boxrounded}{
-	\begin{beamercolorbox}[wd=\paperwidth, ht=1.1cm]{frametitle}
+	\begin{beamercolorbox}[wd=\paperwidth, ht=\boretmade@headerheight]{frametitle}
 		\begin{tikzpicture}[
 			overlay, remember picture,
 			titlebar/.style = {

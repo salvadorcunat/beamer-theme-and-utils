@@ -22,7 +22,7 @@
 \newdimen\beamer@sidebaroffset
 \usebeamerfont{frametitle}
 \beamer@sidebarwidth=2.5\baselineskip
-\beamer@headheight=2.5\baselineskip
+\beamer@headheight=\boretmade@headerheight
 \beamer@totalheight=\paperheight
 \reset@font
 
@@ -32,7 +32,6 @@
 \DeclareOptionBeamer{hideallsubsections}[]{\beamer@nav@subsectionstyle{hide}}
 
 \DeclareOptionBeamer{width}{\beamer@sidebarwidth=#1}
-\DeclareOptionBeamer{height}{\beamer@headheight=#1}
 \DeclareOptionBeamer{totheight}{\beamer@totalheight=#1}
 \DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
@@ -119,17 +118,20 @@
 }
 
 % Try to be smart about sidebar height.
-% We are going to count the sections, add the size of the logo if any, and the size of interlines 
-% and skipped space at the top and bottom of the bar.
-% We are assuming there are no longer than wide logod, so worst case would be square ones.
+% 0 length will mean we want it to be calculated. Otherwise the given height will be repected. 
+% For auto, we are going to count the sections, add the size of the logo if any, and the size
+% of interlines and skipped space at the top and bottom of the bar.
+% We are assuming there are no longer than wide logos, so worst case would be square ones.
 \newlength{\interlined}{\baseline}
 \addtolength{\interlined}{2ex}
 \newcommand\calculatesidebarheight{
-	\notbool{boolLogo}{
-		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
-	}{
-		\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
-	}
+	\ifdimequal{\beamer@totalheight}{0}{
+		\notbool{boolLogo}{
+			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
+		}{
+			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
+		}
+	}{}
 }
 
 \newlength{\vskiplength}
@@ -143,8 +145,8 @@
 		% more room on the right side. Thus, left sidebar will work on most frametitles, while right
 		% sidebar would to big for, e.g. blockwithlogo frametitle style.
 		\calculatesidebarheight%
-		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\boretmade@headerheight}{0pt}}{}
-		\setlength{\vskiplength}{(\boretmade@headerheight+\paperheight-\beamer@totalheight) / 2\relax}
+		\ifdefstring{\beamer@sidebarside}{right}{\setlength{\beamer@headheight}{0pt}}{}
+		\setlength{\vskiplength}{(\beamer@headheight+\paperheight-\beamer@totalheight) / 2\relax}
 		\vskip \vskiplength%
 		% Set the sidebar frame and background if any. beamer@sidebaroffset "pushes" the figure to the center
 		% of the frame, leaving a bit of room between the sidebar frame and the slide border.
