@@ -392,6 +392,7 @@
 }
 
 \newcommand*{\gettotalsubsectionnumber}{
+	\setcounter{subsectiontot}{0}
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}{
 		\addtocounter{subsectiontot}{\value{numsubsec\x}}
 	}
