@@ -127,9 +127,9 @@
 \newcommand\calculatesidebarheight{
 	\ifdimequal{\beamer@totalheight}{0}{
 		\notbool{boolLogo}{
-			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax
+			\beamer@totalheight=\dimexpr3\interlined*(\beamer@sectionmax+\subsectiontot)
 		}{
-			\beamer@totalheight=\dimexpr1.5\interlined*\beamer@sectionmax+\sidebarwidth
+			\beamer@totalheight=\dimexpr3\interlined*(\subsectiontot+\beamer@sectionmax)+\sidebarwidth
 		}
 	}{}
 }
