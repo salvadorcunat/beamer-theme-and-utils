@@ -58,6 +58,9 @@
 	fullchecker/.code={
 		\setbeamertemplate{footline}[fullchecker]
 	},
+	infochecker/.code={
+		\setbeamertemplate{footline}[infochecker]
+	},
 	infolines/.code={
 		\setbeamercolor{background canvas}{bg=}
 		\setbeamerfont*{normal text}{size=\tiny, family=sffamily}
@@ -384,9 +387,9 @@
 \g@addto@macro\beamer@lastminutepatches{%
 	{%
 		\def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}\global\@namedef{secfirstframe#1}{#3}}}%
-		\def\slideentry#1#2#3#4#5#6{{\global\@namedef{slidefactor#1{#4}}}}%
+		\def\slideentry#1#2#3#4#5#6{{\ifltxcounter{slidefactor#1-#2}{}{\newcounter{slidefactor#1-#2}}\global\defcounter{slidefactor#1-#2}{#3}}}%
 		\def\beamer@framepages#1#2{{\global\@namedef{maxframes}{#1}}}%
-		\def\beamer@subsectionentry#1#2#3#4#5{{\global\@namedef{c@numsubsec#2}{#3}}}
+		\def\beamer@subsectionentry#1#2#3#4#5{{\ifltxcounter{numsubsec#2}{}{\newcounter{numsubsec#2}}\global\defcounter{numsubsec#2}{#3}}}
 		\dohead%
 	}%
 }
@@ -402,40 +405,23 @@
 	\bgroup\advance\c@section by \value{factor}\relax
 	\@ifstar{\@nameuse{secname\the\c@section}\egroup}{\@nameuse{secnameshort\the\c@section}\egroup}
 }
-\newcommand*{\getslidefactor}[1][1]{
-	\setcounter{factor}{#1 - \c@section}
-	\bgroup\advance\c@section by \value{factor}\relax
-	\@nameuse{slidefactor\the\c@section}\egroup
-}
-\newcounter{slidefactcount}
-\NewDocumentCommand{\processlidefactor}{>{\SplitArgument{1}{/}}m}{
-	\typeout{ splitlist 1 = --#1-- }
-	\typeout{ splitlist 2 = --#2-- }
-	\ifnumcomp{#2}{>}{0}{
-		%\let{#2 - #1 + 1}
-		\setcounter{slidefactcount}{#2 - #1 + 1}
-	}{}
-}
-
-
-
-\newcounter{secbeginframe}
-\newcounter{framesinsection}
+% This command is pretty hackish. We want to count the number of frames in
+% every section, but in .nav file they depend on subsections per section.
+% Those sections without any subsections are simple, but those with subsections may
+% have one or more, each subsection with one or more frames.
+% Thus we have previously set different counters for each section-subsection named
+% slidefactor... containing the frames in each subsection.
 \newcommand*{\getsectionframes}[1][1]{
-	\ifnumequal{#1}{\inserttotalsectionnumber}
-		{
-			\ifnumcomp{\@nameuse{secfirstframe#1}}{>}{0}{
-			\setcounter{framesinsection}{\@nameuse{maxframes} - \@nameuse{secfirstframe#1} + 1}}
-		{}}
-		{
-			\setcounter{factor}{#1 - \c@section}
-			\bgroup\advance\c@section by \value{factor}\relax
-			\setcounter{secbeginframe}{\@nameuse{secfirstframe\the\c@section}}
-			\bgroup\advance\c@section by 1\relax
-			\setcounter{framesinsection}{\@nameuse{secfirstframe\the\c@section} - \value{secbeginframe}}\egroup\egroup}
-	\csnumgdef{framesinsection#1}{\value{framesinsection}}
+	\defcounter{tmpval}{0}
+	\ifnum\value{numsubsec#1} % those sections without subsections have numsubsec... undefined
+		\defcounter{tmpval}{\value{slidefactor#1-0}}
+	\else
+		\foreach \y in {1,2,...,\value{numsubsec#1}}{  % add the frames in each subsection counter
+			\addtocounter{tmpval}{\value{slidefactor#1-\y}}
+		}
+	\fi
+	\csnumgdef{framesinsection#1}{\value{tmpval}} % set a global counter for further use
 }
-
 
 \newlength{\tmplen}
 \newcommandx\calcsectionsXoffset{
@@ -507,6 +493,8 @@
 	\undef{\prtext}
 	}
 
+% Sections bar whith the sections sized to the number of frames they contain.
+% Useful combined with plain checker bar.
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
 	\setlength{\numpos}{(#2 + \baseY)/2}	% Y position of the section short name (center of box)
@@ -518,19 +506,8 @@
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{%
 		\setlength{\sectionsidelen}{\framesidelen*\@nameuse{framesinsection\x}}
-%debug
-		\typeout{ Frames en sección \x = \@nameuse{framesinsection\x} }
-		\typeout{ Calculated offset for section \x = \@nameuse{section\x Xoffset}}
-		\typeout{ framesidelen vale \the\framesidelen }
-		\typeout{ Ahora sectionsidelen vale \the\sectionsidelen }
-%debug
 		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
 		\global\advance\tmplen by \sectionsidelen \relax
-%debug
-		\typeout{  LLevamos acumulado \the\tmplen }
-		\typeout{  Como máximo debería ser \the\paperwidth }
-		\typeout{  O, si hay logo, \the#1 }
-%debug
 		\ifodd\x{
 			\pgfsetcolor{\midtone};
 			\pgfusepath{fill};
@@ -650,6 +627,29 @@
 	\end{minipage}
 }
 
+% A full checkered footline containing sections and frame numbers.
+% The sections are sized to the number of frames in them.
+% Fails miserably for sections containing just one or two frames, as they
+% are too short to fit the section name. It's also ugly if we have short sections
+% but a very big one.
+\setbeamertemplate{info checker in head/foot}{
+	\begin{minipage}[b][2.0em][b]{\paperwidth}
+		\begin{columns}
+			\begin{column}{\textwidth}
+				\begin{figure}[b]
+					\begin{center}
+						\begin{tikzpicture}
+							\drawchecker{frame}{\textwidth}{.7\lenY}{0}
+							\pgftransformyshift{.7\lenY}
+							\drawinfochecker{\textwidth}{.7\lenY}{0}{\the\framesidelen}
+						\end{tikzpicture}
+					\end{center}
+				\end{figure}
+			\end{column}
+		\end{columns}
+	\end{minipage}
+}
+
 % A progress bar shamelessly taken from lalic theme
 \setbeamertemplate{numbered progressbar in head/foot}{
 	\setlength{\colcenterwidth}{.7\paperwidth}	% set columns width, left uses default
@@ -705,6 +705,9 @@
 }
 \defbeamertemplate{footline}{fullchecker}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{full checker in head/foot}}%
+}
+\defbeamertemplate{footline}{infochecker}{%
+	\usebeamertemplate*{frame footer}{\usebeamertemplate{info checker in head/foot}}%
 }
 \defbeamertemplate{footline}{numbered}{%
 	\usebeamertemplate*{frame footer}{\usebeamertemplate{numbered progressbar in head/foot}}
