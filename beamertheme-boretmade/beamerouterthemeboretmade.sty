@@ -107,6 +107,12 @@
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#2}
 		\useoutertheme[#1, width=#2, totheight=#3, framestyle=#4, sidebarbg=#5]{boretsidebarfancy}
+	},
+	checker/.code n args={4}{
+		% 1=right/left	2=width	3=sidebar height 0 for auto  4= square or rounded 5=none or color (basic or theme defined)
+		\def\sidebarside{#1}
+		\def\sidebarwidth{#2}
+		\useoutertheme[vertical, #1, width=#2, height=#3, maxnum=#4]{boretcheckerbar}
 	}
 }
 

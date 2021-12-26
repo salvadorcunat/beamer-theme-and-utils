@@ -1,0 +1,69 @@
+%/* vim: cindent tabstop=2 shiftwidth=2
+% Copyright 2007 by Till Tantau
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file doc/licenses/LICENSE for more details.
+\RequirePackage{xargs}
+\RequirePackage{etoolbox}
+
+\newdimen\boretmade@checkerwidth
+\newdimen\boretmade@checkerheight
+\usebeamerfont{frametitle}
+\boretmade@checkerwidth=2.5\baselineskip
+\boretmade@checkerheight=2.5\baselineskip
+\reset@font
+
+\def\boretmade@checkerside{right}
+\def\boretmade@checkerpos{vertical}
+\def\boretmade@checkernum{}
+
+\DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
+\DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
+\DeclareOptionBeamer{side}{\def\boretmade@checkerside=#1}
+\DeclareOptionBeamer{maxnum}{\def\boretmade@checkernum=#1}
+\DeclareOptionBeamer{vertical}{\def\boretmade@checkerpos{vertical}}
+\DeclareOptionBeamer{horizontal}{\def\boretmade@checkerpos{horizontal}}
+\ExecuteOptionsBeamer{vertical}
+\ProcessOptionsBeamer
+
+%\mode<presentation>
+
+\ifdim\boretmade@checkerwidth>0pt
+\defbeamertemplate*{checkerbar \boretmade@checkerpos}{chequerbar}
+{
+	\ifdefstring{\boretmade@checkerpos}{vertical}{
+		\newlength[\maxlong]
+		\setlength{\maxlong}{\boretmade@checkerheight}
+		\newlength{\sidelen}
+		\setlength{\sidelen}{\paperheight/\boretmade@checkernum}}{}
+
+	\begin{minipage}[c][\maxlong][s]{\sidelen}%
+	\begin{figure}[htpb]
+		\begin{tikzpicture}
+		\typeout{side = \the\sidelen}
+		\foreach \y in {1,3,...,\boretmade@checkernum}
+			{\pgfpathrectanglecorners{\pgfpoint{0}{\y*\sidelen}}{\pgfpoint{\sidelen}{\sidelen*(\y+1.0)}};
+				\pgfsetcolor{\midtone};
+				\pgfusepath{fill};
+				\node[anchor=center,\lighttone, font=\Tiny] at (\sidelen / 2, \y*\sidelen+\sidelen/2) {\y};}
+		\foreach \y in {2,4,...,\inserttotalframenumber}
+			{\pgfpathrectanglecorners{\pgfpoint{0}{\y*\sidelen}}{\pgfpoint{\sidelen}{\sidelen*(\y+1.0)}};
+				\pgfsetcolor{\lighttone};
+				\pgfusepath{fill};
+				\node[anchor=center,\midtone, font=\Tiny] at (\sidelen / 2, \y*\sidelen+\sidelen/2) {\y};}
+		\pgfpathrectanglecorners{\pgfpoint{0}{\insertframenumber*\sidelen}}{\pgfpoint{\sidelen}{\sidelen*(\insertframenumber+1.0)}};
+			\pgfsetcolor{\darktone};
+			\pgfusepath{fill};
+		\foreach \y in {1,2,...,\inserttotalframenumber}
+		{\pgfpathrectanglecorners{\pgfpoint{0}{\y*\sidelen}}{\sidelen}{\sidelen*(\y+1.0)};}
+				\pgfsetcolor{\darktone};
+				\pgfusepath{draw};
+			\node[anchor=center, \lighttone, font=\Tiny] at (\sidelen / 2, \insertframenumber*\sidelen+\sidelen/2) {\insertframenumber};
+	\end{tikzpicture}
+	\end{figure}
+	\end{minipage}
+}
