@@ -17,58 +17,59 @@
 \boretmade@checkerheight=2.5\baselineskip
 \reset@font
 
-\def\boretmade@checkerside{right}
+\def\beamer@lefttext{left}
+\def\beamer@sidebarside{right}
 \def\boretmade@checkerpos{vertical}
 \def\boretmade@checkernum{\inserttotalframenumber}
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
-\DeclareOptionBeamer{side}{\def\boretmade@checkerside=#1}
-\DeclareOptionBeamer{vertical}{\def\boretmade@checkerpos{vertical}}
-\DeclareOptionBeamer{horizontal}{\def\boretmade@checkerpos{horizontal}}
-\ExecuteOptionsBeamer{vertical}
+\DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
+\DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
 \ProcessOptionsBeamer
 
-%\mode<presentation>
-\newlength{\maxlong}
+\mode<presentation>
 \newlength{\vskiplength}
+\newlength{\xcorrection}
 
 \ifdim\boretmade@checkerwidth>0pt
-\defbeamertemplate*{sidebar \boretmade@checkerside}{sidebar theme}
-{
-	\ifdefstring{\boretmade@checkerpos}{vertical}{
-		\setlength{\maxlong}{\boretmade@checkerheight}
-		\setlength{\sidelen}{\maxlong / \boretmade@checkernum}
+	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
+	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
+		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
 		\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
-	}{}
-	\vskip\vskiplength%
-	\hskip-.75\boretmade@checkerwidth
-	\begin{minipage}[c][\maxlong][s]{\boretmade@checkerwidth}%
+		\vskip\vskiplength%
+		\ifdefstring{\beamer@sidebarside}{left}{
+			\setlength{\xcorrection}{-.50\textwidth+1em}
+		}{
+			\setlength{\xcorrection}{-.50\textwidth+2em}
+		}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
 				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{\pgfpathrectanglecorners{\pgfpoint{0}{-\y*\sidelen}}{\pgfpoint{\sidelen}{-\sidelen*(\y+1.0)}};
+					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\y+1.0)}};
 						\ifodd\y{
 							\pgfsetcolor{\midtone};
 							\pgfusepath{fill};
-							\node[anchor=center,\lighttone, font=\Tiny] at (\sidelen / 2, -\y*\sidelen-\sidelen/2) {\y};
+							\node[anchor=center,\lighttone, font=\Tiny] at (\xcorrection+\sidelen/2, -\y*\sidelen-\sidelen/2) {\y};
 						}\else{
 							\pgfsetcolor{\lighttone};
 							\pgfusepath{fill};
-							\node[anchor=center,\midtone, font=\Tiny] at (\sidelen / 2, -\y*\sidelen-\sidelen/2) {\y};
+							\node[anchor=center,\midtone, font=\Tiny] at (\xcorrection+\sidelen/2, -\y*\sidelen-\sidelen/2) {\y};
 						}\fi
 					};
-				\pgfpathrectanglecorners{\pgfpoint{0}{-\insertframenumber*\sidelen}}{\pgfpoint{\sidelen}{-\sidelen*(\insertframenumber+1.0)}};
+				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertframenumber*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\insertframenumber+1.0)}};
 				\pgfsetcolor{\darktone};
 				\pgfusepath{fill};
 				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{\pgfpathrectanglecorners{\pgfpoint{0}{-\y*\sidelen}}{\pgfpoint{\sidelen}{-\sidelen*(\y+1.0)}};
+					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\y+1.0)}};
 						\pgfsetcolor{\darktone};
 						\pgfusepath{draw};
-						\node[anchor=center, \lighttone, font=\Tiny] at (\sidelen / 2, -\insertframenumber*\sidelen-\sidelen/2) {\insertframenumber};}
+						\node[anchor=center, \lighttone, font=\Tiny] at (\xcorrection+\sidelen / 2, -\insertframenumber*\sidelen-\sidelen/2) {\insertframenumber};}
 			\end{tikzpicture}
 		\end{figure}
-	\end{minipage}
+	}
 	\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
 \fi
-}
+
+\mode
+<all>
