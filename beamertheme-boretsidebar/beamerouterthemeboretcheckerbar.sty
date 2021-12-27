@@ -61,7 +61,7 @@
 				\pgfpathrectanglecorners{\pgfpoint{0}{-\insertframenumber*\sidelen}}{\pgfpoint{\sidelen}{-\sidelen*(\insertframenumber+1.0)}};
 				\pgfsetcolor{\darktone};
 				\pgfusepath{fill};
-				\foreach \y in {1,2,...,\inserttotalframenumber}
+				\foreach \y in {1,2,...,\boretmade@checkernum}
 					{\pgfpathrectanglecorners{\pgfpoint{0}{-\y*\sidelen}}{\pgfpoint{\sidelen}{-\sidelen*(\y+1.0)}};
 						\pgfsetcolor{\darktone};
 						\pgfusepath{draw};
