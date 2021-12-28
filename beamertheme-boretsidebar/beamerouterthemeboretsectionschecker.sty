@@ -1,0 +1,80 @@
+%/* vim: cindent tabstop=2 shiftwidth=2
+% Copyright 2007 by Till Tantau
+%
+% This file may be distributed and/or modified
+%
+% 1. under the LaTeX Project Public License and/or
+% 2. under the GNU Public License.
+%
+% See the file doc/licenses/LICENSE for more details.
+\RequirePackage{xargs}
+\RequirePackage{etoolbox}
+
+\newdimen\boretmade@checkerwidth
+\newdimen\boretmade@checkerheight
+\usebeamerfont{frametitle}
+\boretmade@checkerwidth=2.5\baselineskip
+\boretmade@checkerheight=2.5\baselineskip
+\reset@font
+
+\def\beamer@lefttext{left}
+\def\beamer@sidebarside{right}
+\def\boretmade@checkerpos{vertical}
+\def\boretmade@checkernum{\inserttotalsectionnumber}
+
+\DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
+\DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
+\DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
+\DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
+\ProcessOptionsBeamer
+
+\mode<presentation>
+\newlength{\vskiplength}
+\newlength{\xcorrection}
+
+\ifdim\boretmade@checkerwidth>0pt
+	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
+	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
+		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+		\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+		\vskip\vskiplength%
+		\ifdefstring{\beamer@sidebarside}{left}{
+			\setlength{\xcorrection}{-.50\textwidth+1em}
+		}{
+			\setlength{\xcorrection}{-.50\textwidth+2em}
+		}
+		\begin{figure}[htpb]
+			\begin{tikzpicture}[overlay, baseline=-\textheight]
+				% place the sections
+				\foreach \y in {1,2,...,\boretmade@checkernum}
+					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\y+1.0)}};
+						\ifodd\y{
+							\pgfsetcolor{\midtone};
+							\pgfusepath{fill};
+							\node[anchor=center,\lighttone, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+						}\else{
+							\pgfsetcolor{\lighttone};
+							\pgfusepath{fill};
+							\node[anchor=center,\midtone, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+						}\fi
+					};
+				% place highlighted current section
+				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertsectionnumber*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\insertsectionnumber+1.0)}};
+				\pgfsetcolor{\darktone};
+				\pgfusepath{fill};
+				\node[anchor=center, \solvent, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
+				% build the frame
+				\foreach \y in {1,2,...,\boretmade@checkernum}
+					{
+						\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\y+1.0)}};
+						\pgfsetcolor{\darktone};
+						\pgfusepath{draw};
+					}
+			\end{tikzpicture}
+		\end{figure}
+	}
+	\setbeamersize{text margin left=0.5cm,text margin right=0.5cm}
+\fi
+
+\mode
+<all>
