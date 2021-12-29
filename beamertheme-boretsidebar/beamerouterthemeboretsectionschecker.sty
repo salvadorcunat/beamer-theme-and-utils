@@ -43,33 +43,29 @@
 		}{
 			\setlength{\xcorrection}{-.50\textwidth+2em}
 		}
+		\tikzset{
+			sectionchecker/.style={
+				anchor=center,
+				font=\Tiny,
+				align=flush center,
+				text width=\boretmade@checkerwidth,
+				minimum size=\sidelen
+			}
+		}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
 				% place the sections
 				\foreach \y in {1,2,...,\boretmade@checkernum}
 					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\y+1.0)}};
 						\ifodd\y{
-							\pgfsetcolor{\midtone};
-							\pgfusepath{fill};
-							\node[anchor=center,\lighttone, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+							\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
 						}\else{
-							\pgfsetcolor{\lighttone};
-							\pgfusepath{fill};
-							\node[anchor=center,\midtone, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+							\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
 						}\fi
 					};
 				% place highlighted current section
 				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertsectionnumber*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\insertsectionnumber+1.0)}};
-				\pgfsetcolor{\darktone};
-				\pgfusepath{fill};
-				\node[anchor=center, \solvent, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
-				% build the frame
-				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{
-						\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\y+1.0)}};
-						\pgfsetcolor{\darktone};
-						\pgfusepath{draw};
-					}
+				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
 			\end{tikzpicture}
 		\end{figure}
 	}
