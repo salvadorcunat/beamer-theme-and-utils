@@ -51,18 +51,18 @@
 						\ifodd\y{
 							\pgfsetcolor{\midtone};
 							\pgfusepath{fill};
-							\node[anchor=center,\lighttone, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+							\node[anchor=center,\lighttone, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
 						}\else{
 							\pgfsetcolor{\lighttone};
 							\pgfusepath{fill};
-							\node[anchor=center,\midtone, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+							\node[anchor=center,\midtone, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
 						}\fi
 					};
 				% place highlighted current section
 				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertsectionnumber*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\insertsectionnumber+1.0)}};
 				\pgfsetcolor{\darktone};
 				\pgfusepath{fill};
-				\node[anchor=center, \solvent, font=\Tiny] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
+				\node[anchor=center, \solvent, font=\Tiny, align=flush center, text width=\boretmade@checkerwidth] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
 				% build the frame
 				\foreach \y in {1,2,...,\boretmade@checkernum}
 					{
