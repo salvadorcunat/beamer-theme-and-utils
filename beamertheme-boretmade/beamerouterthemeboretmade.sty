@@ -244,7 +244,9 @@
 			},
 		]
 
-			\node (fulltitlebar) [titlebar] at (0, 0) {};%
+		\ifdefstring{\sidebarside}{left}
+			{\node (fulltitlebar) [titlebar] at (-\sidebarwidth, 0) {};}%
+			{\node (fulltitlebar) [titlebar] at (0, 0) {};}%
 
 			\ifx\insertframesubtitle\@empty{%
 				\draw[line width = 1pt, line cap = round,
@@ -267,7 +269,7 @@
 			}
 			\fi
 		\end{tikzpicture}
-  \end{beamercolorbox}
+	\end{beamercolorbox}
 }
 
 \setbeamerfont*{page number in head/foot}
