@@ -56,15 +56,12 @@
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
 				% place the sections
 				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\y+1.0)}};
-						\ifodd\y{
-							\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
-						}\else{
-							\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
-						}\fi
-					};
+					\ifodd\y{
+						\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+					}\else{
+						\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+					}\fi
 				% place highlighted current section
-				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertsectionnumber*\sidelen}}{\pgfpoint{\boretmade@checkerwidth+\xcorrection}{-\sidelen*(\insertsectionnumber+1.0)}};
 				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
 			\end{tikzpicture}
 		\end{figure}
