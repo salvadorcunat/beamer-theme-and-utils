@@ -55,14 +55,14 @@
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
 				% place the sections
-				\foreach \y in {1,2,...,\boretmade@checkernum}
+				\foreach \y in {0,1,...,\numexpr\boretmade@checkernum-1}
 					\ifodd\y{
-						\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+						\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y+1]};
 					}\else{
-						\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y]};
+						\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y+1]};
 					}\fi
 				% place highlighted current section
-				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, -\insertsectionnumber*\sidelen-\sidelen/2) {\getsection[\insertsectionnumber]};
+				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, \sidelen-\insertsectionnumber*\sidelen-.5\sidelen) {\getsection[\insertsectionnumber]};
 			\end{tikzpicture}
 		\end{figure}
 	}
