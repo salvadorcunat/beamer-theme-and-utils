@@ -10,6 +10,7 @@
 \RequirePackage{xargs}
 \RequirePackage{etoolbox}
 
+\newcounter{frmnum}
 \newdimen\boretmade@checkerwidth
 \newdimen\boretmade@checkerheight
 \usebeamerfont{frametitle}
@@ -37,34 +38,29 @@
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
 		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
 		\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+		\setlength{\xcorrection}{-.50\textwidth}
 		\vskip\vskiplength%
-		\ifdefstring{\beamer@sidebarside}{left}{
-			\setlength{\xcorrection}{-.50\textwidth+1em}
-		}{
-			\setlength{\xcorrection}{-.50\textwidth+2em}
+		\tikzset{
+			framechecker/.style={
+				anchor=center,
+				font=\Tiny,
+				align=flush center,
+				text width=\sidelen,
+				minimum size=\sidelen
+			}
 		}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
-				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\y+1.0)}};
-						\ifodd\y{
-							\pgfsetcolor{\midtone};
-							\pgfusepath{fill};
-							\node[anchor=center,\lighttone, font=\Tiny] at (\xcorrection+\sidelen/2, -\y*\sidelen-\sidelen/2) {\y};
-						}\else{
-							\pgfsetcolor{\lighttone};
-							\pgfusepath{fill};
-							\node[anchor=center,\midtone, font=\Tiny] at (\xcorrection+\sidelen/2, -\y*\sidelen-\sidelen/2) {\y};
-						}\fi
-					};
-				\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\insertframenumber*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\insertframenumber+1.0)}};
-				\pgfsetcolor{\darktone};
-				\pgfusepath{fill};
-				\foreach \y in {1,2,...,\boretmade@checkernum}
-					{\pgfpathrectanglecorners{\pgfpoint{+\xcorrection}{-\y*\sidelen}}{\pgfpoint{\sidelen+\xcorrection}{-\sidelen*(\y+1.0)}};
-						\pgfsetcolor{\darktone};
-						\pgfusepath{draw};
-						\node[anchor=center, \lighttone, font=\Tiny] at (\xcorrection+\sidelen / 2, -\insertframenumber*\sidelen-\sidelen/2) {\insertframenumber};}
+				% place the sections
+				\foreach \y in {0,1,...,\numexpr\boretmade@checkernum-1}
+				\defcounter{frmnum}{\y+1}
+					\ifodd\y{
+						\node[framechecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\arabic{frmnum}};
+					}\else{
+						\node[framechecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\arabic{frmnum}};
+					}\fi
+				% place highlighted current section
+				\node[framechecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, \sidelen-\insertframenumber*\sidelen-.5\sidelen) {\insertframenumber};
 			\end{tikzpicture}
 		\end{figure}
 	}
