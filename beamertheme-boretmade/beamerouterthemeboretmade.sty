@@ -108,11 +108,11 @@
 		\def\sidebarwidth{#2}
 		\useoutertheme[#1, width=#2, totheight=#3, framestyle=#4, sidebarbg=#5]{boretsidebarfancy}
 	},
-	checker/.code n args={3}{
-		% 1=right/left	2=width	3=sidebar height. No auto option, height must be set to calculate the square side size
+	checker/.code n args={4}{
+		% 1=right/left	2=top/bottom default center 3=width	4=sidebar height. No auto option, height must be set to calculate the square side size
 		\def\sidebarside{#1}
-		\def\sidebarwidth{#2}
-		\useoutertheme[#1, width=#2, height=#3]{boretcheckerbar}
+		\def\sidebarwidth{#3}
+		\useoutertheme[#1, #2, width=#3, height=#4]{boretcheckerbar}
 	},
 	sections/.code n args={4}{
 		% 1=right/left	2=top/bottom default center 3=width	4=sidebar height, 0 for auto
