@@ -31,11 +31,25 @@
 \mode<presentation>
 \newlength{\vskiplength}
 \newlength{\xcorrection}
+\setlength{\sidelen}{2ex} % set a default side length for auto height
+
+% Try to be smart about sidebar height. Take into account if we have
+% a logoinsidebar set.
+\newcommand\calculatesidebarheight{
+	\ifdimequal{\boretmade@checkerheight}{0}{
+		\boretmade@checkerheight=\dimexpr\sidelen*\boretmade@checkernum
+	}{
+		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+	}
+	\ifbool{boolLogo}{
+		\addtolength{\boretmade@checkerheight}{\dimexpr1ex+\boretmade@checkerwidth}
+	}{}
+}
 
 \ifdim\boretmade@checkerwidth>0pt
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
-		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+		\calculatesidebarheight
 		\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
 		\vskip\vskiplength%
 		\ifdefstring{\beamer@sidebarside}{left}{
@@ -63,6 +77,15 @@
 					}\fi
 				% place highlighted current section
 				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, \sidelen-\insertsectionnumber*\sidelen-.5\sidelen) {\getsection[\insertsectionnumber]};
+				% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
+				\ifbool{boolLogo}{
+					\pgfpathrectangle{\pgfpoint{\xcorrection-1.5pt}{0}}{\pgfpoint{\boretmade@checkerwidth+3pt}{-\boretmade@checkernum*\sidelen-\boretmade@checkerwidth}};
+					\pgfsetstrokecolor{\darktone};
+					\pgfusepath{stroke};
+						\node[anchor=south] at (\xcorrection+\boretmade@checkerwidth/2, -\boretmade@checkernum*\sidelen-\boretmade@checkerwidth){
+							\includegraphics[width=\boretmade@checkerwidth]{\flLogo}
+						}
+				}{}
 			\end{tikzpicture}
 		\end{figure}
 	}
