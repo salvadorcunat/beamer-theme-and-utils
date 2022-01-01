@@ -19,13 +19,15 @@
 
 \def\beamer@lefttext{left}
 \def\beamer@sidebarside{right}
-\def\boretmade@checkerpos{vertical}
+\def\boretmade@checkerpos{}
 \def\boretmade@checkernum{\inserttotalsectionnumber}
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
 \DeclareOptionBeamer{left}{\def\beamer@sidebarside{left}}
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
+\DeclareOptionBeamer{top}{\def\boretmade@checkerpos{top}}
+\DeclareOptionBeamer{bottom}{\def\boretmade@checkerpos{bottom}}
 \ProcessOptionsBeamer
 
 \mode<presentation>
@@ -50,7 +52,15 @@
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
 		\calculatesidebarheight
-		\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+		\ifdefstring{\boretmade@checkerpos}{top}{
+			\setlength{\vskiplength}{\boretmade@headerheight - 1em}
+		}{
+			\ifdefstring{\boretmade@checkerpos}{bottom}{
+				\setlength{\vskiplength}{\paperheight - \boretmade@checkerheight - 2.5em}
+			}{
+				\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+			}
+		}
 		\vskip\vskiplength%
 		\ifdefstring{\beamer@sidebarside}{left}{
 			\setlength{\xcorrection}{-.50\textwidth+1em}
