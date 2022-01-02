@@ -114,11 +114,11 @@
 		\def\sidebarwidth{#3}
 		\useoutertheme[#1, #2, width=#3, height=#4]{boretcheckerbar}
 	},
-	sections/.code n args={4}{
-		% 1=right/left	2=top/bottom default center 3=width	4=sidebar height, 0 for auto
+	sections/.code n args={5}{
+		% 1=right/left	2=top/bottom default center  3=subs to show subsections 4=width	5=sidebar height, 0 for auto
 		\def\sidebarside{#1}
-		\def\sidebarwidth{#3}
-		\useoutertheme[#1, #2, width=#3, height=#4]{boretsectionschecker}
+		\def\sidebarwidth{#4}
+		\useoutertheme[#1, #2, #3, width=#4, height=#5]{boretsectionschecker}
 	}
 }
 

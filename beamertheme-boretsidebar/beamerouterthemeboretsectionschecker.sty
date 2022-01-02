@@ -13,14 +13,15 @@
 \newdimen\boretmade@checkerwidth
 \newdimen\boretmade@checkerheight
 \usebeamerfont{frametitle}
-\boretmade@checkerwidth=2.5\baselineskip
-\boretmade@checkerheight=2.5\baselineskip
 \reset@font
 
 \def\beamer@lefttext{left}
 \def\beamer@sidebarside{right}
 \def\boretmade@checkerpos{}
 \def\boretmade@checkernum{\inserttotalsectionnumber}
+\newlength{\vskiplength}
+\newlength{\xcorrection}
+\setlength{\sidelen}{2ex} % set a default side length for auto height
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -28,12 +29,10 @@
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
 \DeclareOptionBeamer{top}{\def\boretmade@checkerpos{top}}
 \DeclareOptionBeamer{bottom}{\def\boretmade@checkerpos{bottom}}
+\DeclareOptionBeamer{subs}{\providebool{subSec}\booltrue{subSec}}
 \ProcessOptionsBeamer
 
 \mode<presentation>
-\newlength{\vskiplength}
-\newlength{\xcorrection}
-\setlength{\sidelen}{2ex} % set a default side length for auto height
 
 % Try to be smart about sidebar height. Take into account if we have
 % a logoinsidebar set.
@@ -51,14 +50,18 @@
 \ifdim\boretmade@checkerwidth>0pt
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
+		\ifbool{subSec}{
+			\gettotalsubsectionnumber
+			\def\boretmade@checkernum{\numexpr\value{subsectiontot}+\inserttotalsectionnumber}
+		}{}
 		\calculatesidebarheight
 		\ifdefstring{\boretmade@checkerpos}{top}{
-			\setlength{\vskiplength}{\boretmade@headerheight - 1em}
+			\setlength{\vskiplength}{\boretmade@headerheight}
 		}{
 			\ifdefstring{\boretmade@checkerpos}{bottom}{
-				\setlength{\vskiplength}{\paperheight - \boretmade@checkerheight - 2.5em}
+				\setlength{\vskiplength}{\dimexpr\paperheight-\boretmade@checkerheight-2em\relax}
 			}{
-				\setlength{\vskiplength}{(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+				\setlength{\vskiplength}{\dimexpr(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
 			}
 		}
 		\vskip\vskiplength%
