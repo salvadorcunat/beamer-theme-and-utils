@@ -113,12 +113,14 @@
 						\node[sectionchecker] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
 					}
 					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
-					\ifbool{subSec}{
-						\ifltxcounter{numsubsec\y}{
-							\foreach \j in {1,...,\arabic{numsubsec\y}}
-							{
-								\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
-								\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+					\ifbool{subSec}{% only show subsections if selected
+						\ifltxcounter{numsubsec\y}{% sections without subsections doesn't have this counter defined
+							\ifnumcomp{\y}{=}{\insertsectionnumber}{%only deploy subsections for current section
+								\foreach \j in {1,...,\arabic{numsubsec\y}}
+								{
+									\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
+									\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+								}
 							}
 						}
 					}{}
