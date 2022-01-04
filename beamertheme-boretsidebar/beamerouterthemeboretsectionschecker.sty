@@ -22,6 +22,8 @@
 \newlength{\vskiplength}
 \newlength{\xcorrection}
 \setlength{\sidelen}{2ex} % set a default side length for auto height
+\newdimen\checkerYpos
+\newdimen\checkerXpos
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -34,8 +36,36 @@
 
 \mode<presentation>
 
+% Style definitions for the checkerbar
+%
+\tikzset{
+	sectionchecker/.style={
+		anchor=center,
+		font=\Tiny,
+		align=flush center,
+		text width=\boretmade@checkerwidth,
+		minimum size=\sidelen,
+		\lighttone,
+		draw=\darktone,
+		fill=\midtone
+	},
+	subsectionchecker/.style={
+		sectionchecker,
+		\midtone,
+		draw=\darktone,
+		fill=\lighttone
+	},
+	currentsection/.style={
+		sectionchecker,
+		\solvent,
+		draw=\darktone,
+		fill=\darktone
+	}
+}
+
 % Try to be smart about sidebar height. Take into account if we have
 % a logoinsidebar set.
+%
 \newcommand\calculatesidebarheight{
 	\ifdimequal{\boretmade@checkerheight}{0}{
 		\boretmade@checkerheight=\dimexpr\sidelen*\boretmade@checkernum
@@ -70,26 +100,29 @@
 		}{
 			\setlength{\xcorrection}{-.50\textwidth-1em}
 		}
-		\tikzset{
-			sectionchecker/.style={
-				anchor=center,
-				font=\Tiny,
-				align=flush center,
-				text width=\boretmade@checkerwidth,
-				minimum size=\sidelen
-			}
-		}
+		\dimgdef{\checkerYpos}{\dimexpr\sidelen/2}
+		\dimgdef{\checkerXpos}{\xcorrection+\boretmade@checkerwidth/2}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
 				% place the sections
-				\foreach \y in {0,1,...,\numexpr\boretmade@checkernum-1}
-					\ifodd\y{
-						\node[sectionchecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y+1]};
-					}\else{
-						\node[sectionchecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\getsection[\y+1]};
-					}\fi
-				% place highlighted current section
-				\node[sectionchecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, \sidelen-\insertsectionnumber*\sidelen-.5\sidelen) {\getsection[\insertsectionnumber]};
+				\foreach \y in {1,2,...,\numexpr\inserttotalsectionnumber}
+				{
+					\ifnumcomp{\y}{=}{\insertsectionnumber}{
+						\node[currentsection] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
+					}{
+						\node[sectionchecker] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
+					}
+					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+					\ifbool{subSec}{
+						\ifltxcounter{numsubsec\y}{
+							\foreach \j in {1,...,\arabic{numsubsec\y}}
+							{
+								\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
+								\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+							}
+						}
+					}{}
+				}
 				% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
 				\ifbool{boolLogo}{
 					\pgfpathrectangle{\pgfpoint{\xcorrection-1.5pt}{0}}{\pgfpoint{\boretmade@checkerwidth+3pt}{-\boretmade@checkernum*\sidelen-\boretmade@checkerwidth}};
