@@ -327,6 +327,7 @@
 \newcounter{subsectiontot}
 \def\inserttotalsubsectionnumber{\value{subsectiontot}}
 \newcounter{factor}\setcounter{factor}{0}	% tmp counter to get sections names
+\newcounter{subfactor}\setcounter{subfactor}{0}	% tmp counter to get subsections names
 \newcounter{tmpval}	% a temp variable for integers
 \newcounter{tmpvala}
 
@@ -400,10 +401,10 @@
 %
 \g@addto@macro\beamer@lastminutepatches{%
 	{%
-		\def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}\global\@namedef{secfirstframe#1}{#3}}}%
+		\def\sectionentry#1#2#3#4#5{{\global\@namedef{secname#1}{#4}\global\@namedef{secnameshort#1}{#2}}}%
 		\def\slideentry#1#2#3#4#5#6{{\ifltxcounter{slidefactor#1-#2}{}{\newcounter{slidefactor#1-#2}}\global\defcounter{slidefactor#1-#2}{#3}}}%
 		\def\beamer@framepages#1#2{{\global\@namedef{maxframes}{#1}}}%
-		\def\beamer@subsectionentry#1#2#3#4#5{{\ifltxcounter{numsubsec#2}{}{\newcounter{numsubsec#2}}\global\defcounter{numsubsec#2}{#3}}}
+		\def\beamer@subsectionentry#1#2#3#4#5{{\global\@namedef{subsec#2-#3}{#5}\ifltxcounter{numsubsec#2}{}{\newcounter{numsubsec#2}}\global\defcounter{numsubsec#2}{#3}}}
 		\dohead%
 	}%
 }
@@ -418,6 +419,11 @@
 	\setcounter{factor}{#1 - \c@section}
 	\bgroup\advance\c@section by \value{factor}\relax
 	\@ifstar{\@nameuse{secname\the\c@section}\egroup}{\@nameuse{secnameshort\the\c@section}\egroup}
+}
+\newcommand*{\getsubsection}[2]{
+	\setcounter{subfactor}{#2 - \c@subsection}
+	\bgroup\advance\c@subsection by \value{subfactor}\relax
+	\@ifundefined{subsec#1-\the\c@subsection}{}{\@nameuse{subsec#1-\the\c@subsection}}\egroup
 }
 % This command is pretty hackish. We want to count the number of frames in
 % every section, but in .nav file they depend on subsections per section.
