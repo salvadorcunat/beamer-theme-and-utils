@@ -60,6 +60,12 @@
 		\solvent,
 		draw=\darktone,
 		fill=\darktone
+	},
+	currentsubsection/.style={
+		sectionchecker,
+		\solvent,
+		draw=\darktone,
+		fill=\darktone!70
 	}
 }
 
@@ -107,18 +113,22 @@
 				% place the sections
 				\foreach \y in {1,2,...,\numexpr\inserttotalsectionnumber}
 				{
-					\ifnumcomp{\y}{=}{\insertsectionnumber}{
+					\ifboolexpr{ test {\ifnumcomp{\y}{=}{\insertsectionnumber}} and not test {\ifltxcounter{numsubsec\y}}}{% do no highlight sections if they have subs
 						\node[currentsection] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
 					}{
 						\node[sectionchecker] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
 					}
 					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
-					\ifbool{subSec}{% only show subsections if selected
+					\ifbool{subSec}{% only show subsections if selected in preamble
 						\ifltxcounter{numsubsec\y}{% sections without subsections doesn't have this counter defined
-							\ifnumcomp{\y}{=}{\insertsectionnumber}{%only deploy subsections for current section
+							\ifnumcomp{\y}{=}{\insertsectionnumber}{% only deploy subsections for current section
 								\foreach \j in {1,...,\arabic{numsubsec\y}}
 								{
-									\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
+									\ifnumcomp{\j}{=}{\value{subsection}}{
+										\node[currentsection] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
+									}{
+										\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
+									}
 									\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
 								}
 							}
