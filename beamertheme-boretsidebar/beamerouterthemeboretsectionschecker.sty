@@ -136,7 +136,7 @@
 				% place the sections
 				\foreach \y in {1,2,...,\numexpr\inserttotalsectionnumber}
 				{
-					\ifboolexpr{ test {\ifnumcomp{\y}{=}{\insertsectionnumber}} and not test {\ifltxcounter{numsubsec\y}}}{% do no highlight sections if they have subs
+					\ifboolexpr{ test {\ifnumcomp{\y}{=}{\insertsectionnumber}} and not (bool {subSec} and test {\ifltxcounter{numsubsec\y}})}{% do no highlight sections if they have subs
 						\node[currentsection] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
 					}{
 						\node[sectionchecker] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
