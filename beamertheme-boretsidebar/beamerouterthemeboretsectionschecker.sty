@@ -1,5 +1,14 @@
 %/* vim: cindent tabstop=2 shiftwidth=2
-% Copyright 2007 by Till Tantau
+% Copyright 2022 by Boret.
+% A checkered sidebar theme.
+%
+% It should be called using something like:
+% \useoutertheme[#1, #2, #3, width=#4, height=#5]{boretsectionschecker}
+% #1 = right/left position in frame
+% #2 = top/bottom/center vertical position in frame
+% #3 = "subs" to display subsections, empty otherwise
+% #4 = user defined sidebar width -mandatory-
+% #5 = user defined sidebar height -mandatory-, zero for autosize.
 %
 % This file may be distributed and/or modified
 %
@@ -7,6 +16,7 @@
 % 2. under the GNU Public License.
 %
 % See the file doc/licenses/LICENSE for more details.
+%
 \RequirePackage{xargs}
 \RequirePackage{etoolbox}
 
@@ -17,13 +27,13 @@
 
 \def\beamer@lefttext{left}
 \def\beamer@sidebarside{right}
-\def\boretmade@checkerpos{}
-\def\boretmade@checkernum{\inserttotalsectionnumber}
-\newlength{\vskiplength}
-\newlength{\xcorrection}
+\def\boretmade@checkerpos{}	% vertical selectable position top/bottom, any other is center
+\def\boretmade@checkernum{\inserttotalsectionnumber}	% number of items to show, default just sections
+\newlength{\vskiplength}	% vertical alignment variable
+\newlength{\xcorrection}	% horizontal alignment variable
 \setlength{\sidelen}{2ex} % set a default side length for auto height
-\newdimen\checkerYpos
-\newdimen\checkerXpos
+\newdimen\checkerYpos	% vertical positioning variable for tikz nodes
+\newdimen\checkerXpos	% horizontal positioning variable for tikz nodes
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -71,7 +81,9 @@
 
 % Try to be smart about sidebar height. Take into account if we have
 % a logoinsidebar set.
-%
+% 0 value means auto sizing, in this situation sidelen uses default 2em value.
+% If user gives a length sidelen will be recalculated to fit this value.
+% Logo size is added to the previous value.
 \newcommand\calculatesidebarheight{
 	\ifdimequal{\boretmade@checkerheight}{0}{
 		\boretmade@checkerheight=\dimexpr\sidelen*\boretmade@checkernum
@@ -87,25 +99,32 @@
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
 		\ifbool{subSec}{
-			\gettotalsubsectionnumber
-			\def\boretmade@checkernum{\numexpr\value{subsectiontot}+\inserttotalsectionnumber}
+			% just take into account the maximum subsecs to deploy as it will be the longest
+			% height of the bar
+			\def\boretmade@checkernum{\numexpr\beamer@subsectionmax+\beamer@sectionmax}
 		}{}
 		\calculatesidebarheight
+		% Vertical position of the bar as selected in preamble.
+		% Any value not top or bottom is assumed center.
 		\ifdefstring{\boretmade@checkerpos}{top}{
-			\setlength{\vskiplength}{\boretmade@headerheight}
+			\setlength{\vskiplength}{\dimexpr\boretmade@headerheight+1em-\sidelen/2\relax}
 		}{
 			\ifdefstring{\boretmade@checkerpos}{bottom}{
-				\setlength{\vskiplength}{\dimexpr\paperheight-\boretmade@checkerheight-2em\relax}
+				\setlength{\vskiplength}{\dimexpr\paperheight-\boretmade@checkerheight-1em-\sidelen/2\relax}
 			}{
-				\setlength{\vskiplength}{\dimexpr(\boretmade@headerheight + \paperheight - \boretmade@checkerheight) / 2\relax}
+				\setlength{\vskiplength}{\dimexpr(\boretmade@headerheight + \paperheight - \boretmade@checkerheight - \sidelen) / 2\relax}
 			}
 		}
-		\vskip\vskiplength%
+		\vskip\vskiplength
+		% The X zero will be the center of the frame. This badly named length will be used
+		% to to move the bar to the sides. Includes 1em to get some margin to the left/right.
 		\ifdefstring{\beamer@sidebarside}{left}{
 			\setlength{\xcorrection}{-.50\textwidth+1em}
 		}{
 			\setlength{\xcorrection}{-.50\textwidth-1em}
 		}
+		% Initial positions for the nodes. They are half sizes to get the
+		% center of the rectangle to be drawn
 		\dimgdef{\checkerYpos}{\dimexpr\sidelen/2}
 		\dimgdef{\checkerXpos}{\xcorrection+\boretmade@checkerwidth/2}
 		\begin{figure}[htpb]
@@ -118,6 +137,8 @@
 					}{
 						\node[sectionchecker] at (\checkerXpos, -\checkerYpos) {\getsection[\y]};
 					}
+					% Increase the Y position by 1 sidelen, same for the subsectionsif any.
+					% The X position is always the same.
 					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
 					\ifbool{subSec}{% only show subsections if selected in preamble
 						\ifltxcounter{numsubsec\y}{% sections without subsections doesn't have this counter defined
@@ -136,11 +157,13 @@
 					}{}
 				}
 				% Place the logo in the sidebar if defined in the tex preamble using \logoinsidebar{}
+				% We use a rectangle to define the area of the bar. The logo is placed at the bottom of
+				% this area while sections and subsections "float" from top to bottom inside the rectangle.
 				\ifbool{boolLogo}{
-					\pgfpathrectangle{\pgfpoint{\xcorrection-1.5pt}{0}}{\pgfpoint{\boretmade@checkerwidth+3pt}{-\boretmade@checkernum*\sidelen-\boretmade@checkerwidth}};
+					\pgfpathrectangle{\pgfpoint{\xcorrection-1.5pt}{0}}{\pgfpoint{\boretmade@checkerwidth+3pt}{-\boretmade@checkerheight}};
 					\pgfsetstrokecolor{\darktone};
 					\pgfusepath{stroke};
-						\node[anchor=south] at (\xcorrection+\boretmade@checkerwidth/2, -\boretmade@checkernum*\sidelen-\boretmade@checkerwidth){
+						\node[anchor=south] at (\xcorrection+\boretmade@checkerwidth/2, -\boretmade@checkerheight){
 							\includegraphics[width=\boretmade@checkerwidth]{\flLogo}
 						}
 				}{}
