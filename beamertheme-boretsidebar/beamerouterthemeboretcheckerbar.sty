@@ -22,6 +22,10 @@
 \def\beamer@sidebarside{right}
 \def\boretmade@checkerpos{}
 \def\boretmade@checkernum{\inserttotalframenumber}
+\newlength{\vskiplength}
+\newlength{\xcorrection}
+\newdimen\checkerYpos	% vertical positioning variable for tikz nodes
+\newdimen\checkerXpos	% horizontal positioning variable for tikz nodes
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -32,9 +36,33 @@
 \ProcessOptionsBeamer
 
 \mode<presentation>
-\newlength{\vskiplength}
-\newlength{\xcorrection}
 
+% Style definitions for the checkerbar
+%
+\tikzset{
+	checker/.style={
+		anchor=center,
+		font=\Tiny,
+		align=flush center,
+		text width=\sidelen,
+		minimum size=\sidelen,
+		\lighttone,
+		draw=\darktone,
+		fill=\midtone
+	},
+	checkerodd/.style={
+		checker,
+		\midtone,
+		draw=\darktone,
+		fill=\lighttone
+	},
+	checkercurrent/.style={
+		checker,
+		\solvent,
+		draw=\darktone,
+		fill=\darktone
+	}
+}
 \ifdim\boretmade@checkerwidth>0pt
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
@@ -49,28 +77,24 @@
 			}
 		}
 		\setlength{\xcorrection}{-.50\textwidth}
+		\dimgdef{\checkerYpos}{\dimexpr\sidelen/2}
+		\dimgdef{\checkerXpos}{\xcorrection+\boretmade@checkerwidth/2}
 		\vskip\vskiplength%
-		\tikzset{
-			framechecker/.style={
-				anchor=center,
-				font=\Tiny,
-				align=flush center,
-				text width=\sidelen,
-				minimum size=\sidelen
-			}
-		}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
-				% place the sections
-				\foreach \y in {0,1,...,\numexpr\boretmade@checkernum-1}
-				\defcounter{frmnum}{\y+1}
-					\ifodd\y{
-						\node[framechecker, \lighttone, draw=\darktone, fill=\midtone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\arabic{frmnum}};
-					}\else{
-						\node[framechecker, \midtone, draw=\darktone, fill=\lighttone] at (\xcorrection+\boretmade@checkerwidth/2, -\y*\sidelen-\sidelen/2) {\arabic{frmnum}};
-					}\fi
-				% place highlighted current section
-				\node[framechecker, \solvent, draw=\darktone, fill=\darktone] at (\xcorrection+\boretmade@checkerwidth / 2, \sidelen-\insertframenumber*\sidelen-.5\sidelen) {\insertframenumber};
+				% place the frames
+				\foreach \y in {1,2,...,\numexpr\boretmade@checkernum}{
+					\ifnumcomp{\y}{=}{\insertframenumber}{%	highlight current frame
+						\node[checkercurrent] at (\checkerXpos, -\checkerYpos) {\y};
+					}{
+						\ifodd\y{
+							\node[checkerodd] at (\checkerXpos, -\checkerYpos) {\y};
+						}\else{
+							\node[checker] at (\checkerXpos, -\checkerYpos) {\y};
+						}\fi
+					}
+					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen} % increase for next frame
+				}
 			\end{tikzpicture}
 		\end{figure}
 	}
