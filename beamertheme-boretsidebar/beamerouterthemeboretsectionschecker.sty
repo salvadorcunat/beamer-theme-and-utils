@@ -89,6 +89,10 @@
 		\boretmade@checkerheight=\dimexpr\sidelen*\boretmade@checkernum
 	}{
 		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+		% sidelen should not be bigger than checkerwidth
+		\ifdimcomp{\sidelen}{>}{\boretmade@checkerwidth}{
+			\setlength{\sidelen}{\boretmade@checkerwidth}
+		}{}
 	}
 	\ifbool{boolLogo}{
 		\addtolength{\boretmade@checkerheight}{\dimexpr1ex+\boretmade@checkerwidth}
