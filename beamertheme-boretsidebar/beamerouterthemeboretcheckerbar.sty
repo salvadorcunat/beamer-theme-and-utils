@@ -46,21 +46,32 @@
 		align=flush center,
 		text width=\sidelen,
 		minimum size=\sidelen,
-		\lighttone,
+		\solvent!60!\darktone,
 		draw=\darktone,
-		fill=\midtone
+	},
+	checkereven/.style={
+		checker,
+		shading=axis,
+		top color=\darktone,
+		bottom color=\lighttone,
+		draw=\darktone,
+		shading angle=45,
 	},
 	checkerodd/.style={
 		checker,
-		\midtone,
+		shading=axis,
+		top color=\lighttone,
+		bottom color=\darktone,
+		shading angle=45,
 		draw=\darktone,
-		fill=\lighttone
 	},
 	checkercurrent/.style={
 		checker,
 		\solvent,
+		shading=radial,
+		outer color=\darktone,
+		inner color=\midtone,
 		draw=\darktone,
-		fill=\darktone
 	}
 }
 \ifdim\boretmade@checkerwidth>0pt
@@ -90,7 +101,7 @@
 						\ifodd\y{
 							\node[checkerodd] at (\checkerXpos, -\checkerYpos) {\y};
 						}\else{
-							\node[checker] at (\checkerXpos, -\checkerYpos) {\y};
+							\node[checkereven] at (\checkerXpos, -\checkerYpos) {\y};
 						}\fi
 					}
 					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen} % increase for next frame
