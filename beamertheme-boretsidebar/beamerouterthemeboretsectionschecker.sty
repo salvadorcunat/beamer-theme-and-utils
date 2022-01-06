@@ -49,33 +49,46 @@
 % Style definitions for the checkerbar
 %
 \tikzset{
-	sectionchecker/.style={
+	checker/.style={
 		anchor=center,
 		font=\Tiny,
 		align=flush center,
 		text width=\boretmade@checkerwidth,
 		minimum size=\sidelen,
-		\lighttone,
+		\solvent!60!\darktone,
 		draw=\darktone,
-		fill=\midtone
+	},
+	sectionchecker/.style={
+		checker,
+		shading=axis,
+		top color=\darktone,
+		bottom color=\midtone,
+		draw=\darktone,
+		shading angle=45,
 	},
 	subsectionchecker/.style={
-		sectionchecker,
-		\midtone,
+		checker,
+		shading=axis,
+		top color=\midtone,
+		bottom color=\lighttone,
 		draw=\darktone,
-		fill=\lighttone
+		shading angle=45,
 	},
 	currentsection/.style={
-		sectionchecker,
+		checker,
 		\solvent,
+		shading=radial,
+		outer color=\darktone,
+		inner color=\midtone,
 		draw=\darktone,
-		fill=\darktone
 	},
 	currentsubsection/.style={
-		sectionchecker,
+		checker,
 		\solvent,
+		shading=radial,
+		outer color=\midtone,
+		inner color=\lighttone,
 		draw=\darktone,
-		fill=\darktone!70
 	}
 }
 
