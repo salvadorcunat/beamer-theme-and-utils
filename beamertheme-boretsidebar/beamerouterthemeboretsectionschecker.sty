@@ -32,7 +32,8 @@
 \def\boretmade@checkernum{\inserttotalsectionnumber}	% number of items to show, default just sections
 \newlength{\vskiplength}	% vertical alignment variable
 \newlength{\xcorrection}	% horizontal alignment variable
-\setlength{\sidelen}{2ex} % set a default side length for auto height
+\newlength{\sections@sidelen}
+\setlength{\sections@sidelen}{2ex} % set a default side length for auto height
 \newdimen\checkerYpos	% vertical positioning variable for tikz nodes
 \newdimen\checkerXpos	% horizontal positioning variable for tikz nodes
 \newbool{boolShade}		% defaults to false
@@ -58,7 +59,7 @@
 		font=\Tiny,
 		align=flush center,
 		text width=\boretmade@checkerwidth,
-		minimum size=\sidelen,
+		minimum size=\sections@sidelen,
 		\solvent!60!\darktone,
 		draw=\darktone,
 	},
@@ -126,12 +127,12 @@
 % Logo size is added to the previous value.
 \newcommand\calculatesidebarheight{
 	\ifdimequal{\boretmade@checkerheight}{0}{
-		\boretmade@checkerheight=\dimexpr\sidelen*\boretmade@checkernum
+		\boretmade@checkerheight=\dimexpr\sections@sidelen*\boretmade@checkernum
 	}{
-		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+		\setlength{\sections@sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
 		% sidelen should not be bigger than checkerwidth
-		\ifdimcomp{\sidelen}{>}{\boretmade@checkerwidth}{
-			\setlength{\sidelen}{\boretmade@checkerwidth}
+		\ifdimcomp{\sections@sidelen}{>}{\boretmade@checkerwidth}{
+			\setlength{\sections@sidelen}{\boretmade@checkerwidth}
 		}{}
 	}
 	\ifbool{boolLogo}{
@@ -151,12 +152,12 @@
 		% Vertical position of the bar as selected in preamble.
 		% Any value not top or bottom is assumed center.
 		\ifdefstring{\boretmade@checkerpos}{top}{
-			\setlength{\vskiplength}{\dimexpr\boretmade@headerheight+1em-\sidelen/2\relax}
+			\setlength{\vskiplength}{\dimexpr\boretmade@headerheight+1em-\sections@sidelen/2\relax}
 		}{
 			\ifdefstring{\boretmade@checkerpos}{bottom}{
-				\setlength{\vskiplength}{\dimexpr\paperheight-\boretmade@checkerheight-1em-\sidelen/2\relax}
+				\setlength{\vskiplength}{\dimexpr\paperheight-\boretmade@checkerheight-1em-\sections@sidelen/2\relax}
 			}{
-				\setlength{\vskiplength}{\dimexpr(\boretmade@headerheight + \paperheight - \boretmade@checkerheight - \sidelen) / 2\relax}
+				\setlength{\vskiplength}{\dimexpr(\boretmade@headerheight + \paperheight - \boretmade@checkerheight - \sections@sidelen) / 2\relax}
 			}
 		}
 		\vskip\vskiplength
@@ -169,7 +170,7 @@
 		}
 		% Initial positions for the nodes. They are half sizes to get the
 		% center of the rectangle to be drawn
-		\dimgdef{\checkerYpos}{\dimexpr\sidelen/2}
+		\dimgdef{\checkerYpos}{\dimexpr\sections@sidelen/2}
 		\dimgdef{\checkerXpos}{\xcorrection+\boretmade@checkerwidth/2}
 		\begin{figure}[htpb]
 			\begin{tikzpicture}[overlay, baseline=-\textheight]
@@ -183,7 +184,7 @@
 					}
 					% Increase the Y position by 1 sidelen, same for the subsectionsif any.
 					% The X position is always the same.
-					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sections@sidelen}
 					\ifbool{subSec}{% only show subsections if selected in preamble
 						\ifltxcounter{numsubsec\y}{% sections without subsections doesn't have this counter defined
 							\ifnumcomp{\y}{=}{\insertsectionnumber}{% only deploy subsections for current section
@@ -194,7 +195,7 @@
 									}{
 										\node[subsectionchecker] at (\checkerXpos, -\checkerYpos) {\getsubsection{\y}{\j}};
 									}
-									\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen}
+									\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sections@sidelen}
 								}
 							}
 						}

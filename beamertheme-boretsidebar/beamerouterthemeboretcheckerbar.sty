@@ -30,6 +30,7 @@
 \def\beamer@sidebarside{right}
 \def\boretmade@checkerpos{}
 \def\boretmade@checkernum{\inserttotalframenumber}
+\newlength{\checker@sidelen}
 \newlength{\vskiplength}
 \newlength{\xcorrection}
 \newdimen\checkerYpos	% vertical positioning variable for tikz nodes
@@ -54,8 +55,8 @@
 		anchor=center,
 		font=\Tiny,
 		align=flush center,
-		text width=\sidelen,
-		minimum size=\sidelen,
+		text width=\checker@sidelen,
+		minimum size=\checker@sidelen,
 		\solvent!60!\darktone,
 		draw=\darktone,
 	},
@@ -107,7 +108,7 @@
 \ifdim\boretmade@checkerwidth>0pt
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
-		\setlength{\sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
+		\setlength{\checker@sidelen}{\boretmade@checkerheight / \boretmade@checkernum}
 		\ifdefstring{\boretmade@checkerpos}{top}{
 			\setlength{\vskiplength}{\boretmade@headerheight}
 		}{
@@ -118,7 +119,7 @@
 			}
 		}
 		\setlength{\xcorrection}{-.50\textwidth}
-		\dimgdef{\checkerYpos}{\dimexpr\sidelen/2}
+		\dimgdef{\checkerYpos}{\dimexpr\checker@sidelen/2}
 		\dimgdef{\checkerXpos}{\xcorrection+\boretmade@checkerwidth/2}
 		\vskip\vskiplength%
 		\begin{figure}[htpb]
@@ -134,7 +135,7 @@
 							\node[checkereven] at (\checkerXpos, -\checkerYpos) {\y};
 						}\fi
 					}
-					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\sidelen} % increase for next frame
+					\dimgdef{\checkerYpos}{\dimexpr\checkerYpos+\checker@sidelen} % increase for next frame
 				}
 			\end{tikzpicture}
 		\end{figure}
