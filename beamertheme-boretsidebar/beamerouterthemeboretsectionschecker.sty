@@ -3,12 +3,13 @@
 % A checkered sidebar theme.
 %
 % It should be called using something like:
-% \useoutertheme[#1, #2, #3, width=#4, height=#5]{boretsectionschecker}
+% \useoutertheme[#1, width=#2, height=#3, #4, #5]{boretsectionschecker}
 % #1 = right/left position in frame
-% #2 = top/bottom/center vertical position in frame
-% #3 = "subs" to display subsections, empty otherwise
-% #4 = user defined sidebar width -mandatory-
-% #5 = user defined sidebar height -mandatory-, zero for autosize.
+% #2 = user defined sidebar width -mandatory-
+% #3 = user defined sidebar height -mandatory-, zero for autosize.
+% #4 = top/bottom/center vertical position in frame
+% #5 = "subs" to display subsections, empty otherwise
+% #6 = "shade" to get shading in sidebar items
 %
 % This file may be distributed and/or modified
 %
@@ -34,6 +35,8 @@
 \setlength{\sidelen}{2ex} % set a default side length for auto height
 \newdimen\checkerYpos	% vertical positioning variable for tikz nodes
 \newdimen\checkerXpos	% horizontal positioning variable for tikz nodes
+\newbool{boolShade}		% defaults to false
+\newbool{subSec}			% show subsecs? default to false
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -41,7 +44,8 @@
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
 \DeclareOptionBeamer{top}{\def\boretmade@checkerpos{top}}
 \DeclareOptionBeamer{bottom}{\def\boretmade@checkerpos{bottom}}
-\DeclareOptionBeamer{subs}{\providebool{subSec}\booltrue{subSec}}
+\DeclareOptionBeamer{subs}{\booltrue{subSec}}
+\DeclareOptionBeamer{shade}{\booltrue{boolShade}}
 \ProcessOptionsBeamer
 
 \mode<presentation>
@@ -60,37 +64,60 @@
 	},
 	sectionchecker/.style={
 		checker,
-		shading=axis,
-		top color=\darktone,
-		bottom color=\midtone,
 		draw=\darktone,
-		shading angle=45,
+		fill=\midtone,
 	},
 	subsectionchecker/.style={
 		checker,
-		shading=axis,
-		top color=\midtone,
-		bottom color=\lighttone,
 		draw=\darktone,
-		shading angle=45,
+		fill=\lighttone,
 	},
 	currentsection/.style={
 		checker,
 		\solvent,
-		shading=radial,
-		outer color=\darktone,
-		inner color=\midtone,
 		draw=\darktone,
+		fill=\darktone,
 	},
 	currentsubsection/.style={
 		checker,
 		\solvent,
-		shading=radial,
-		outer color=\midtone,
-		inner color=\lighttone,
 		draw=\darktone,
+		fill=\midtone,
 	}
 }
+
+\ifbool{boolShade}{
+	\tikzset{
+		sectionchecker/.append style={
+			shading=axis,
+			top color=\darktone,
+			bottom color=\midtone,
+			draw=\darktone,
+			shading angle=45,
+		},
+		subsectionchecker/.append style={
+			shading=axis,
+			top color=\midtone,
+			bottom color=\lighttone,
+			draw=\darktone,
+			shading angle=45,
+		},
+		currentsection/.append style={
+			\solvent,
+			shading=radial,
+			outer color=\darktone,
+			inner color=\midtone,
+			draw=\darktone,
+		},
+		currentsubsection/.append style={
+			\solvent,
+			shading=radial,
+			outer color=\midtone,
+			inner color=\lighttone,
+			draw=\darktone,
+		}
+	}
+}{}
 
 % Try to be smart about sidebar height. Take into account if we have
 % a logoinsidebar set.

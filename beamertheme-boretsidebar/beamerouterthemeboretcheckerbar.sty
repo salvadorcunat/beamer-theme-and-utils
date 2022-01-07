@@ -1,5 +1,13 @@
 %/* vim: cindent tabstop=2 shiftwidth=2
-% Copyright 2007 by Till Tantau
+% Copyright 2022 by Boret.
+% A checkered sidebar theme.
+%
+% \useoutertheme[#1, width=#2, height=#3, #4, #5]{boretcheckerbar}
+% #1 = right/left position in frame
+% #2 = user defined sidebar width -mandatory-
+% #3 = user defined sidebar height -mandatory-, zero for autosize.
+% #4 = top/bottom/center vertical position in frame
+% #5 = "shade" to get shading in sidebar items
 %
 % This file may be distributed and/or modified
 %
@@ -26,6 +34,7 @@
 \newlength{\xcorrection}
 \newdimen\checkerYpos	% vertical positioning variable for tikz nodes
 \newdimen\checkerXpos	% horizontal positioning variable for tikz nodes
+\newbool{boolShade}		% defaults to false
 
 \DeclareOptionBeamer{width}{\boretmade@checkerwidth=#1}
 \DeclareOptionBeamer{height}{\boretmade@checkerheight=#1}
@@ -33,6 +42,7 @@
 \DeclareOptionBeamer{right}{\def\beamer@sidebarside{right}}
 \DeclareOptionBeamer{top}{\def\boretmade@checkerpos{top}}
 \DeclareOptionBeamer{bottom}{\def\boretmade@checkerpos{bottom}}
+\DeclareOptionBeamer{shade}{\booltrue{boolShade}}
 \ProcessOptionsBeamer
 
 \mode<presentation>
@@ -51,29 +61,49 @@
 	},
 	checkereven/.style={
 		checker,
-		shading=axis,
-		top color=\darktone,
-		bottom color=\lighttone,
 		draw=\darktone,
-		shading angle=45,
+		fill=\midtone,
 	},
 	checkerodd/.style={
 		checker,
-		shading=axis,
-		top color=\lighttone,
-		bottom color=\darktone,
-		shading angle=45,
+		\midtone,
 		draw=\darktone,
+		fill=\lighttone,
 	},
 	checkercurrent/.style={
 		checker,
 		\solvent,
-		shading=radial,
-		outer color=\darktone,
-		inner color=\midtone,
 		draw=\darktone,
+		fill=\darktone,
 	}
 }
+
+\ifbool{boolShade}{
+	\tikzset{
+		checkereven/.append style={
+			draw=\darktone,
+			shading=axis,
+			top color=\darktone,
+			bottom color=\lighttone,
+			shading angle=45,
+		},
+		checkerodd/.append style={
+			\solvent!60!\darktone,
+			draw=\darktone,
+			shading=axis,
+			top color=\lighttone,
+			bottom color=\darktone,
+			shading angle=45,
+		},
+		checkercurrent/.append style={
+			draw=\darktone,
+			shading=radial,
+			outer color=\darktone,
+			inner color=\midtone,
+		}
+	}
+}{}
+
 \ifdim\boretmade@checkerwidth>0pt
 	\setbeamersize{sidebar width \beamer@sidebarside=\boretmade@checkerwidth}
 	\defbeamertemplate*{sidebar \beamer@sidebarside}{sidebar theme}{
