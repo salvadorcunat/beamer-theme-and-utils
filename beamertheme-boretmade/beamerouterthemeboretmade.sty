@@ -320,7 +320,7 @@
 \newlength{\boretmade@progressinheadfoot}
 \newlength{\boretmade@progressinheadfoot@linewidth}
 \setlength{\boretmade@progressinheadfoot@linewidth}{2.5pt}
-\newlength{\lenY}\setlength{\lenY}{0.8em}				% height of the bar
+\newlength{\lenY}\setlength{\lenY}{0.9em}				% height of the bar
 \newlength{\baseY}
 \setlength{\baseY}{0pt}				% y offset
 \def\inserttotalsectionnumber{\beamer@sectionmax}
@@ -459,57 +459,80 @@
 	{}
 }
 
+\newlength{\boretmade@sidelen}
+\newlength{\numpos}
+\newlength{\Xpos}
+% Set tikz styles for use in checker bars
+%
+\tikzset{
+	barrectangle/.style={
+		anchor=center,
+		font=\Tiny,
+		align=flush center,
+		text width=\boretmade@sidelen,
+		text depth=0,
+		minimum size=.7\lenY,
+		\solvent!60!\darktone
+		%draw=\darktone,
+	},
+	barrectangleeven/.style={
+		barrectangle,
+		shading=axis,
+		top color=\darktone,
+		bottom color=\lighttone,
+		draw=\midtone,
+	},
+	barrectangleodd/.style={
+		barrectangle,
+		shading=axis,
+		top color=\lighttone,
+		bottom color=\darktone,
+		draw=\midtone,
+	},
+	barrectanglecurrent/.style={
+		barrectangle,
+		\solvent,
+		shading=radial,
+		outer color=\darktone,
+		inner color=\midtone,
+		draw=\midtone,
+	}
+}
+
 % A function to draw the checkered bars.
 % It's used in both sectionchecker and framechecker.
-\def\x{}
-\newlength{\sidelen}
-\newlength{\numpos}
 \newcommandx\drawchecker[5][5=0pt]{% 1=mode(frame or section) 2=width 3=height 4= y offset
 % Set variables depending on #1 selection
 	\ifstrequal{#1}{frame}{
 		\def\inserttotal{\inserttotalframenumber}
 		\def\insertnumber{\insertframenumber}
-		\def\inserthead{\insertframenumber}
 		\def\prtext{\x}
 	}{
 		\def\inserttotal{\inserttotalsectionnumber}
 		\def\insertnumber{\insertsectionnumber}
-		\def\inserthead{\insertsectionhead}
 		\def\prtext{\getsection[\x]}
 	}
 	% Y position of the frame/section number/shortname (center of box)
-	\setlength{\numpos}{(#3 + \baseY)/2}
+	\dimgdef{\numpos}{\dimexpr(#3 + \baseY)/2}
 	% set the width of the boxes
-	\setlength{\sidelen}{#2/\inserttotal}
+	\dimgdef{\boretmade@sidelen}{\dimexpr#2/\inserttotal}
+	\dimgdef{\Xpos}{\dimexpr\boretmade@sidelen/2}
 	% place odd boxes and its frame/section numbers/shortnames
-	\foreach \x in {1,3,...,\inserttotal}
-		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
-			\pgfsetcolor{\midtone};
-			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\prtext};}
-	% place even boxes and its frame/section numbers/shortnames
-	\foreach \x in {2,4,...,\inserttotal}
-		{\setcounter{tmpval}{\x - 1}
-		\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
-			\pgfsetcolor{\lighttone};
-			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\prtext};}
-	% draw a frame around the boxes
 	\foreach \x in {1,2,...,\inserttotal}
-		{\pgfpathrectanglecorners{\pgfpoint{(\x-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\x}{#3}};
-			\pgfsetcolor{\darktone};
-			\pgfusepath{draw};}
-	% draw current frame box in highlighted color
-	\pgfpathrectanglecorners{\pgfpoint{(\insertnumber-1)*\sidelen}{#4}}{\pgfpoint{\sidelen*\insertnumber}{#3}};
-	\pgfsetcolor{\darktone};
-	\pgfusepath{fill};
-	% place current frame/section number/shortname in reversed color
-	\setcounter{tmpval}{\insertnumber - 1}
-	\node[anchor=center, \lighttone, font=\Tiny] at (\value{tmpval}*\sidelen+\sidelen/2, \numpos) {\inserthead};
+		{
+			\ifnumcomp{\x}{=}{\insertnumber}{%	highlight current frame or section
+				\node[barrectanglecurrent] at (\Xpos, \numpos) {\prtext};
+			}{
+				\ifodd\x{
+					\node[barrectangleodd] at (\Xpos, \numpos) {\prtext};
+				}\else{
+					\node[barrectangleeven] at (\Xpos, \numpos) {\prtext};
+				}\fi
+			}
+			\dimgdef{\Xpos}{\dimexpr\Xpos+\boretmade@sidelen} % increase for next item
+		}
 	\undef{\inserttotal}
 	\undef{\insertnumber}
-	\undef{\inserthead}
 	\undef{\prtext}
 	}
 
