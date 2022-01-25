@@ -473,31 +473,50 @@
 		text depth=0,
 		minimum size=.7\lenY,
 		\solvent!60!\darktone
-		%draw=\darktone,
 	},
 	barrectangleeven/.style={
 		barrectangle,
-		shading=axis,
-		top color=\darktone,
-		bottom color=\lighttone,
-		draw=\midtone,
+		draw=\darktone,
+		fill=\midtone
 	},
 	barrectangleodd/.style={
 		barrectangle,
-		shading=axis,
-		top color=\lighttone,
-		bottom color=\darktone,
-		draw=\midtone,
+		\midtone,
+		draw=\darktone,
+		fill=\lighttone
 	},
 	barrectanglecurrent/.style={
 		barrectangle,
 		\solvent,
-		shading=radial,
-		outer color=\darktone,
-		inner color=\midtone,
-		draw=\midtone,
+		draw=\darktone,
+		fill=\darktone
 	}
 }
+\ifbool{boolShade}{
+	\tikzset{
+		barrectangleeven/.append style={
+			draw=\darktone,
+			shading=axis,
+			top color=\darktone,
+			bottom color=\lighttone,
+			%shading angle=45,
+		},
+		barrectangleodd/.append style={
+			\solvent!60!\darktone,
+			draw=\darktone,
+			shading=axis,
+			top color=\lighttone,
+			bottom color=\darktone,
+			%shading angle=45,
+		},
+		barrectanglecurrent/.append style={
+			draw=\darktone,
+			shading=radial,
+			outer color=\darktone,
+			inner color=\midtone,
+		}
+	}
+}{}
 
 % A function to draw the checkered bars.
 % It's used in both sectionchecker and framechecker.
