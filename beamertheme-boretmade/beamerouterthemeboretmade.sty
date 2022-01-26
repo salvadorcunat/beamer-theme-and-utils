@@ -123,6 +123,22 @@
 }
 
 % Frame title
+\tikzset{
+	titletext/.style={
+		anchor=center,
+		font=\large,
+		align=flush center,
+		text width=\paperwidth,
+		text depth=0,
+		minimum size=\boretmade@headerheight,
+		\frametitlefg,
+	},
+	titleshading/.style={
+		top color=\darktone,
+		bottom color=\midtone,
+		shading angle=45
+	}
+}
 
 \defbeamertemplate*{frametitle}{plain}{
 	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
@@ -147,35 +163,41 @@
 			\ifdefvoid{\sidebarside}
 				{\useasboundingbox(28.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
 				{\ifdefstring{\sidebarside}{left}
-					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}
-					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}}
-			\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth+0.5pt,1.25);
+					{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}
+					{\useasboundingbox(15pt,0) rectangle(\paperwidth+0.5pt,\boretmade@headerheight);}}
+			\ifbool{boolShade}
+				{\shade[titleshading] (0,-0.05) rectangle(\paperwidth+0.5pt,1.25);}
+				{\fill[\frametitlebg] (0,-0.05) rectangle(\paperwidth+0.5pt,1.25);}
+			\ifx\insertframesubtitle\@empty
+				{\node[titletext] at (.5\paperwidth, .5\boretmade@headerheight){\insertframetitle};}
+			\else
+				{\node[titletext] at (.5\paperwidth, .666\boretmade@headerheight){\insertframetitle};
+					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, .333\boretmade@headerheight){\insertframesubtitle};}
+			\fi
 			\ifdefstring{\logoposXframe}{left}
 				{\node[anchor=east] at (.1\textwidth, 0.6){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
 				{\node[anchor=west] at (.91\paperwidth, 0.6){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
-			\ifx\insertframesubtitle\@empty
-				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, .5\boretmade@headerheight){\insertframetitle};}
-			\else
-				{\node[anchor=center, \frametitlefg, font=\large] at (.5\paperwidth, .666\boretmade@headerheight){\insertframetitle};
-					\node[anchor=center, \frametitlefg, font=\small] at (.5\paperwidth, .333\boretmade@headerheight){\insertframesubtitle};}
-			\fi
 		\end{tikzpicture}
 }
 
+\newlength{\boretmade@boxheight}
+\setlength{\boretmade@boxheight}{\dimexpr\boretmade@headerheight*5/6}
 \defbeamertemplate*{frametitle}{boxes}{
-	\vskip.20cm
+	\vskip\dimexpr\boretmade@boxheight/5%.20cm
 		\begin{tikzpicture}
 			\ifdefvoid{\sidebarside}
-				{\useasboundingbox(30pt,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}
+				{\useasboundingbox(30pt,0) rectangle(\paperwidth,\boretmade@boxheight);}
 				{\ifdefstring{\sidebarside}{left}
-					{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}
-					{\useasboundingbox(15pt,0) rectangle(\paperwidth,\boretmade@headerheight-0.20cm);}}
-			\fill[\frametitlebg] (0,0) rectangle(\textwidth,\boretmade@headerheight-0.20cm);
+					{\useasboundingbox(15pt+\sidebarwidth,0) rectangle(\paperwidth, \boretmade@boxheight);}
+					{\useasboundingbox(15pt,0) rectangle(\paperwidth,\boretmade@boxheight);}}
+			\ifbool{boolShade}
+				{\shade[titleshading] (0,0) rectangle(\textwidth,\boretmade@boxheight);}
+				{\fill[\frametitlebg] (0,0) rectangle(\textwidth,\boretmade@boxheight);}
 			\ifx\insertframesubtitle\@empty
-				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.5\boretmade@headerheight-0.1cm){\insertframetitle};}
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.5\boretmade@boxheight){\insertframetitle};}
 			\else
-				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.666\boretmade@headerheight-0.1cm){\insertframetitle};
-					\node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.333\boretmade@headerheight-0.1cm){\insertframesubtitle};}
+				{\node[anchor=west, \frametitlefg, font=\large] at (.05\paperwidth-15pt, 0.666\boretmade@boxheight){\insertframetitle};
+					\node[anchor=west, \frametitlefg, font=\small] at (.05\paperwidth-15pt, 0.333\boretmade@boxheight){\insertframesubtitle};}
 			\fi
 		\end{tikzpicture}
 }
@@ -189,12 +211,14 @@
 					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
 					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
 			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
+			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \darktone, font=\Large] {\insertframetitle};}
 			\else{
-				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
-					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \midtone, font=\small] {\insertframesubtitle};}
+				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \darktone, font=\Large] {\insertframetitle}
+					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \darktone, font=\small] {\insertframesubtitle};}
 			\fi
-			\fill[\midtone] (0,0) rectangle (\textwidth, 0.4pt);
+			\ifbool{boolShade}
+				{\shade[titleshading] (0,0) rectangle (\textwidth, 0.8pt);}
+				{\fill[\midtone] (0,0) rectangle (\textwidth, 0.4pt);}
 		\end{tikzpicture}%
 	\end{beamercolorbox}
 }
