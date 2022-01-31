@@ -584,7 +584,7 @@
 % Useful combined with plain checker bar.
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
-	\setlength{\numpos}{(#2 + \baseY)/2}	% Y position of the section short name (center of box)
+	\dimgdef{\numpos}{\dimexpr(#2 + \baseY)/2}	% Y position of the section short name (center of box)
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{
 		\getsectionframes[\x]
@@ -593,20 +593,14 @@
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{%
 		\setlength{\sectionsidelen}{\framesidelen*\@nameuse{framesinsection\x}}
-		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
+		\tikzset{
+			barrectangle/.append style = {text width = \sectionsidelen,}};
 		\global\advance\tmplen by \sectionsidelen \relax
 		\ifodd\x{
-			\pgfsetcolor{\midtone};
-			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
+			\node[barrectangleodd] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\else{
-			\pgfsetcolor{\lighttone};
-			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
+			\node[barrectangleeven] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\fi
-		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
-		\pgfsetcolor{\darktone};
-		\pgfusepath{draw};
 	}
 	% Reset tmplen counter
 	\global\advance\tmplen by -\tmplen
