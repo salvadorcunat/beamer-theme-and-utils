@@ -21,6 +21,7 @@
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
 	plain/.code={\setbeamertemplate{frametitle}[plain]},
+	centered/.code={\setbeamertemplate{frametitle}[centered]},
 	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
 	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
 	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
@@ -198,25 +199,49 @@
 	}
 }{}
 
-\ifdefstring{\sidebarside}{left}
-	{\dimgdef{\XinitTitleBarPos}{-\sidebarwidth-15pt}}
-	{\dimgdef{\XinitTitleBarPos}{-15pt}}
+% Command to set the X position of the title bar.
+% Optional argument can be used to set a desired position (e.g. .5\paperwidth)
+% or make a correctio in automatic latex positionning (e.g. -15pt).
+%
+\newlength{\XinitTitleBarPos}
+\newcommandx{\setXinitTitlebarPos}[1][1]{
+	\ifdefvoid{\sidebarside}
+		{\setlength{\XinitTitleBarPos}{#1 - 14pt}}
+		{\ifdefstring{\sidebarside}{left}
+			{\setlength{\XinitTitleBarPos}{#1 - \sidebarwidth}}
+			{\setlength{\XinitTitleBarPos}{#1}}}
+}
 
 % frame templates
 %
 \defbeamertemplate*{frametitle}{plain}{
+	\setXinitTitlebarPos
 	\begin{tikzpicture}[overlay]
 		\ifx\insertframesubtitle\@empty
-			{\node[lefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
-			{\node[lefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight+0.6em){\insertframetitle};
-				\node[sublefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
+}
+
+\defbeamertemplate*{frametitle}{centered}{
+	\setXinitTitlebarPos[.5\textwidth + 15pt]
+	\begin{tikzpicture}[overlay]
+		\ifx\insertframesubtitle\@empty
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%
+		\else
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[subtitletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
 		\fi
 	\end{tikzpicture}%
 	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
 		\node (fulltitlebar) [titlebarsquare] at (\XinitTitleBarPos, -.5\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty
@@ -233,6 +258,7 @@
 }
 
 \defbeamertemplate*{frametitle}{boxes}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
 		\node (fulltitlebar) [titleboxsquare] at (\XinitTitleBarPos, -.6\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty
@@ -246,31 +272,34 @@
 }
 
 \defbeamertemplate*{frametitle}{lines}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
 		\fill [titlebarline](\XinitTitleBarPos, -.6\boretmade@headerheight) rectangle (\textwidth, -.6\boretmade@headerheight-0.8pt){};
 		\ifx\insertframesubtitle\@empty
-			{\node[lefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}
 		\else
-			{\node[lefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight+0.6em){\insertframetitle};
-				\node[sublefttextreversed] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
 		\fi
 	\end{tikzpicture}%
 	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{reversed}{
+	\setXinitTitlebarPos
 	\begin{tikzpicture}[overlay]
 		\ifx\insertframesubtitle\@empty
-			{\node[lefttext] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+			{\node[lefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}
 		\else
-			{\node[lefttext] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight+0.6em){\insertframetitle};
-				\node[sublefttext] at (\XinitTitleBarPos+15pt, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+			{\node[lefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
 		\fi
 	\end{tikzpicture}%
 	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{boxrounded}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
 		\node (fulltitlebar) [titleboxrounded] at (\XinitTitleBarPos, -.6\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty{%
