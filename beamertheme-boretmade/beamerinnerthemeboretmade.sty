@@ -18,6 +18,7 @@
 \RequirePackage{xargs}
 \RequirePackage{pgfplotstable} % Generates table from .csv
 \RequirePackage{enumitem}
+\RequirePackage{fancybox}
 
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
@@ -154,9 +155,73 @@
 \newlength{\boretmade@blockadjust}
 \setlength{\boretmade@blocksep}{0.75ex}
 \setlength{\boretmade@blockadjust}{0.25ex}
+\newlength{\boretmade@blockwidth}
 \providecommand{\boretmade@strut}{%
 	\vphantom{ABCDEFGHIJKLMNÑOPQRSTUVWXYZabcdefghijklmnñopqrstuvwxyz()}%
 }
+
+\pgfkeys{
+	/boretmade/inner/blockstyle/.cd,
+	.is choice,
+		normal/.code={
+			\setbeamertemplate{block begin}{\boretmade@block{}}
+			\setbeamertemplate{block alerted begin}{\boretmade@block{ alerted}}
+			\setbeamertemplate{block example begin}{\boretmade@block{ example}}
+			\setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
+			\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
+			\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
+		},
+		boxed/.code={
+			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}%
+				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}\end{column}\end{columns}}
+		},
+}
+
+
+
+\tikzset{
+	blocknormalheader/.style={
+		\solvent,
+		anchor = west,
+		font = \small,
+		draw = \black,
+		fill = \darktone,
+		align = flush center,
+		text width = \boretmade@blockwidth,
+		depth = 1em,
+		minimum height = 2ex
+	},
+}
+\ifbool{boolShade}{
+	\tikzset{
+		blocknormalheader/.append style={
+			draw = \darktone,
+			shading=axis,
+			top color=\darktone,
+			bottom color=\midtone,
+			shading angle=45,
+		},
+	}
+}{}
+
+\newcommand{\boretmade@blockboxed}[1]{
+	\begin{columns}
+		\begin{column}{\textwidth}
+			\begin{center}
+				\begin{minipage}[t][2ex][c]{.95\textwidth}
+					\setlength{\boretmade@blockwidth}{\textwidth}
+					\begin{tikzpicture}[overlay]
+						\usebeamerfont*{block title#1}%
+						\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+					\end{tikzpicture}
+				\end{minipage}%
+				\vspace{0.25em + \boretmade@blockadjust}
+				\begin{Sbox}
+					\begin{minipage}[c]{.95\textwidth}
+						\usebeamerfont{block body#1}%
+}
+
 \newcommand{\boretmade@block}[1]{
 	\par\vskip\medskipamount%
 	\setlength{\parskip}{0pt}
@@ -184,12 +249,6 @@
 			\usebeamerfont{block body#1}%
 			\setlength{\parskip}{\boretmade@parskip}%
 }
-\setbeamertemplate{block begin}{\boretmade@block{}}
-\setbeamertemplate{block alerted begin}{\boretmade@block{ alerted}}
-\setbeamertemplate{block example begin}{\boretmade@block{ example}}
-\setbeamertemplate{block end}{\end{beamercolorbox}\vspace*{0.2ex}}
-\setbeamertemplate{block alerted end}{\end{beamercolorbox}\vspace*{0.2ex}}
-\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 
 \ProcessPgfPackageOptions{/boretmade/inner}
 \mode

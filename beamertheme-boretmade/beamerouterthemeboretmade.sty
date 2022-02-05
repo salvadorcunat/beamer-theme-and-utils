@@ -21,6 +21,7 @@
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
 	plain/.code={\setbeamertemplate{frametitle}[plain]},
+	centered/.code={\setbeamertemplate{frametitle}[centered]},
 	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
 	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
 	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
@@ -141,6 +142,11 @@
 		minimum height = \boretmade@boxheight,
 		minimum width = 0.995\textwidth,
 	},
+	titlebarline/.style = {
+		titlebarsquare,
+		minimum height = 0.8pt,
+		minimum width =.5\paperwidth,
+	},
 	titleboxrounded/.style = {
 		titlebarsquare,
 		rounded rectangle,
@@ -152,12 +158,18 @@
 	titletext/.style={
 		text depth=0,
 		color = \frametitlefg,
-		font=\large,
+		font=\Large,
 		anchor=center,
 		align=flush center,
 	},
 	lefttext/.style = {
 		titletext,
+		anchor = west,
+		align = flush left,
+	},
+	lefttextreversed/.style = {
+		titletext,
+		color = \frametitlebg,
 		anchor = west,
 		align = flush left,
 	},
@@ -167,6 +179,11 @@
 	},
 	sublefttext/.style={
 		lefttext,
+		font=\small,
+	},
+	sublefttextreversed/.style={
+		lefttext,
+		color = \frametitlebg,
 		font=\small,
 	},
 }
@@ -182,49 +199,68 @@
 	}
 }{}
 
+% Command to set the X position of the title bar.
+% Optional argument can be used to set a desired position (e.g. .5\paperwidth)
+% or make a correctio in automatic latex positionning (e.g. -15pt).
+%
+\newlength{\XinitTitleBarPos}
+\newcommandx{\setXinitTitlebarPos}[1][1]{
+	\ifdefvoid{\sidebarside}
+		{\setlength{\XinitTitleBarPos}{#1 - 14pt}}
+		{\ifdefstring{\sidebarside}{left}
+			{\setlength{\XinitTitleBarPos}{#1 - \sidebarwidth}}
+			{\setlength{\XinitTitleBarPos}{#1}}}
+}
+
 % frame templates
 %
 \defbeamertemplate*{frametitle}{plain}{
-	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
-		\begin{tikzpicture}
-			\ifdefvoid{\sidebarside}
-				{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
-				{\ifdefstring{\sidebarside}{left}
-					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
-					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
-			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle};}
-			\else{
-				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \midtone, font=\Large] {\insertframetitle}
-					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \midtone, font=\small] {\insertframesubtitle};}
-			\fi
-		\end{tikzpicture}%
-	\end{beamercolorbox}
+	\setXinitTitlebarPos
+	\begin{tikzpicture}[overlay]
+		\ifx\insertframesubtitle\@empty
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+		\else
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
+}
+
+\defbeamertemplate*{frametitle}{centered}{
+	\setXinitTitlebarPos[.5\textwidth + 15pt]
+	\begin{tikzpicture}[overlay]
+		\ifx\insertframesubtitle\@empty
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%
+		\else
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[subtitletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
-		\ifdefstring{\sidebarside}{left}
-			{\node (fulltitlebar) [titlebarsquare] at (-\sidebarwidth-15pt, -.5\boretmade@headerheight) {};}%
-			{\node (fulltitlebar) [titlebarsquare] at (-15pt, -.5\boretmade@headerheight) {};}%
-			\ifx\insertframesubtitle\@empty
-				{\node[titletext] at (fulltitlebar.center){\insertframetitle};}
-			\else
-				{\node[titletext] at ($(fulltitlebar.north) - (0, 0.9em)$){\insertframetitle};
-					\node[subtitletext] at ($(fulltitlebar.south) + (0, 0.7em)$){\insertframesubtitle};}
-			\fi
-			\ifdefstring{\logoposXframe}{left}
-				{\node[anchor=west] at (fulltitlebar.west){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
-				{\node[anchor=west] at (fulltitlebar.east){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
-		\end{tikzpicture}
-		\vskip.5\boretmade@headerheight
+		\node (fulltitlebar) [titlebarsquare] at (\XinitTitleBarPos, -.5\boretmade@headerheight) {};%
+		\ifx\insertframesubtitle\@empty
+			{\node[titletext] at (fulltitlebar.center){\insertframetitle};}
+		\else
+			{\node[titletext] at ($(fulltitlebar.north) - (0, 0.9em)$){\insertframetitle};
+				\node[subtitletext] at ($(fulltitlebar.south) + (0, 0.7em)$){\insertframesubtitle};}
+		\fi
+		\ifdefstring{\logoposXframe}{left}
+			{\node[anchor=west] at (fulltitlebar.west){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+			{\node[anchor=west] at (fulltitlebar.east){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+	\end{tikzpicture}
+	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{boxes}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
-		\ifdefstring{\sidebarside}{left}
-			{\node (fulltitlebar) [titleboxsquare] at (-\sidebarwidth-15pt, -0.6\boretmade@headerheight) {};}%
-			{\node (fulltitlebar) [titleboxsquare] at (-15pt, -.6\boretmade@headerheight) {};}%
+		\node (fulltitlebar) [titleboxsquare] at (\XinitTitleBarPos, -.6\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty
 			{\node[lefttext] at ($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
@@ -236,70 +272,56 @@
 }
 
 \defbeamertemplate*{frametitle}{lines}{
-	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
-		\begin{tikzpicture}
-			\ifdefvoid{\sidebarside}
-				{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
-				{\ifdefstring{\sidebarside}{left}
-					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
-					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
-			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \darktone, font=\Large] {\insertframetitle};}
-			\else{
-				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \darktone, font=\Large] {\insertframetitle}
-					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \darktone, font=\small] {\insertframesubtitle};}
-			\fi
-			\ifbool{boolShade}
-				{\shade[titleshading] (0,0) rectangle (\textwidth, 0.8pt);}
-				{\fill[\midtone] (0,0) rectangle (\textwidth, 0.4pt);}
-		\end{tikzpicture}%
-	\end{beamercolorbox}
+	\setXinitTitlebarPos[-15pt]
+	\begin{tikzpicture}[overlay]
+		\fill [titlebarline](\XinitTitleBarPos, -.6\boretmade@headerheight) rectangle (\textwidth, -.6\boretmade@headerheight-0.8pt){};
+		\ifx\insertframesubtitle\@empty
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}
+		\else
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{reversed}{
-	\begin{beamercolorbox}[ignorebg, wd=\paperwidth, ht=1.20cm]{frametitle}
-		\begin{tikzpicture}
-			\ifdefvoid{\sidebarside}
-				{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}
-				{\ifdefstring{\sidebarside}{left}
-					{\useasboundingbox(14.5pt+\sidebarwidth,0) rectangle(\paperwidth,\boretmade@headerheight);}
-					{\useasboundingbox(14.5pt,0) rectangle(\paperwidth,\boretmade@headerheight);}}
-			\ifx\insertframesubtitle\@empty{
-			\path (.05\textwidth,.5\boretmade@headerheight) node[anchor=west, \lighttone, font=\Large] {\insertframetitle};}
-			\else{
-				\path	(.05\textwidth,.666\boretmade@headerheight) node[anchor=west, \lighttone, font=\Large] {\insertframetitle}
-					(.05\textwidth,.333\boretmade@headerheight) node[anchor=west, \lighttone, font=\small] {\insertframesubtitle};}
-			\fi
-		\end{tikzpicture}%
-	\end{beamercolorbox}
+	\setXinitTitlebarPos
+	\begin{tikzpicture}[overlay]
+		\ifx\insertframesubtitle\@empty
+			{\node[lefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}
+		\else
+			{\node[lefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
 }
 
 \defbeamertemplate*{frametitle}{boxrounded}{
+	\setXinitTitlebarPos[-15pt]
 	\begin{tikzpicture}[overlay]
-		\ifdefstring{\sidebarside}{left}
-			{\node (fulltitlebar) [titleboxrounded] at (-\sidebarwidth-15pt, -.6\boretmade@headerheight) {};}%
-			{\node (fulltitlebar) [titleboxrounded] at (-15pt, -.6\boretmade@headerheight) {};}%
-
-			\ifx\insertframesubtitle\@empty{%
-				\draw[line width = 1pt, line cap = round,
-					draw = \frametitlefg]%
-					($(fulltitlebar.south west) + (0, 0.5em)$) --
-						++(\textwidth, 0);
-				\node[lefttext] at ($(fulltitlebar.west) + (0.5em, 0.1em)$) {\insertframetitle};
-			}
-			\else{%
-				\draw[line width = 1pt, line cap = round,
-					draw = \frametitlefg]%
-					($(fulltitlebar.west) - (0, 0.15em)$) --
+		\node (fulltitlebar) [titleboxrounded] at (\XinitTitleBarPos, -.6\boretmade@headerheight) {};%
+		\ifx\insertframesubtitle\@empty{%
+			\draw[line width = 1pt, line cap = round,
+				draw = \frametitlefg]%
+				($(fulltitlebar.south west) + (0, 0.5em)$) --
 					++(\textwidth, 0);
-				\node[lefttext]%
-					at ($(fulltitlebar.north west) - (-0.5em, 0.7em)$) {\insertframetitle};
-				\node[sublefttext]%
-					at ($(fulltitlebar.south west) + (0.5em, 0.5em)$) %
-					{\raisebox{0.25ex}{$\rhd$}%
-						\hspace{0.5em}\insertframesubtitle};
-			}
-			\fi
+			\node[lefttext] at ($(fulltitlebar.west) + (0.5em, 0.1em)$) {\insertframetitle};
+		}
+		\else{%
+			\draw[line width = 1pt, line cap = round,
+				draw = \frametitlefg]%
+				($(fulltitlebar.west) - (0, 0.15em)$) --
+				++(\textwidth, 0);
+			\node[lefttext]%
+				at ($(fulltitlebar.north west) - (-0.5em, 0.7em)$) {\insertframetitle};
+			\node[sublefttext]%
+				at ($(fulltitlebar.south west) + (0.5em, 0.5em)$) %
+				{\raisebox{0.25ex}{$\rhd$}%
+					\hspace{0.5em}\insertframesubtitle};
+		}
+		\fi
 	\end{tikzpicture}
 	\vskip.5\boretmade@headerheight
 }
@@ -591,7 +613,7 @@
 % Useful combined with plain checker bar.
 \newcommandx\drawinfochecker[4][4=0pt]{		% 1=whidth 2=height 3= y offset
 	\setlength{\framesidelen}{#1/\inserttotalframenumber}
-	\setlength{\numpos}{(#2 + \baseY)/2}	% Y position of the section short name (center of box)
+	\dimgdef{\numpos}{\dimexpr(#2 + \baseY)/2}	% Y position of the section short name (center of box)
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{
 		\getsectionframes[\x]
@@ -600,20 +622,14 @@
 	\foreach \x in {1,2,...,\inserttotalsectionnumber}
 	{%
 		\setlength{\sectionsidelen}{\framesidelen*\@nameuse{framesinsection\x}}
-		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
+		\tikzset{
+			barrectangle/.append style = {text width = \sectionsidelen,}};
 		\global\advance\tmplen by \sectionsidelen \relax
 		\ifodd\x{
-			\pgfsetcolor{\midtone};
-			\pgfusepath{fill};
-			\node[anchor=center,\lighttone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
+			\node[barrectangleodd] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\else{
-			\pgfsetcolor{\lighttone};
-			\pgfusepath{fill};
-			\node[anchor=center,\midtone, font=\Tiny] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
+			\node[barrectangleeven] at (\@nameuse{section\x Xoffset}+\sectionsidelen/2, \numpos) {\getsection[\x]};
 		}\fi
-		\pgfpathrectanglecorners{\pgfpoint{\@nameuse{section\x Xoffset}}{#3}}{\pgfpoint{\@nameuse{section\x Xoffset} + \sectionsidelen}{#2}};
-		\pgfsetcolor{\darktone};
-		\pgfusepath{draw};
 	}
 	% Reset tmplen counter
 	\global\advance\tmplen by -\tmplen
