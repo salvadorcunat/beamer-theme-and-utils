@@ -164,6 +164,33 @@
 	/boretmade/inner/blockstyle/.cd,
 	.is choice,
 		normal/.code={
+			\newcommand{\boretmade@block}[1]{
+				\par\vskip\medskipamount%
+				\setlength{\parskip}{0pt}
+				\ifbeamercolorempty[bg]{block title#1}{%
+					\begin{beamercolorbox}[rightskip=0pt plus 4em,left]{block title#1}}{%
+				{%
+					\begin{beamercolorbox}[
+				vmode,
+				center
+					]{block title#1}%
+				}}%
+						\usebeamerfont*{block title#1}%
+						\insertblocktitle%
+						\boretmade@strut%
+				\end{beamercolorbox}%
+				\nointerlineskip%
+				\ifbeamercolorempty[bg]{block body#1}{%
+					\begin{beamercolorbox}[vmode]{block body#1}}{
+					\begin{beamercolorbox}[
+						sep=\boretmade@blocksep,
+						vmode
+				]{block body#1}%
+					\vspace{-\boretmade@parskip}
+				}%
+						\usebeamerfont{block body#1}%
+						\setlength{\parskip}{\boretmade@parskip}%
+			}
 			\setbeamertemplate{block begin}{\boretmade@block{}}
 			\setbeamertemplate{block alerted begin}{\boretmade@block{ alerted}}
 			\setbeamertemplate{block example begin}{\boretmade@block{ example}}
@@ -172,13 +199,44 @@
 			\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 		},
 		boxed/.code={
+			\newcommand{\boretmade@blockboxed}[1]{
+				\begin{columns}
+					\begin{column}{\textwidth}
+						\begin{center}
+							\begin{minipage}[t][2ex][c]{.95\textwidth}
+								\setlength{\boretmade@blockwidth}{\textwidth}
+								\begin{tikzpicture}[overlay]
+									\usebeamerfont*{block title#1}%
+									\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+								\end{tikzpicture}
+							\end{minipage}%
+							\vspace{0.25em + \boretmade@blockadjust}
+							\begin{Sbox}
+								\begin{minipage}[c]{.95\textwidth}
+									\usebeamerfont{block body#1}%
+			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
-			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}%
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
 				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}\end{column}\end{columns}}
 		},
+		shadowed/.code={
+			\newcommand{\boretmade@fancyboxshadow}[1]{
+				\begin{columns}
+					\begin{column}{\textwidth}
+						\begin{center}
+							\begin{Sbox}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+									\setlength{\boretmade@blockwidth}{\textwidth}
+									\usebeamerfont*{block title#1}%
+									\insertblocktitle\par
+									\vspace{0.25em + \boretmade@blockadjust}
+									\usebeamerfont*{block body#1}%
+			}
+			\setbeamertemplate{block begin}{\boretmade@fancyboxshadow{}}
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
+				\setlength{\shadowsize}{3pt}\shadowbox{\TheSbox}\end{center}\end{column}\end{columns}}
+		}
 }
-
-
 
 \tikzset{
 	blocknormalheader/.style={
@@ -204,51 +262,6 @@
 		},
 	}
 }{}
-
-\newcommand{\boretmade@blockboxed}[1]{
-	\begin{columns}
-		\begin{column}{\textwidth}
-			\begin{center}
-				\begin{minipage}[t][2ex][c]{.95\textwidth}
-					\setlength{\boretmade@blockwidth}{\textwidth}
-					\begin{tikzpicture}[overlay]
-						\usebeamerfont*{block title#1}%
-						\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
-					\end{tikzpicture}
-				\end{minipage}%
-				\vspace{0.25em + \boretmade@blockadjust}
-				\begin{Sbox}
-					\begin{minipage}[c]{.95\textwidth}
-						\usebeamerfont{block body#1}%
-}
-
-\newcommand{\boretmade@block}[1]{
-	\par\vskip\medskipamount%
-	\setlength{\parskip}{0pt}
-	\ifbeamercolorempty[bg]{block title#1}{%
-		\begin{beamercolorbox}[rightskip=0pt plus 4em,left]{block title#1}}{%
-	{%
-		\begin{beamercolorbox}[
-	vmode,
-	center
-		]{block title#1}%
-	}}%
-			\usebeamerfont*{block title#1}%
-			\insertblocktitle%
-			\boretmade@strut%
-	\end{beamercolorbox}%
-	\nointerlineskip%
-	\ifbeamercolorempty[bg]{block body#1}{%
-		\begin{beamercolorbox}[vmode]{block body#1}}{
-		\begin{beamercolorbox}[
-			sep=\boretmade@blocksep,
-			vmode
-	]{block body#1}%
-		\vspace{-\boretmade@parskip}
-	}%
-			\usebeamerfont{block body#1}%
-			\setlength{\parskip}{\boretmade@parskip}%
-}
 
 \ProcessPgfPackageOptions{/boretmade/inner}
 \mode
