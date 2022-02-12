@@ -3,7 +3,7 @@
 % Boret's variation on Metropolis inner theme.
 %
 % Selectables:
-%		- Title page:	centered, reversed, line.
+%		- Title page:	centered, reversed, line, halfscreen.
 %		- Blocks:	normal, boxed, shadowed.
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %
@@ -24,6 +24,14 @@
 \RequirePackage{enumitem}
 \RequirePackage{fancybox}
 
+\newcommandx{\logointitlepage}[2][2=right]{
+	\def\ttlLogo{#1}
+	\def\logoposXtitle{#2}
+}
+
+\def\zeroX{-\Gm@lmargin}
+\def\zeroY{\bortemade@headerheight}
+
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
 	.is choice,
@@ -32,8 +40,6 @@
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\usebeamercolor[fg]{title}
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.62\paperheight}
 					\def\authorposY{.26\paperheight}
 					\def\dateposY{\authorposY-15.0pt}
@@ -49,8 +55,6 @@
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\usebeamercolor[bg]{title}
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.62\paperheight}
 					\def\authorposY{.26\paperheight}
 					\def\dateposY{\authorposY-15.0pt}
@@ -65,8 +69,6 @@
 		line/.code={
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.666\paperheight}
 					\def\separatorposY{\titleposY-20.0pt}
 					\def\authorposY{.222\paperheight}
@@ -114,7 +116,7 @@
 	\vspace*{0.5em}
 }
 \newlength{\boretmade@titleseparator@linewidth}
-\setlength{\boretmade@titleseparator@linewidth}{0.4pt}
+\setlength{\boretmade@titleseparator@linewidth}{0.8pt}
 \setbeamertemplate{title separator}{
 	\begin{tikzpicture}
 		\usecolortheme[fg]{title}
