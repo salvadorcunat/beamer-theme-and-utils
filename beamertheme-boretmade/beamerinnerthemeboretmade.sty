@@ -89,6 +89,34 @@
 					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};
 				\end{tikzpicture}
 			}
+		},
+		halfscreen/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\begin{tikzpicture}[overlay]
+					% The rectangles
+					\node (box1) [upperscreensquare] at (\zeroX, \zeroY){};
+					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .4\paperheight){};
+					% Title and subtitle
+					\ifx\insertsubtitle\@empty
+						{\node [titlepagetext] at ($(box1.west) + (1em, 0)$){\inserttitle};}
+					\else
+						{\node [titlepagetext] at ($(box1.west) + (1em,.05\paperheight)$){\inserttitle};
+						\node [subtitlepagetext] at ($(box1.south west) + (1em,.25\paperheight)$){\insertsubtitle};}
+					\fi
+					% The other stuff
+					\ifx\insertinstitute\@empty
+						{\node [othertitletext] at ($(box2.west) + (1em,.025\paperheight)$){\insertauthor};
+						\node [othertitletext] at ($(box2.west) + (1em,-.05\paperheight)$){\insertdate};}
+					\else
+						{\node [othertitletext] at ($(box2.west) + (1em, 2ex)$){\insertauthor};
+						\node [othertitletext] at ($(box2.west) + (1em, 0)$){\insertinstitute};
+						\node [othertitletext] at ($(box2.west) + (1em,-2ex)$){\insertdate};}
+					\fi
+					% The logo
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=east] at ($(box2.east) - (5em, 0)$){\includegraphics[height=.25\paperheight]{\ttlLogo}};
+				\end{tikzpicture}
+			}
 		}
 }
 
@@ -253,9 +281,39 @@
 		fill = \darktone,
 		align = flush center,
 		text width = \boretmade@blockwidth,
-		depth = 1em,
+		text depth = 1ex,
 		minimum height = 2ex
 	},
+	upperscreensquare/.style={
+		anchor = west,
+		fill = \darktone,
+		align = flush left,
+		text width = \paperwidth,
+		minimum height = .6\paperheight
+	},
+	lowerscreensquare/.style={
+		anchor = west,
+		fill = \lighttone,
+		align = flush left,
+		text width = \paperwidth,
+		minimum height =.4\paperheight
+	},
+	titlepagetext/.style={
+		color = \solvent,
+		font = \Huge,
+		text depth = 1ex,
+		anchor = west,
+		align = flush left
+	},
+	subtitlepagetext/.style={
+		titlepagetext,
+		font = \huge,
+	},
+	othertitletext/.style={
+		titlepagetext,
+		color = \darktone,
+		font = \mormal
+	}
 }
 \ifbool{boolShade}{
 	\tikzset{
@@ -266,6 +324,19 @@
 			bottom color=\midtone,
 			shading angle=45,
 		},
+		upperscreensquare/.append style={
+			draw = \darktone,
+			shading=axis,
+			top color=\darktone,
+			bottom color=\midtone,
+			shading angle=45,
+		},
+		lowerscreensquare/.append style={
+			shading=axis,
+			top color=\lighttone,
+			bottom color=\solvent,
+			shading angle=45,
+		}
 	}
 }{}
 
