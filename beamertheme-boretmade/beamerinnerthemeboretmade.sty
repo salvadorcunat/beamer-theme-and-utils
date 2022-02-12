@@ -1,7 +1,13 @@
 %/* vim: cindent tabstop=2 shiftwidth=2
 %
 % Boret's variation on Metropolis inner theme.
-% Title page styles: centered, line, reversed
+%
+% Selectables:
+%		- Title page:	centered, reversed, line, halfscreen.
+%		- Blocks:	normal, boxed, shadowed.
+%		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
+% Commands to be used in document if needed:
+%		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
 %
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerinnerthemeboretmade}[boretmade inner theme]
@@ -20,6 +26,14 @@
 \RequirePackage{enumitem}
 \RequirePackage{fancybox}
 
+\newcommandx{\logointitlepage}[2][2=right]{
+	\def\ttlLogo{#1}
+	\def\logoposXtitle{#2}
+}
+
+\def\zeroX{-\Gm@lmargin}
+\def\zeroY{\bortemade@headerheight}
+
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
 	.is choice,
@@ -28,8 +42,6 @@
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\usebeamercolor[fg]{title}
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.62\paperheight}
 					\def\authorposY{.26\paperheight}
 					\def\dateposY{\authorposY-15.0pt}
@@ -45,8 +57,6 @@
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\usebeamercolor[bg]{title}
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.62\paperheight}
 					\def\authorposY{.26\paperheight}
 					\def\dateposY{\authorposY-15.0pt}
@@ -61,8 +71,6 @@
 		line/.code={
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\begin{tikzpicture}[scale=1, transform shape]
-					\def\zeroX{0}
-					\ifdefstring{\sidebarside}{left}{\def\zeroX{0-\sidebarwidth}}{}
 					\def\titleposY{.666\paperheight}
 					\def\separatorposY{\titleposY-20.0pt}
 					\def\authorposY{.222\paperheight}
@@ -81,6 +89,34 @@
 					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};
 					\usebeamercolor[fg]{date}
 					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};
+				\end{tikzpicture}
+			}
+		},
+		halfscreen/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\begin{tikzpicture}[overlay]
+					% The rectangles
+					\node (box1) [upperscreensquare] at (\zeroX, \zeroY){};
+					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .4\paperheight){};
+					% Title and subtitle
+					\ifx\insertsubtitle\@empty
+						{\node [titlepagetext] at ($(box1.west) + (1em, 0)$){\inserttitle};}
+					\else
+						{\node [titlepagetext] at ($(box1.west) + (1em,.05\paperheight)$){\inserttitle};
+						\node [subtitlepagetext] at ($(box1.south west) + (1em,.25\paperheight)$){\insertsubtitle};}
+					\fi
+					% The other stuff
+					\ifx\insertinstitute\@empty
+						{\node [othertitletext] at ($(box2.west) + (1em,.025\paperheight)$){\insertauthor};
+						\node [othertitletext] at ($(box2.west) + (1em,-.05\paperheight)$){\insertdate};}
+					\else
+						{\node [othertitletext] at ($(box2.west) + (1em, 2ex)$){\insertauthor};
+						\node [othertitletext] at ($(box2.west) + (1em, 0)$){\insertinstitute};
+						\node [othertitletext] at ($(box2.west) + (1em,-2ex)$){\insertdate};}
+					\fi
+					% The logo
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=east] at ($(box2.east) - (5em, 0)$){\includegraphics[height=.25\paperheight]{\ttlLogo}};
 				\end{tikzpicture}
 			}
 		}
@@ -110,7 +146,7 @@
 	\vspace*{0.5em}
 }
 \newlength{\boretmade@titleseparator@linewidth}
-\setlength{\boretmade@titleseparator@linewidth}{0.4pt}
+\setlength{\boretmade@titleseparator@linewidth}{0.8pt}
 \setbeamertemplate{title separator}{
 	\begin{tikzpicture}
 		\usecolortheme[fg]{title}
@@ -164,6 +200,33 @@
 	/boretmade/inner/blockstyle/.cd,
 	.is choice,
 		normal/.code={
+			\newcommand{\boretmade@block}[1]{
+				\par\vskip\medskipamount%
+				\setlength{\parskip}{0pt}
+				\ifbeamercolorempty[bg]{block title#1}{%
+					\begin{beamercolorbox}[rightskip=0pt plus 4em,left]{block title#1}}{%
+				{%
+					\begin{beamercolorbox}[
+				vmode,
+				center
+					]{block title#1}%
+				}}%
+						\usebeamerfont*{block title#1}%
+						\insertblocktitle%
+						\boretmade@strut%
+				\end{beamercolorbox}%
+				\nointerlineskip%
+				\ifbeamercolorempty[bg]{block body#1}{%
+					\begin{beamercolorbox}[vmode]{block body#1}}{
+					\begin{beamercolorbox}[
+						sep=\boretmade@blocksep,
+						vmode
+				]{block body#1}%
+					\vspace{-\boretmade@parskip}
+				}%
+						\usebeamerfont{block body#1}%
+						\setlength{\parskip}{\boretmade@parskip}%
+			}
 			\setbeamertemplate{block begin}{\boretmade@block{}}
 			\setbeamertemplate{block alerted begin}{\boretmade@block{ alerted}}
 			\setbeamertemplate{block example begin}{\boretmade@block{ example}}
@@ -172,13 +235,44 @@
 			\setbeamertemplate{block example end}{\end{beamercolorbox}\vspace*{0.2ex}}
 		},
 		boxed/.code={
+			\newcommand{\boretmade@blockboxed}[1]{
+				\begin{columns}
+					\begin{column}{\textwidth}
+						\begin{center}
+							\begin{minipage}[t][2ex][c]{.95\textwidth}
+								\setlength{\boretmade@blockwidth}{\textwidth}
+								\begin{tikzpicture}[overlay]
+									\usebeamerfont*{block title#1}%
+									\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+								\end{tikzpicture}
+							\end{minipage}%
+							\vspace{0.25em + \boretmade@blockadjust}
+							\begin{Sbox}
+								\begin{minipage}[c]{.95\textwidth}
+									\usebeamerfont{block body#1}%
+			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
-			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}%
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
 				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}\end{column}\end{columns}}
 		},
+		shadowed/.code={
+			\newcommand{\boretmade@fancyboxshadow}[1]{
+				\begin{columns}
+					\begin{column}{\textwidth}
+						\begin{center}
+							\begin{Sbox}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+									\setlength{\boretmade@blockwidth}{\textwidth}
+									\usebeamerfont*{block title#1}%
+									\insertblocktitle\par
+									\vspace{0.25em + \boretmade@blockadjust}
+									\usebeamerfont*{block body#1}%
+			}
+			\setbeamertemplate{block begin}{\boretmade@fancyboxshadow{}}
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
+				\setlength{\shadowsize}{3pt}\shadowbox{\TheSbox}\end{center}\end{column}\end{columns}}
+		}
 }
-
-
 
 \tikzset{
 	blocknormalheader/.style={
@@ -189,9 +283,39 @@
 		fill = \darktone,
 		align = flush center,
 		text width = \boretmade@blockwidth,
-		depth = 1em,
+		text depth = 1ex,
 		minimum height = 2ex
 	},
+	upperscreensquare/.style={
+		anchor = west,
+		fill = \darktone,
+		align = flush left,
+		text width = \paperwidth,
+		minimum height = .6\paperheight
+	},
+	lowerscreensquare/.style={
+		anchor = west,
+		fill = \lighttone,
+		align = flush left,
+		text width = \paperwidth,
+		minimum height =.4\paperheight
+	},
+	titlepagetext/.style={
+		color = \solvent,
+		font = \Huge,
+		text depth = 1ex,
+		anchor = west,
+		align = flush left
+	},
+	subtitlepagetext/.style={
+		titlepagetext,
+		font = \huge,
+	},
+	othertitletext/.style={
+		titlepagetext,
+		color = \darktone,
+		font = \mormal
+	}
 }
 \ifbool{boolShade}{
 	\tikzset{
@@ -202,53 +326,21 @@
 			bottom color=\midtone,
 			shading angle=45,
 		},
+		upperscreensquare/.append style={
+			draw = \darktone,
+			shading=axis,
+			top color=\darktone,
+			bottom color=\midtone,
+			shading angle=45,
+		},
+		lowerscreensquare/.append style={
+			shading=axis,
+			top color=\lighttone,
+			bottom color=\solvent,
+			shading angle=45,
+		}
 	}
 }{}
-
-\newcommand{\boretmade@blockboxed}[1]{
-	\begin{columns}
-		\begin{column}{\textwidth}
-			\begin{center}
-				\begin{minipage}[t][2ex][c]{.95\textwidth}
-					\setlength{\boretmade@blockwidth}{\textwidth}
-					\begin{tikzpicture}[overlay]
-						\usebeamerfont*{block title#1}%
-						\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
-					\end{tikzpicture}
-				\end{minipage}%
-				\vspace{0.25em + \boretmade@blockadjust}
-				\begin{Sbox}
-					\begin{minipage}[c]{.95\textwidth}
-						\usebeamerfont{block body#1}%
-}
-
-\newcommand{\boretmade@block}[1]{
-	\par\vskip\medskipamount%
-	\setlength{\parskip}{0pt}
-	\ifbeamercolorempty[bg]{block title#1}{%
-		\begin{beamercolorbox}[rightskip=0pt plus 4em,left]{block title#1}}{%
-	{%
-		\begin{beamercolorbox}[
-	vmode,
-	center
-		]{block title#1}%
-	}}%
-			\usebeamerfont*{block title#1}%
-			\insertblocktitle%
-			\boretmade@strut%
-	\end{beamercolorbox}%
-	\nointerlineskip%
-	\ifbeamercolorempty[bg]{block body#1}{%
-		\begin{beamercolorbox}[vmode]{block body#1}}{
-		\begin{beamercolorbox}[
-			sep=\boretmade@blocksep,
-			vmode
-	]{block body#1}%
-		\vspace{-\boretmade@parskip}
-	}%
-			\usebeamerfont{block body#1}%
-			\setlength{\parskip}{\boretmade@parskip}%
-}
 
 \ProcessPgfPackageOptions{/boretmade/inner}
 \mode

@@ -3,10 +3,10 @@
 % Boret's variation on Metropolis outer theme
 % Selectables:
 %		- Title frame:	blockwithlogo (do not select logo for blocksimple), boxes, lines, reversed,
-%										boxrounded
+%										boxrounded, centerd.
 %		- Foot line:		none, plain, reversed, clearbg, checker, sectionchecker,
-%										fullchecker, infolines, split, miniframes.
-%   - Sidebar:			sidebarplain, sidebarmnf, sidebarfancy.
+%										fullchecker, infolines, split, miniframes, numbered.
+%   - Sidebar:			sidebarplain, sidebarmnf, sidebarfancy, sidebarchecker, sidebarsectionschecker.
 %
 \usepackage{xargs}
 \RequirePackage{tikz}
@@ -241,7 +241,7 @@
 }
 
 \defbeamertemplate*{frametitle}{blockwithlogo}{
-	\setXinitTitlebarPos[-15pt]
+	\setXinitTitlebarPos[-16pt]
 	\begin{tikzpicture}[overlay]
 		\node (fulltitlebar) [titlebarsquare] at (\XinitTitleBarPos, -.5\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty
@@ -258,7 +258,7 @@
 }
 
 \defbeamertemplate*{frametitle}{boxes}{
-	\setXinitTitlebarPos[-15pt]
+	\setXinitTitlebarPos[-16pt]
 	\begin{tikzpicture}[overlay]
 		\node (fulltitlebar) [titleboxsquare] at (\XinitTitleBarPos, -.6\boretmade@headerheight) {};%
 		\ifx\insertframesubtitle\@empty
