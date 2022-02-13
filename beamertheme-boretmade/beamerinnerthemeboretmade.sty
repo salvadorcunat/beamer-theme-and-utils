@@ -241,14 +241,16 @@
 				\begin{columns}
 					\begin{column}{\textwidth}
 						\begin{center}
-							\begin{minipage}[t][2ex][c]{.95\textwidth}
-								\setlength{\boretmade@blockwidth}{\textwidth}
-								\begin{tikzpicture}[overlay]
-									\usebeamerfont*{block title#1}%
-									\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
-								\end{tikzpicture}
-							\end{minipage}%
-							\vspace{0.25em + \boretmade@blockadjust}
+							\ifx\insertblocktitle\@empty\else{
+								\begin{minipage}[t][2ex][c]{.95\textwidth}
+									\setlength{\boretmade@blockwidth}{\textwidth}
+									\begin{tikzpicture}[overlay]
+										\usebeamerfont*{block title#1}%
+										\node[blocknormalheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+									\end{tikzpicture}
+								\end{minipage}%
+								\vspace{0.25em + \boretmade@blockadjust}
+							}\fi
 							\begin{Sbox}
 								\begin{minipage}[c]{.95\textwidth}
 									\usebeamerfont{block body#1}%
@@ -265,9 +267,11 @@
 							\begin{Sbox}
 								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
 									\setlength{\boretmade@blockwidth}{\textwidth}
-									\usebeamerfont*{block title#1}%
-									\insertblocktitle\par
-									\vspace{0.25em + \boretmade@blockadjust}
+									\ifx\insertblocktitle\@empty\else{
+										\usebeamerfont*{block title#1}%
+										\insertblocktitle\par
+										\vspace{0.25em + \boretmade@blockadjust}
+									}\fi
 									\usebeamerfont*{block body#1}%
 			}
 			\setbeamertemplate{block begin}{\boretmade@fancyboxshadow{}}
