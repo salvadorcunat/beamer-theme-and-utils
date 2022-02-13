@@ -25,16 +25,35 @@
 \pgfkeys{
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
-	plain/.code={\setbeamertemplate{frametitle}[plain]},
-	centered/.code={\setbeamertemplate{frametitle}[centered]},
-	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
-	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
-	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
-	lines/.code={\setbeamertemplate{frametitle}[lines]},
-	boxrounded/.code={\setbeamertemplate{frametitle}[boxrounded]},
+	plain/.code={
+		\setbeamertemplate{frametitle}[plain]
+		\setbeamertemplate{section page}[plain]
+	},
+	centered/.code={
+		\setbeamertemplate{frametitle}[centered]
+		\setbeamertemplate{section page}[plain]
+	},
+	blockwithlogo/.code={
+		\setbeamertemplate{frametitle}[blockwithlogo]
+		\setbeamertemplate{section page}[block]
+	},
+	boxes/.code={
+		\setbeamertemplate{frametitle}[boxes]
+		\setbeamertemplate{section page}[block]
+	},
+	lines/.code={
+		\setbeamertemplate{frametitle}[lines]
+		\setbeamertemplate{section page}[line]
+	},
+	boxrounded/.code={
+		\setbeamertemplate{frametitle}[boxrounded]
+		\setbeamertemplate{section page}[block]
+	},
 	reversed/.code={
 		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
-		\setbeamertemplate{frametitle}[reversed]}
+		\setbeamertemplate{frametitle}[reversed]
+		\setbeamertemplate{section page}[plain]
+	}
 }
 
 \pgfkeys{
