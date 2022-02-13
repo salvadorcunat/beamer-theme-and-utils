@@ -6,6 +6,8 @@
 %		- Title page:	centered, reversed, line, halfscreen.
 %		- Blocks:	normal, boxed, shadowed.
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
+%		- Section pages: plain, block, line.
+%		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
 % Commands to be used in document if needed:
 %		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
 %
@@ -274,6 +276,36 @@
 		}
 }
 
+% Section pages
+% Set from outer depending on frame title style
+%
+\defbeamertemplate{section page}{plain}
+{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
+	\end{tikzpicture}
+}
+\defbeamertemplate{section page}{block}
+{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpageblock] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
+	\end{tikzpicture}
+}
+\defbeamertemplate{section page}{line}
+{
+	\begin{tikzpicture}[overlay]
+		\fill [titlebarline] (\zeroX, -\zeroY + 5ex) rectangle (\paperwidth, -\zeroY + 5ex + 0.8pt);
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
+	\end{tikzpicture}
+}
+
+\ifbool{boolsectionPage}
+{
+	\AtBeginSection{
+		\frame[noframenumbering]{\sectionpage}
+	}
+}
+
 \tikzset{
 	blocknormalheader/.style={
 		\solvent,
@@ -315,6 +347,19 @@
 		titlepagetext,
 		color = \darktone,
 		font = \mormal
+	},
+	sectionpagetext/.style={
+		anchor = center,
+		font = \Huge,
+		color = \darktone,
+		align = flush center,
+		text width = \paperwidth,
+		minimum height = \boretmade@headerheight,
+	},
+	sectionpageblock/.style={
+		sectionpagetext,
+		color = \solvent,
+		fill = \darktone,
 	}
 }
 \ifbool{boolShade}{
@@ -337,6 +382,12 @@
 			shading=axis,
 			top color=\lighttone,
 			bottom color=\solvent,
+			shading angle=45,
+		},
+		sectionpageblock/.append style={
+			shading=axis,
+			top color=\darktone,
+			bottom color=\midtone,
 			shading angle=45,
 		}
 	}

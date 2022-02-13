@@ -2,7 +2,9 @@
 
 \usepackage{etoolbox}
 \providebool{boolShade}\boolfalse{boolShade}
+\providebool{boolsectionPage}\boolfalse{boolsectionPage}
 
+\DeclareOptionBeamer{sectionpage}{\booltrue{boolsectionPage}}
 \DeclareOptionBeamer{shade}{\booltrue{boolShade}}
 \DeclareOptionBeamer{blockcolors}{\PassOptionsToPackage{blockcolors=#1}{beamercolorthemeboretmade}}
 \DeclareOptionBeamer{font}{\PassOptionsToPackage{defaultfont=#1}{beamerfontthemeboretmade}}

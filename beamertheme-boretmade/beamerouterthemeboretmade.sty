@@ -7,6 +7,11 @@
 %		- Foot line:		none, plain, reversed, clearbg, checker, sectionchecker,
 %										fullchecker, infolines, split, miniframes, numbered.
 %   - Sidebar:			sidebarplain, sidebarmnf, sidebarfancy, sidebarchecker, sidebarsectionschecker.
+% Commands to be used in document:
+%		- \logoinfootline: Three arguments, 1st mandatory = logo file, 2nd and 3rd optional X and Y positions
+%		- \logoinsidebar: One argument = logo file, position hardcoded in sidebar
+%		- \logoinframetitle: Two argunets, 1st mandatory = logo file, 2nd optional logo position left/right default to left
+%		- \navsyminfootline: Three arguments, 1st mandatory = left/right side, 2nd and 3rd optional X and Y positions
 %
 \usepackage{xargs}
 \RequirePackage{tikz}
@@ -20,16 +25,35 @@
 \pgfkeys{
 	/boretmade/outer/frametitlelayout/.cd,
 	.is choice,
-	plain/.code={\setbeamertemplate{frametitle}[plain]},
-	centered/.code={\setbeamertemplate{frametitle}[centered]},
-	blocksimple/.code={\setbeamertemplate{frametitle}[blocksimple]},
-	blockwithlogo/.code={\setbeamertemplate{frametitle}[blockwithlogo]},
-	boxes/.code={\setbeamertemplate{frametitle}[boxes]},
-	lines/.code={\setbeamertemplate{frametitle}[lines]},
-	boxrounded/.code={\setbeamertemplate{frametitle}[boxrounded]},
+	plain/.code={
+		\setbeamertemplate{frametitle}[plain]
+		\setbeamertemplate{section page}[plain]
+	},
+	centered/.code={
+		\setbeamertemplate{frametitle}[centered]
+		\setbeamertemplate{section page}[plain]
+	},
+	blockwithlogo/.code={
+		\setbeamertemplate{frametitle}[blockwithlogo]
+		\setbeamertemplate{section page}[block]
+	},
+	boxes/.code={
+		\setbeamertemplate{frametitle}[boxes]
+		\setbeamertemplate{section page}[block]
+	},
+	lines/.code={
+		\setbeamertemplate{frametitle}[lines]
+		\setbeamertemplate{section page}[line]
+	},
+	boxrounded/.code={
+		\setbeamertemplate{frametitle}[boxrounded]
+		\setbeamertemplate{section page}[block]
+	},
 	reversed/.code={
 		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
-		\setbeamertemplate{frametitle}[reversed]}
+		\setbeamertemplate{frametitle}[reversed]
+		\setbeamertemplate{section page}[plain]
+	}
 }
 
 \pgfkeys{
