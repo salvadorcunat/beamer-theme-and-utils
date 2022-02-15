@@ -121,6 +121,59 @@
 						\node [anchor=east] at ($(box2.east) - (5em, 0)$){\includegraphics[height=.25\paperheight]{\ttlLogo}};
 				\end{tikzpicture}
 			}
+		},
+		halftriangle/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\setbeamertemplate{background}[triangle]
+				\usebeamertemplate{background}
+				\begin{tikzpicture}[overlay]
+					% Title and subtitle
+					\ifx\insertsubtitle\@empty
+						{\node [titlepagetext] at (\zeroX, .3\paperheight-\zeroY){\inserttitle};}
+					\else
+						{\node [titlepagetext,font=\huge] at (\zeroX, .20\paperheight-\zeroY){\inserttitle};
+						\node [subtitlepagetext] at (\zeroX, .10\paperheight-\zeroY){\insertsubtitle};}
+					\fi
+					% The other stuff
+					\ifx\insertinstitute\@empty
+						{\node [othertitletext] at (\zeroX, -.32\paperheight){\insertauthor};
+						\node [othertitletext] at (\zeroX, -.37\paperheight){\insertdate};}
+					\else
+						{\node [othertitletext] at (\zeroX, -.30\paperheight){\insertauthor};
+						\node [othertitletext] at (\zeroX, -.35\paperheight){\insertinstitute};
+						\node [othertitletext] at (\zeroX, -.40\paperheight){\insertdate};}
+					\fi
+					% The logo
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.25\paperheight]{\ttlLogo}};
+				\end{tikzpicture}
+			}
+		},
+		network/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\setbeamertemplate{background}[titlenetwork]
+				\usebeamertemplate{background}
+				\begin{tikzpicture}[overlay]
+					\ifx\insertsubtitle\@empty
+						{\node [titlepagetext,\darktone] at (\zeroX, .3\paperheight-\zeroY){\inserttitle};}
+					\else
+						{\node [titlepagetext, \darktone, font=\huge] at (\zeroX, .20\paperheight-\zeroY){\inserttitle};
+						\node [subtitlepagetext, \darktone] at (\zeroX, .10\paperheight-\zeroY){\insertsubtitle};}
+					\fi
+					\ifx\insertinstitute\@empty
+						{\node [othertitletext] at (.20\paperwidth, -.20\paperheight){\insertauthor};
+						\node [othertitletext] at (.20\paperwidth, -.25\paperheight){\insertdate};}
+					\else
+						{\node [othertitletext] at (.20\paperwidth, -.20\paperheight){\insertauthor};
+						\node [othertitletext] at (.20\paperwidth, -.25\paperheight){\insertinstitute};
+						\node [othertitletext] at (.20\paperwidth, -.30\paperheight){\insertdate};}
+					\fi
+					% The logo
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.30\paperheight]{\ttlLogo}};
+				\end{tikzpicture}
+
+			}
 		}
 }
 
