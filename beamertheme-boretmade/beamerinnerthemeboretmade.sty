@@ -296,7 +296,7 @@
 					\begin{column}{\textwidth}
 						\begin{center}
 							\ifx\insertblocktitle\@empty\else{
-								\begin{minipage}[t][2ex][c]{.95\textwidth}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
 									\setlength{\boretmade@blockwidth}{\textwidth}
 									\begin{tikzpicture}[overlay]
 										\usebeamerfont*{block title#1}%
@@ -306,7 +306,7 @@
 								\vspace{0.25em + \boretmade@blockadjust}
 							}\fi
 							\begin{Sbox}
-								\begin{minipage}[c]{.95\textwidth}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
 									\usebeamerfont{block body#1}%
 			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
@@ -495,11 +495,11 @@
 		\solvent,
 		anchor = west,
 		font = \small,
-		draw = \black,
+		draw = \darktone,
 		fill = \darktone,
 		align = flush center,
 		text width = \boretmade@blockwidth,
-		text depth = 1ex,
+		%text depth = .5ex,
 		minimum height = 2ex
 	},
 	upperscreensquare/.style={
