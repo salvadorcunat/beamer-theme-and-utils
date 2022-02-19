@@ -32,6 +32,7 @@
 	\def\ttlLogo{#1}
 	\def\logoposXtitle{#2}
 }
+\providebool{boolNetwork}
 
 \def\zeroX{-\Gm@lmargin}
 \def\zeroY{\bortemade@headerheight}
@@ -172,8 +173,8 @@
 					\ifx\ttlLogo\@empty\else
 						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.30\paperheight]{\ttlLogo}};
 				\end{tikzpicture}
-
 			}
+			\booltrue{boolNetwork}
 		}
 }
 
@@ -339,7 +340,7 @@
 \defbeamertemplate{section page}{plain}
 {
 	\begin{tikzpicture}[overlay]
-		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY + 2ex){\insertsectionhead};
 	\end{tikzpicture}
 }
 \defbeamertemplate{section page}{block}

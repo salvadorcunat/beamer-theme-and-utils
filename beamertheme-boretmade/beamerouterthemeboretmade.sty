@@ -28,6 +28,12 @@
 	plain/.code={
 		\setbeamertemplate{frametitle}[plain]
 		\setbeamertemplate{section page}[plain]
+		\ifbool{boolNetwork}{
+			\addtobeamertemplate{section page}{
+				\setbeamertemplate{background}[sectionsnetwork]
+				\usebeamertemplate{background}
+			}
+		}
 	},
 	centered/.code={
 		\setbeamertemplate{frametitle}[centered]
