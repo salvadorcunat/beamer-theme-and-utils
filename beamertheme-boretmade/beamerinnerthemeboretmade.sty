@@ -3,8 +3,9 @@
 % Boret's variation on Metropolis inner theme.
 %
 % Selectables:
-%		- Title page:	centered, reversed, line, halfscreen.
+%		- Title page:	centered, reversed, line, halfscreen, triangle, network.
 %		- Blocks:	normal, boxed, shadowed.
+%		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %		- Section pages: plain, block, line.
 %		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
@@ -27,11 +28,13 @@
 \RequirePackage{pgfplotstable} % Generates table from .csv
 \RequirePackage{enumitem}
 \RequirePackage{fancybox}
+\RequirePackage[fixed]{fontawesome5}
 
 \newcommandx{\logointitlepage}[2][2=right]{
 	\def\ttlLogo{#1}
 	\def\logoposXtitle{#2}
 }
+\providebool{boolNetwork}
 
 \def\zeroX{-\Gm@lmargin}
 \def\zeroY{\bortemade@headerheight}
@@ -172,8 +175,8 @@
 					\ifx\ttlLogo\@empty\else
 						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.30\paperheight]{\ttlLogo}};
 				\end{tikzpicture}
-
 			}
+			\booltrue{boolNetwork}
 		}
 }
 
@@ -295,7 +298,7 @@
 					\begin{column}{\textwidth}
 						\begin{center}
 							\ifx\insertblocktitle\@empty\else{
-								\begin{minipage}[t][2ex][c]{.95\textwidth}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
 									\setlength{\boretmade@blockwidth}{\textwidth}
 									\begin{tikzpicture}[overlay]
 										\usebeamerfont*{block title#1}%
@@ -305,7 +308,7 @@
 								\vspace{0.25em + \boretmade@blockadjust}
 							}\fi
 							\begin{Sbox}
-								\begin{minipage}[c]{.95\textwidth}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
 									\usebeamerfont{block body#1}%
 			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
@@ -339,7 +342,7 @@
 \defbeamertemplate{section page}{plain}
 {
 	\begin{tikzpicture}[overlay]
-		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY + 2ex){\insertsectionhead};
 	\end{tikzpicture}
 }
 \defbeamertemplate{section page}{block}
@@ -494,11 +497,11 @@
 		\solvent,
 		anchor = west,
 		font = \small,
-		draw = \black,
+		draw = \darktone,
 		fill = \darktone,
 		align = flush center,
 		text width = \boretmade@blockwidth,
-		text depth = 1ex,
+		%text depth = .5ex,
 		minimum height = 2ex
 	},
 	upperscreensquare/.style={
