@@ -37,7 +37,7 @@
 \providebool{boolNetwork}
 
 \def\zeroX{-\Gm@lmargin}
-\def\zeroY{\bortemade@headerheight}
+\def\zeroY{\boretmade@headerheight}
 
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
@@ -102,7 +102,7 @@
 				\begin{tikzpicture}[overlay]
 					% The rectangles
 					\node (box1) [upperscreensquare] at (\zeroX, \zeroY){};
-					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .4\paperheight){};
+					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .5\paperheight){};
 					% Title and subtitle
 					\ifx\insertsubtitle\@empty
 						{\node [titlepagetext] at ($(box1.west) + (1em, 0)$){\inserttitle};}
@@ -516,7 +516,7 @@
 		fill = \lighttone,
 		align = flush left,
 		text width = \paperwidth,
-		minimum height =.4\paperheight
+		minimum height =.5\paperheight
 	},
 	titlepagetext/.style={
 		color = \solvent,
