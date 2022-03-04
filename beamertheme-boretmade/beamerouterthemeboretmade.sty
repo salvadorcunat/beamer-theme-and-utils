@@ -280,9 +280,11 @@
 			{\node[titletext] at ($(fulltitlebar.north) - (0, 0.9em)$){\insertframetitle};
 				\node[subtitletext] at ($(fulltitlebar.south) + (0, 0.7em)$){\insertframesubtitle};}
 		\fi
-		\ifdefstring{\logoposXframe}{left}
-			{\node[anchor=west] at (fulltitlebar.west){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
-			{\node[anchor=west] at (fulltitlebar.east){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+		\ifx\frmLogo\@empty\else
+			\ifdefstring{\logoposXframe}{left}
+				{\node[anchor=west] at (fulltitlebar.west){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+				{\node[anchor=west] at (fulltitlebar.east){\includegraphics[height=.9\boretmade@headerheight]{\frmLogo}};}
+		\fi
 	\end{tikzpicture}
 	\vskip.5\boretmade@headerheight
 }
@@ -371,6 +373,7 @@
 % won't be displayed
 
 \def\flLogo{}
+\def\frmLogo{}
 \providebool{boolLogo}
 \providebool{boolflLogo}
 \def\flNavSym{}
