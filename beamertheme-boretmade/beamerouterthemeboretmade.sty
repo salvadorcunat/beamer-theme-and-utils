@@ -521,7 +521,7 @@
 \newcommand*{\getsectionframes}[1][1]{
 	\defcounter{tmpval}{0}
 	\ifnum\value{numsubsec#1} % those sections without subsections have numsubsec... undefined
-		\defcounter{tmpval}{\value{slidefactor#1-0}}
+		\defcounter{tmpval}{\value{slidefactor#1-0} - 1}
 	\else
 		\foreach \y in {1,2,...,\value{numsubsec#1}}{  % add the frames in each subsection counter
 			\addtocounter{tmpval}{\value{slidefactor#1-\y}}
