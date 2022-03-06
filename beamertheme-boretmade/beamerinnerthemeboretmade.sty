@@ -4,7 +4,7 @@
 %
 % Selectables:
 %		- Title page:	centered, reversed, line, halfscreen, triangle, network.
-%		- Blocks:	normal, boxed, shadowed.
+%		- Blocks:	normal, boxed, shadowed, lines.
 %		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %		- Section pages: plain, block, line.
@@ -30,6 +30,7 @@
 \RequirePackage{fancybox}
 \RequirePackage[fixed]{fontawesome5}
 
+\def\ttlLogo{}
 \newcommandx{\logointitlepage}[2][2=right]{
 	\def\ttlLogo{#1}
 	\def\logoposXtitle{#2}
@@ -37,7 +38,7 @@
 \providebool{boolNetwork}
 
 \def\zeroX{-\Gm@lmargin}
-\def\zeroY{\bortemade@headerheight}
+\def\zeroY{\boretmade@headerheight}
 
 \pgfkeys{
 	/boretmade/inner/titlepagestyle/.cd,
@@ -52,9 +53,9 @@
 					\def\dateposY{\authorposY-15.0pt}
 					\useasboundingbox(0,0) rectangle(\paperwidth, \paperheight);
 					\ifx\inserttitle\@empty\else{
-						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};}
-					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};
-					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};
+						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};}\fi
+					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};\fi
+					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -67,9 +68,9 @@
 					\def\dateposY{\authorposY-15.0pt}
 					\useasboundingbox(0,0) rectangle(\paperwidth, \paperheight);
 					\ifx\inserttitle\@empty\else{
-						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};}
-					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};
-					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};
+						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};}\fi
+					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};\fi
+					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -90,10 +91,11 @@
 						\ifdefstring{\sidebarside}{left}{\setlength{\separatorlength}{2.48\titleWidth-\sidebarwidth}}{}
 						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};
 						\fill (\zeroX,\separatorposY) rectangle (\separatorlength, \separatorposY-\boretmade@titleseparator@linewidth);}		% 2.48 = ratio Huge/normal text
+					\fi
 					\usebeamercolor[fg]{author}
-					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};
+					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};\fi
 					\usebeamercolor[fg]{date}
-					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};
+					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -102,7 +104,7 @@
 				\begin{tikzpicture}[overlay]
 					% The rectangles
 					\node (box1) [upperscreensquare] at (\zeroX, \zeroY){};
-					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .4\paperheight){};
+					\node (box2) [lowerscreensquare] at (\zeroX, \zeroY - .5\paperheight){};
 					% Title and subtitle
 					\ifx\insertsubtitle\@empty
 						{\node [titlepagetext] at ($(box1.west) + (1em, 0)$){\inserttitle};}
@@ -121,7 +123,7 @@
 					\fi
 					% The logo
 					\ifx\ttlLogo\@empty\else
-						\node [anchor=east] at ($(box2.east) - (5em, 0)$){\includegraphics[height=.25\paperheight]{\ttlLogo}};
+						\node [anchor=east] at ($(box2.east) - (5em, 0)$){\includegraphics[height=.25\paperheight]{\ttlLogo}};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -148,7 +150,7 @@
 					\fi
 					% The logo
 					\ifx\ttlLogo\@empty\else
-						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.25\paperheight]{\ttlLogo}};
+						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.25\paperheight]{\ttlLogo}};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -174,6 +176,7 @@
 					% The logo
 					\ifx\ttlLogo\@empty\else
 						\node [anchor=center] at (.82\paperwidth, -.10\paperheight){\includegraphics[height=.30\paperheight]{\ttlLogo}};
+					\fi
 				\end{tikzpicture}
 			}
 			\booltrue{boolNetwork}
@@ -315,6 +318,28 @@
 			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
 				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}\end{column}\end{columns}}
 		},
+		lines/.code={
+			\newcommand{\boretmade@blocklined}[1]{
+				\begin{center}
+					\ifx\insertblocktitle\@empty\else{
+						\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+							\setlength{\boretmade@blockwidth}{\textwidth}
+							\begin{tikzpicture}[overlay]
+								\usebeamerfont*{block title#1}%
+								\node (blocktitle) [blocklinedheader] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+								\draw[line width = 1pt, \midtone!50!\darktone] (blocktitle.south west) -- ($(blocktitle.south west) + (\textwidth, 0)$)
+							\end{tikzpicture}
+						\end{minipage}%
+						\vspace{0.25em + \boretmade@blockadjust}
+					}\fi
+					\begin{Sbox}
+						\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+							\usebeamerfont{block body#1}%
+			}
+			\setbeamertemplate{block begin}{\boretmade@blocklined{}}
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
+				{\TheSbox}\end{center}}
+		},
 		shadowed/.code={
 			\newcommand{\boretmade@fancyboxshadow}[1]{
 				\begin{columns}
@@ -354,7 +379,7 @@
 \defbeamertemplate{section page}{line}
 {
 	\begin{tikzpicture}[overlay]
-		\fill [titlebarline] (\zeroX, -\zeroY + 5ex) rectangle (\paperwidth, -\zeroY + 5ex + 0.8pt);
+		\fill [titlebarline] (\zeroX, -\zeroY - 1ex) rectangle (\paperwidth, -\zeroY - 1ex  + 0.8pt);
 		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
 	\end{tikzpicture}
 }
@@ -504,6 +529,14 @@
 		%text depth = .5ex,
 		minimum height = 2ex
 	},
+	blocklinedheader/.style={
+		\darktone,
+		anchor = west,
+		font = \small,
+		align = flush left,
+		text width = \boretmade@blockwidth,
+		minimum height = 2ex
+	},
 	upperscreensquare/.style={
 		anchor = west,
 		fill = \darktone,
@@ -516,7 +549,7 @@
 		fill = \lighttone,
 		align = flush left,
 		text width = \paperwidth,
-		minimum height =.4\paperheight
+		minimum height =.5\paperheight
 	},
 	titlepagetext/.style={
 		color = \solvent,
