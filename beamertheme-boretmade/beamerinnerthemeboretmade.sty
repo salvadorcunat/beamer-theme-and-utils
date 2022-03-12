@@ -392,6 +392,27 @@
 	}
 }
 
+% Thanks page: same styles than section pages
+%
+\def\thankstext{Muchas Gracias}
+
+\defbeamertemplate{thanks page}{plain}{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY + 2ex){\thankstext};
+	\end{tikzpicture}
+}
+\defbeamertemplate{thanks page}{block}{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpageblock] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\thankstext};
+	\end{tikzpicture}
+}
+\defbeamertemplate{thanks page}{line}{
+	\begin{tikzpicture}[overlay]
+		\fill [titlebarline] (\zeroX, -\zeroY - 1ex) rectangle (\paperwidth, -\zeroY - 1ex  + 0.8pt);
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\thankstext};
+	\end{tikzpicture}
+}
+
 % Some backgrounds
 %
 \defbeamertemplate{background}{titlenetwork}{
@@ -644,13 +665,21 @@
 	\AtBeginDocument{
 		\nocite{*} %load full bibliography
 	}
-	\AtEndDocument{
-		\begin{frame}[plain, noframenumbering]{Bibliografía}
-			\printbibliography[heading=none]
-		\end{frame}
-	}
 }
 
 \ProcessPgfPackageOptions{/boretmade/inner}
+
+\AtEndDocument{
+	\ifbool{boolThanks}{
+		\begin{frame}[plain, noframenumbering]
+			\usebeamertemplate*{thanks page}
+		\end{frame}
+	}{}
+	\ifbool{boolBiblio}{
+		\begin{frame}[plain, noframenumbering]{Bibliografía}
+			\printbibliography[heading=none]
+		\end{frame}
+	}{}
+}
 \mode
 <all>

@@ -4,9 +4,11 @@
 \providebool{boolShade}\boolfalse{boolShade}
 \providebool{boolsectionPage}\boolfalse{boolsectionPage}
 \providebool{boolBiblio}\boolfalse{boolBiblio}
+\providebool{boolThanks}\boolfalse{boolThanks}
 
 \DeclareOptionBeamer{sectionpage}{\booltrue{boolsectionPage}}
 \DeclareOptionBeamer{shade}{\booltrue{boolShade}}
+\DeclareOptionBeamer{thankspage}{\booltrue{boolThanks}}
 \DeclareOptionBeamer{biblio}{\booltrue{boolBiblio}\PassOptionsToPackage{biblio=#1}{beamerinnerthemeboretmade}}
 \DeclareOptionBeamer{blockcolors}{\PassOptionsToPackage{blockcolors=#1}{beamercolorthemeboretmade}}
 \DeclareOptionBeamer{font}{\PassOptionsToPackage{defaultfont=#1}{beamerfontthemeboretmade}}
