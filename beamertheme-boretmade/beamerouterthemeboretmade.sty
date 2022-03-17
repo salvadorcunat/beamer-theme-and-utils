@@ -28,6 +28,7 @@
 	plain/.code={
 		\setbeamertemplate{frametitle}[plain]
 		\setbeamertemplate{section page}[plain]
+		\setbeamertemplate{thanks page}[plain]
 		\ifbool{boolNetwork}{
 			\addtobeamertemplate{section page}{
 				\setbeamertemplate{background}[sectionsnetwork]
@@ -38,27 +39,33 @@
 	centered/.code={
 		\setbeamertemplate{frametitle}[centered]
 		\setbeamertemplate{section page}[plain]
+		\setbeamertemplate{thanks page}[plain]
 	},
 	blockwithlogo/.code={
 		\setbeamertemplate{frametitle}[blockwithlogo]
 		\setbeamertemplate{section page}[block]
+		\setbeamertemplate{thanks page}[block]
 	},
 	boxes/.code={
 		\setbeamertemplate{frametitle}[boxes]
 		\setbeamertemplate{section page}[block]
+		\setbeamertemplate{thanks page}[block]
 	},
 	lines/.code={
 		\setbeamertemplate{frametitle}[lines]
 		\setbeamertemplate{section page}[line]
+		\setbeamertemplate{thanks page}[line]
 	},
 	boxrounded/.code={
 		\setbeamertemplate{frametitle}[boxrounded]
 		\setbeamertemplate{section page}[block]
+		\setbeamertemplate{thanks page}[block]
 	},
 	reversed/.code={
 		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
 		\setbeamertemplate{frametitle}[reversed]
 		\setbeamertemplate{section page}[plain]
+		\setbeamertemplate{thanks page}[plain]
 	}
 }
 

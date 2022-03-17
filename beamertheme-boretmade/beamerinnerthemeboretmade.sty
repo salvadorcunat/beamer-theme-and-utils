@@ -9,6 +9,7 @@
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %		- Section pages: plain, block, line.
 %		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
+%		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed.
 % Commands to be used in document if needed:
 %		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
 %
@@ -391,6 +392,27 @@
 	}
 }
 
+% Thanks page: same styles than section pages
+%
+\def\thankstext{Muchas Gracias}
+
+\defbeamertemplate{thanks page}{plain}{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY + 2ex){\thankstext};
+	\end{tikzpicture}
+}
+\defbeamertemplate{thanks page}{block}{
+	\begin{tikzpicture}[overlay]
+		\node [sectionpageblock] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\thankstext};
+	\end{tikzpicture}
+}
+\defbeamertemplate{thanks page}{line}{
+	\begin{tikzpicture}[overlay]
+		\fill [titlebarline] (\zeroX, -\zeroY - 1ex) rectangle (\paperwidth, -\zeroY - 1ex  + 0.8pt);
+		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\thankstext};
+	\end{tikzpicture}
+}
+
 % Some backgrounds
 %
 \defbeamertemplate{background}{titlenetwork}{
@@ -628,6 +650,36 @@
 	}
 }{}
 
+% Bibliography
+%
+\ifbool{boolBiblio}{
+	\usepackage[style=authortitle,backend=biber,sorting=none, hyperref=true,  backref=true, alldates=ymd, nohashothers=true]{biblatex}
+	\pgfkeys{
+		/boretmade/inner/biblio/.code={\setbeamertemplate{bibliography item}{\@nameuse{#1}}},
+	}
+	\immediate\write18{biber \jobname}
+	\immediate\write18{biber --tool \jobname.bib}
+	\immediate\write18{cp \jobname.bcf \jobname_bibertool.bcf}
+	\immediate\write18{biber --debug \jobname_bibertool}
+	\addbibresource{\jobname_bibertool.bib}
+	\AtBeginDocument{
+		\nocite{*} %load full bibliography
+	}
+}
+
 \ProcessPgfPackageOptions{/boretmade/inner}
+
+\AtEndDocument{
+	\ifbool{boolThanks}{
+		\begin{frame}[plain, noframenumbering]
+			\usebeamertemplate*{thanks page}
+		\end{frame}
+	}{}
+	\ifbool{boolBiblio}{
+		\begin{frame}[plain, noframenumbering]{Bibliografía}
+			\printbibliography[heading=none]
+		\end{frame}
+	}{}
+}
 \mode
 <all>
