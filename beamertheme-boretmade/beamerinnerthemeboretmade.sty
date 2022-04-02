@@ -298,8 +298,6 @@
 		},
 		boxed/.code={
 			\newcommand{\boretmade@blockboxed}[1]{
-				\begin{columns}
-					\begin{column}{\textwidth}
 						\begin{center}
 							\ifx\insertblocktitle\@empty\else{
 								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
@@ -317,7 +315,7 @@
 			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
 			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
-				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}\end{column}\end{columns}}
+	\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}}
 		},
 		lines/.code={
 			\newcommand{\boretmade@blocklined}[1]{
