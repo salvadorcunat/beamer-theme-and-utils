@@ -341,8 +341,6 @@
 		},
 		shadowed/.code={
 			\newcommand{\boretmade@fancyboxshadow}[1]{
-				\begin{columns}
-					\begin{column}{\textwidth}
 						\begin{center}
 							\begin{Sbox}
 								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
@@ -356,7 +354,7 @@
 			}
 			\setbeamertemplate{block begin}{\boretmade@fancyboxshadow{}}
 			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
-				\setlength{\shadowsize}{3pt}\shadowbox{\TheSbox}\end{center}\end{column}\end{columns}}
+				\setlength{\shadowsize}{3pt}\shadowbox{\TheSbox}\end{center}}
 		}
 }
 
