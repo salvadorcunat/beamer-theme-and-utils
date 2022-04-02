@@ -4,7 +4,7 @@
 %
 % Selectables:
 %		- Title page:	centered, reversed, line, halfscreen, triangle, network.
-%		- Blocks:	normal, boxed, shadowed, lines.
+%		- Blocks:	normal, boxed, boxrounded,  shadowed, lines.
 %		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %		- Section pages: plain, block, line.
@@ -315,7 +315,28 @@
 			}
 			\setbeamertemplate{block begin}{\boretmade@blockboxed{}}
 			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
-	\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}}
+				\fcolorbox{\darktone}{\midtone!20!\solvent}{\TheSbox}\end{center}}
+		},
+		boxrounded/.code={
+			\newcommand{\boretmade@blockboxrounded}[1]{
+						\begin{center}
+							\ifx\insertblocktitle\@empty\else{
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+									\setlength{\boretmade@blockwidth}{\textwidth}
+									\begin{tikzpicture}[overlay]
+										\usebeamerfont*{block title#1}%
+										\node[blockroundedheaderbox] at (0-\fboxsep-\fboxrule,0) {\insertblocktitle};%
+									\end{tikzpicture}
+								\end{minipage}%
+								\vspace{0.25em + \boretmade@blockadjust}
+							}\fi
+							\begin{Sbox}
+								\begin{minipage}[t][\totalheight][c]{.95\textwidth}
+									\usebeamerfont{block body#1}%
+			}
+			\setbeamertemplate{block begin}{\boretmade@blockboxrounded{}}
+			\setbeamertemplate{block end}{\vspace*{0.2ex}\end{minipage}\end{Sbox}
+				\cornersize{.1}\Ovalbox{\TheSbox}\end{center}}
 		},
 		lines/.code={
 			\newcommand{\boretmade@blocklined}[1]{
@@ -554,6 +575,12 @@
 		align = flush left,
 		text width = \boretmade@blockwidth,
 		minimum height = 2ex
+	},
+	blockroundedheaderbox/.style={
+		blocknormalheader,
+		rounded rectangle,
+		rounded rectangle west arc = 20,
+		align = flush left,
 	},
 	upperscreensquare/.style={
 		anchor = west,
