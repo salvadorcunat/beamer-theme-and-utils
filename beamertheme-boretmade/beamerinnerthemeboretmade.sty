@@ -3,7 +3,7 @@
 % Boret's variation on Metropolis inner theme.
 %
 % Selectables:
-%		- Title page:	centered, reversed, line, halfscreen, triangle, network.
+%		- Title page:	centered, centeredwithlogo, reversed, line, halfscreen, triangle, network.
 %		- Blocks:	normal, boxed, boxrounded,  shadowed, lines.
 %		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
@@ -57,6 +57,37 @@
 						\node[anchor=west,font=\Huge] at (\zeroX, \titleposY){\inserttitle};}\fi
 					\ifx\beamer@shortauthor\@empty\else\node[anchor=west] at (\zeroX, \authorposY){\insertauthor};\fi
 					\ifx\insertdate\@empty\else\node[anchor=west] at (\zeroX, \dateposY){\insertdate};\fi
+				\end{tikzpicture}
+			}
+		},
+		centeredwithlogo/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\setbeamertemplate{background}[fullshade]
+				\usebeamertemplate{background}
+				\begin{tikzpicture}[overlay]
+					\ifx\ttlLogo\@empty
+						\def\titleposX{.05\paperheight}
+					\else
+						\def\titleposX{.20\paperheight}
+					\fi
+					\ifx\insertsubtitle\@empty
+						\def\titleposY{-\zeroY}
+					\else
+						\def\titleposY{-\zeroY + 1.5ex}
+					\fi
+					\def\otherposY{-\zeroY - .25\paperheight}
+					\def\otherposX{\zeroX + .6\paperwidth}
+					\node (titletext) [titlepagetext] at (\titleposX, \titleposY){\inserttitle};
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=east] at (titletext.south west) {\includegraphics[height=.25\paperheight]{\ttlLogo}};\fi
+					\ifx\insertsubtitle\@empty\else
+						\node[subtitlepagetext] at ($(titletext.south west) - (0, 2ex)$) {\insertsubtitle};\fi
+					\ifx\insertauthor\@empty\else
+						\node [othertitletext, \solvent] at (\otherposX, \otherposY){\insertauthor};\fi
+					\ifx\insertinstitute\@empty\else
+						\node [othertitletext, \solvent] at (\otherposX, \otherposY - 3ex){\insertinstitute};\fi
+					\ifx\insertdate\@empty\else
+						\node [othertitletext, \solvent] at (\otherposX, \otherposY - 6ex){\insertdate};\fi
 				\end{tikzpicture}
 			}
 		},
@@ -552,6 +583,14 @@
 		}{
 			\pgfusepath{fill};}
 		\end{scope}
+	\end{tikzpicture}
+}
+\defbeamertemplate{background}{fullshade}{
+	\begin{tikzpicture}[overlay, fill=darktone]
+		\pgfpathrectanglecorners{\pgfpoint{\zeroX}{.5\paperheight}}{\pgfpoint{\zeroX+\paperwidth}{-.5\paperheight-\zeroY}};
+		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\darktone); color(50bp)=(\midtone)};
+		\pgfshadepath{myshadingF};
+		\pgfusepath{stroke};
 	\end{tikzpicture}
 }
 % Style definitions
