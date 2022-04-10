@@ -166,10 +166,10 @@
 				\begin{tikzpicture}[overlay]
 					% Title and subtitle
 					\ifx\insertsubtitle\@empty
-						{\node [titlepagetext] at (\zeroX, .3\paperheight-\zeroY){\inserttitle};}
+						{\node [titlepagetext] at (\zeroX, .25\paperheight-\zeroY){\inserttitle};}
 					\else
-						{\node [titlepagetext,font=\huge] at (\zeroX, .20\paperheight-\zeroY){\inserttitle};
-						\node [subtitlepagetext] at (\zeroX, .10\paperheight-\zeroY){\insertsubtitle};}
+						{\node [titlepagetext,font=\huge] at (\zeroX, .3\paperheight-\zeroY){\inserttitle};
+						\node [subtitlepagetext] at (\zeroX, .2\paperheight-\zeroY){\insertsubtitle};}
 					\fi
 					% The other stuff
 					\ifx\insertinstitute\@empty
@@ -546,10 +546,10 @@
 \defbeamertemplate{background}{triangle}{
 	\begin{tikzpicture}[overlay]
 		\begin{scope}[fill=\darktone]
-		\pgfpathmoveto{\pgfpoint{-0.05\paperwidth}{-.10\paperheight}};
-		\pgfpathlineto{\pgfpoint{-0.05\paperwidth}{.40\paperheight}};
-		\pgfpathlineto{\pgfpoint{.97\paperwidth}{.40\paperheight}};
-		\pgfpathlineto{\pgfpoint{.6\paperwidth}{-.10\paperheight}};
+		\pgfpathmoveto{\pgfpoint{\zeroX}{-\zeroY}};
+		\pgfpathlineto{\pgfpoint{\zeroX}{-\zeroY+.55\paperheight}};
+		\pgfpathlineto{\pgfpoint{\zeroX+\paperwidth}{-\zeroY+.55\paperheight}};
+		\pgfpathlineto{\pgfpoint{\zeroX+.7\paperwidth}{-\zeroY}};
 		\pgfpathclose;
 		\ifbool{boolShade}{
 			\pgfdeclarehorizontalshading{myshadingE}{100bp}{color(0bp)=(\darktone); color(50bp)=(\midtone)};
@@ -559,10 +559,10 @@
 			\pgfusepath{fill};}
 		\end{scope}
 		\begin{scope}[fill=\lighttone]
-		\pgfpathmoveto{\pgfpoint{-0.05\paperwidth}{-.10\paperheight}};
-		\pgfpathlineto{\pgfpoint{-0.05\paperwidth}{-.60\paperheight}};
-		\pgfpathlineto{\pgfpoint{.97\paperwidth}{-.60\paperheight}};
-		\pgfpathlineto{\pgfpoint{.6\paperwidth}{-.10\paperheight}};
+		\pgfpathmoveto{\pgfpoint{\zeroX}{-\zeroY}};
+		\pgfpathlineto{\pgfpoint{\zeroX}{-\zeroY-.50\paperheight}};
+		\pgfpathlineto{\pgfpoint{\zeroX+\paperwidth}{-\zeroY-.50\paperheight}};
+		\pgfpathlineto{\pgfpoint{\zeroX+.7\paperwidth}{-\zeroY}};
 		\pgfpathclose;
 		\ifbool{boolShade}{
 			\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\lighttone); color(50bp)=(\midtone)};
@@ -572,9 +572,9 @@
 			\pgfusepath{fill};}
 		\end{scope}
 		\begin{scope}[fill=\midtone]
-		\pgfpathmoveto{\pgfpoint{.6\paperwidth}{-.10\paperheight}};
-		\pgfpathlineto{\pgfpoint{.97\paperwidth}{.40\paperheight}};
-		\pgfpathlineto{\pgfpoint{.97\paperwidth}{-.60\paperheight}};
+		\pgfpathmoveto{\pgfpoint{\zeroX+.7\paperwidth}{-\zeroY}};
+		\pgfpathlineto{\pgfpoint{\zeroX+\paperwidth}{-\zeroY+.55\paperheight}};
+		\pgfpathlineto{\pgfpoint{\zeroX+\paperwidth}{-\zeroY-.50\paperheight}};
 		\pgfpathclose;
 		\ifbool{boolShade}{
 			\pgfdeclareverticalshading{myshadingG}{100bp}{color(0bp)=(\lighttone); color(33bp)=(\midtone); color(66bp)=(\darktone)};
