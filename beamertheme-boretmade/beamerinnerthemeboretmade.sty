@@ -715,7 +715,7 @@
 % Bibliography
 %
 \ifbool{boolBiblio}{
-	\usepackage[style=authortitle,backend=biber,sorting=none, hyperref=true,  backref=true, alldates=ymd, nohashothers=true]{biblatex}
+	\usepackage[style=authortitle,backend=biber,sorting=none, maxcitenames=3, hyperref=true,  backref=true, alldates=ymd, nohashothers=true]{biblatex}
 	\pgfkeys{
 		/boretmade/inner/biblio/.code={\setbeamertemplate{bibliography item}{\@nameuse{#1}}},
 	}
@@ -724,7 +724,32 @@
 	\immediate\write18{cp \jobname.bcf \jobname_bibertool.bcf}
 	\immediate\write18{biber --debug \jobname_bibertool}
 	\addbibresource{\jobname_bibertool.bib}
+	\DefineBibliographyStrings{spanish}{%
+		andothers = {et al\adddot}
+	}
 	\AtBeginDocument{
+% Temporal patch, currently applied upstream, but not avaliable yet
+% in Texlive. Remove if beamer version >= 3.69
+% To apply font sizes defined in beamerfontthemeboretmade.sty
+%
+	  \@ifpackageloaded{biblatex}
+	    {\apptocmd{\blx@env@bibliography}
+	       {\let\makelabel\beamer@biblabeltemplate}{}{}
+	     \apptocmd{\abx@macro@begentry}
+	       {\let\bbx@tempa\@empty%
+	        \usebeamercolor[fg]{bibliography entry author}\usebeamerfont*{bibliography entry author}}{}{}
+	     \pretocmd{\abx@macro@labeltitle}
+	       {\ifboolexpr{ test {\ifcsundef{abx@field@label}}
+	          and test {\ifcsundef{abx@field@labeltitle}} }{}{\let\bbx@tempa\labelnamepunct}}{}{}
+	     \pretocmd{\abx@macro@title}
+	       {\ifcsundef{abx@name@labelname}{}{\let\bbx@tempa\labelnamepunct}%
+	        \bbx@tempa\newblock\unspace\usebeamercolor[fg]{bibliography entry title}\usebeamerfont*{bibliography entry title}}{}{}
+	     \apptocmd{\abx@macro@title}
+	       {\ifcsundef{abx@field@title}{}{\ifpunct{}{\midsentence\newunitpunct}}%
+	        \newblock\unspace\usebeamercolor[fg]{bibliography entry note}\usebeamerfont*{bibliography entry note}}{}{}}
+	    {}%}
+%
+%%%%%%%%%%
 		\nocite{*} %load full bibliography
 	}
 }
@@ -738,7 +763,7 @@
 		\end{frame}
 	}{}
 	\ifbool{boolBiblio}{
-		\begin{frame}[plain, noframenumbering]{Bibliografía}
+		\begin{frame}[plain, noframenumbering, allowframebreaks]{Bibliografía}
 			\printbibliography[heading=none]
 		\end{frame}
 	}{}
