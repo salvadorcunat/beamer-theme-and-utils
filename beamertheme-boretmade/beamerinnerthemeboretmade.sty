@@ -586,7 +586,7 @@
 	\end{tikzpicture}
 }
 \defbeamertemplate{background}{fullshade}{
-	\begin{tikzpicture}[overlay, fill=darktone]
+	\begin{tikzpicture}[overlay, fill=\darktone]
 		\pgfpathrectanglecorners{\pgfpoint{\zeroX}{.5\paperheight}}{\pgfpoint{\zeroX+\paperwidth}{-.5\paperheight-\zeroY}};
 		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\darktone); color(50bp)=(\midtone)};
 		\pgfshadepath{myshadingF};
