@@ -467,6 +467,16 @@
 
 % Some backgrounds
 %
+
+%\def\themebackground{}
+
+\pgfkeys{
+	/boretmade/inner/backgrnd/.code={
+		\def\themebackground{#1}
+		\setbeamertemplate{background}[\themebackground]
+	}
+}
+
 \defbeamertemplate{background}{titlenetwork}{
 	\begin{tikzpicture}[overlay]
 		\def\xplus{0.04\paperwidth}
@@ -596,6 +606,36 @@
 		\pgfshadepath{myshadingF};
 		\pgfusepath{stroke};
 	\end{tikzpicture}
+}
+\defbeamertemplate{background}{lightshade}{
+	\begin{tikzpicture}[fill=\midtone]
+		\pgfpathrectanglecorners{\pgfpoint{\zeroX}{.5\paperheight}}{\pgfpoint{\zeroX+\paperwidth}{-.5\paperheight-\zeroY}};
+		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\midtone!30!white); color(50bp)=(\lighttone!50!white)};
+		\pgfshadepath{myshadingF};
+		\pgfusepath{stroke};
+	\end{tikzpicture}
+}
+\defbeamertemplate{background}{footbar}{
+	\begin{tikzpicture}[overlay, fill=\midtone, draw=\darktone]
+		\pgfpathrectanglecorners{\pgfpoint{0}{-.95\paperheight}}{\pgfpoint{\paperwidth}{-.95\paperheight-\zeroY}};
+		\ifbool{boolShade}{
+			\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\midtone); color(50bp)=(\lighttone)};
+			\pgfshadepath{myshadingF};
+			\pgfusepath{stroke};
+		}{
+			\pgfusepath{filldraw};
+		}
+	\end{tikzpicture}
+}
+
+	\setbeamerfont{footnote}{size=\tiny}
+	\renewcommand{\footnoterule}{}
+\defbeamertemplate*{footnote}{myfootnote}{
+	%\vskip1ex
+	%\@thefnmark.- \insertfootnotetext
+	\noindent
+	\raggedright
+	\vbox to 1.5ex\hbox to 5em\hfil\@thefnmark.- \insertfootnotetext%
 }
 % Style definitions
 %
