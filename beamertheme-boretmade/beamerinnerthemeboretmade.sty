@@ -436,7 +436,11 @@
 \ifbool{boolsectionPage}
 {
 	\AtBeginSection{
+		\setbeamertemplate{background}{}
 		\frame[plain, noframenumbering]{\sectionpage}
+		\ifx\themebackground\@empty\else
+			\setbeamertemplate{background}[\themebackground]
+		\fi
 	}
 }
 
