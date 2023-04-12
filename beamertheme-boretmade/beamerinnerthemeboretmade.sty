@@ -508,48 +508,48 @@
 	\end{tikzpicture}
 }
 
-\usetikzlibrary {fadings}
-\newcommandx{\bublesbg}{
+\newcommandx{\bublesbg}[2][1=0, 2=0]{
+	\usetikzlibrary {fadings}
 	\begin{tikzpicture}[overlay]
 		\foreach \pos/\name in {
-			{(.88\paperwidth,-0.23\paperheight)/2},
-			{(.86\paperwidth,-0.32\paperheight)/3},
-			{(.93\paperwidth,-0.58\paperheight)/5},
-			{(.91\paperwidth,-0.67\paperheight)/4},
-			{(.87\paperwidth,-0.70\paperheight)/6},
-			{(.89\paperwidth,-0.77\paperheight)/7},
-			{(.88\paperwidth,-0.80\paperheight)/8}}
-			{\shade [ball color=\darktone!50!\lighttone,path fading=south, opacity=0.4] \pos circle (0.1);}
+			{(#1+.88\paperwidth,-0.23\paperheight+#2)/2},
+			{(#1+.86\paperwidth,-0.32\paperheight+#2)/3},
+			{(#1+.93\paperwidth,-0.58\paperheight+#2)/5},
+			{(#1+.91\paperwidth,-0.67\paperheight+#2)/4},
+			{(#1+.87\paperwidth,-0.70\paperheight+#2)/6},
+			{(#1+.89\paperwidth,-0.77\paperheight+#2)/7},
+			{(#1+.88\paperwidth,-0.80\paperheight+#2)/8}}
+			{\#1+shade [ball color=\darktone!50!\lighttone,path fading=south, opacity=0.4] \pos circle (0.1);}
 		\foreach \pos/\name in {
-			{(.92\paperwidth,-0.57\paperheight)/2},
-			{(.93\paperwidth,-0.55\paperheight)/3},
-			{(.92\paperwidth,-0.31\paperheight)/5},
-			{(.91\paperwidth,-0.62\paperheight)/1},
-			{(.91\paperwidth,-0.47\paperheight)/6}}
+			{(#1+.92\paperwidth,-0.57\paperheight+#2)/2},
+			{(#1+.93\paperwidth,-0.55\paperheight+#2)/3},
+			{(#1+.92\paperwidth,-0.31\paperheight+#2)/5},
+			{(#1+.91\paperwidth,-0.62\paperheight+#2)/1},
+			{(#1+.91\paperwidth,-0.47\paperheight+#2)/6}}
 		{\node[buble3] (\name) at \pos {};
 		\node[buble2] (\name) at \pos {};
 		\node[buble1] (\name) at \pos {};}
 		\foreach \pos/\name in {
-			{(.88\paperwidth,-0.40\paperheight)/6}}
+			{(#1+.88\paperwidth,-0.40\paperheight+#2)/6}}
 		{\node[buble31] (\name) at \pos {};
 		\node[buble21] (\name) at \pos {};
 		\node[buble11] (\name) at \pos {};}
 		\foreach \pos/\name in {
-			{(.865\paperwidth,-0.55\paperheight)/2},
-			{(.90\paperwidth,-0.50\paperheight)/3},
-			{(.91\paperwidth,-0.31\paperheight)/5},
-			{(.88\paperwidth,-0.45\paperheight)/6}}
+			{(#1+.865\paperwidth,-0.55\paperheight+#2)/2},
+			{(#1+.90\paperwidth,-0.50\paperheight+#2)/3},
+			{(#1+.91\paperwidth,-0.31\paperheight+#2)/5},
+			{(#1+.88\paperwidth,-0.45\paperheight+#2)/6}}
 		{\node[buble3] (\name) at \pos {};
 		\node[buble2] (\name) at \pos {};
 		\node[buble1] (\name) at \pos {};}
 		\foreach \pos/\name in {
-			{(.87\paperwidth,-0.28\paperheight)/2},
-			{(.84\paperwidth,-0.42\paperheight)/3},
-			{(.90\paperwidth,-0.48\paperheight)/5},
-			{(.88\paperwidth,-0.57\paperheight)/6},
-			{(.876\paperwidth,-0.65\paperheight)/4},
-			{(.895\paperwidth,-0.73\paperheight)/7},
-			{(.887\paperwidth,-0.81\paperheight)/8}}
+			{(#1+.87\paperwidth,-0.28\paperheight+#2)/2},
+			{(#1+.84\paperwidth,-0.42\paperheight+#2)/3},
+			{(#1+.90\paperwidth,-0.48\paperheight+#2)/5},
+			{(#1+.88\paperwidth,-0.57\paperheight+#2)/6},
+			{(#1+.876\paperwidth,-0.65\paperheight+#2)/4},
+			{(#1+.895\paperwidth,-0.73\paperheight+#2)/7},
+			{(#1+.887\paperwidth,-0.81\paperheight)/8}}
 			{
 			\shade [ball color=\midtone!50!\lighttone,path fading=south, opacity=0.7] \pos circle (0.15);}
 	\end{tikzpicture}
