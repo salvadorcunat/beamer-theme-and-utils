@@ -568,8 +568,22 @@
 		\fill[rotate around={60:(.05\paperwidth,0)}](-.30\paperwidth,-1.70\paperheight) rectangle (-.04\paperwidth, -1.80\paperheight);
 	\end{tikzpicture}
 }
-\usetikzlibrary {math}
+\newcommandx{\bublesgenerator}[7]{
+	\usetikzlibrary {fadings}
+	\usetikzlibrary {math}
+	\begin{tikzpicture}[overlay]
+		\foreach \name in {1, 2, ..., #1}{
+			\tikzmath{
+				\xPos=random(#4, #5);
+				\yPos=random(#6, #7);
+				\rSize=0.25*random();
+			}
+			\shade [ball color=#2 ,path fading=south, opacity=#3] (\xPos pt, -\yPos pt) circle (\rSize cm);
+		}
+	\end{tikzpicture}
+}
 \newcommandx{\squaregenerator}[7]{
+	\usetikzlibrary {math}
 	\begin{tikzpicture}[overlay, fill=#2, opacity=#3]
 		\foreach \name in {1, 2, ..., #1}{
 			\tikzmath{
