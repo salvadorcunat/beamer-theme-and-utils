@@ -62,7 +62,8 @@
 		\setbeamertemplate{thanks page}[block]
 	},
 	reversed/.code={
-		\setbeamercolor*{frametitle}{fg=title page header.fg, bg=}
+		\setbeamercolor*{frametitle}{use={title},fg=title.fg, bg=}
+		\setbeamercolor*{titlelike}{use={frametitle},fg=frametitle.fg, bg=}
 		\setbeamertemplate{frametitle}[reversed]
 		\setbeamertemplate{section page}[plain]
 		\setbeamertemplate{thanks page}[plain]

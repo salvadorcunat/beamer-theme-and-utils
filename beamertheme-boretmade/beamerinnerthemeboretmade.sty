@@ -9,7 +9,7 @@
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
 %		- Section pages: plain, block, line.
 %		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
-%		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed.
+%		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed. Compile using: pdflatex -shell-escape nameoffile.tex
 % Commands to be used in document if needed:
 %		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
 %
@@ -436,7 +436,11 @@
 \ifbool{boolsectionPage}
 {
 	\AtBeginSection{
+		\setbeamertemplate{background}{}
 		\frame[plain, noframenumbering]{\sectionpage}
+		\ifx\themebackground\@empty\else
+			\setbeamertemplate{background}[\themebackground]
+		\fi
 	}
 }
 
@@ -463,6 +467,136 @@
 
 % Some backgrounds
 %
+
+%\def\themebackground{}
+
+\pgfkeys{
+	/boretmade/inner/backgrnd/.code={
+		\def\themebackground{#1}
+		\setbeamertemplate{background}[\themebackground]
+	}
+}
+
+\newcommandx{\footbarbg}{
+	\begin{tikzpicture}[overlay, fill=\midtone, draw=\darktone]
+		\pgfpathrectanglecorners{\pgfpoint{0}{-.95\paperheight}}{\pgfpoint{\paperwidth}{-.95\paperheight-\zeroY}};
+		\ifbool{boolShade}{
+			\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\midtone); color(50bp)=(\lighttone)};
+			\pgfshadepath{myshadingF};
+			\pgfusepath{stroke};
+		}{
+			\pgfusepath{filldraw};
+		}
+	\end{tikzpicture}
+}
+
+\newcommandx{\fullshadebg}[2]{
+	\begin{tikzpicture}[overlay, fill=#1]
+		\pgfpathrectanglecorners{\pgfpoint{0}{0}}{\pgfpoint{\paperwidth}{-\paperheight}};
+		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(#1); color(50bp)=(#2)};
+		\pgfshadepath{myshadingF};
+		\pgfusepath{stroke};
+	\end{tikzpicture}
+}
+
+\newcommandx{\lightshadebg}[1]{
+	\begin{tikzpicture}[overlay, fill=#1]
+		\pgfpathrectanglecorners{\pgfpoint{0}{0}}{\pgfpoint{\paperwidth}{-\paperheight}};
+		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(#1!30!white); color(50bp)=(\lighttone!50!white)};
+		\pgfshadepath{myshadingF};
+		\pgfusepath{stroke};
+	\end{tikzpicture}
+}
+
+\newcommandx{\bublesbg}[2][1=0, 2=0]{
+	\usetikzlibrary {fadings}
+	\begin{tikzpicture}[overlay]
+		\foreach \pos/\name in {
+			{(#1+.88\paperwidth,-0.23\paperheight+#2)/2},
+			{(#1+.86\paperwidth,-0.32\paperheight+#2)/3},
+			{(#1+.93\paperwidth,-0.58\paperheight+#2)/5},
+			{(#1+.91\paperwidth,-0.67\paperheight+#2)/4},
+			{(#1+.87\paperwidth,-0.70\paperheight+#2)/6},
+			{(#1+.89\paperwidth,-0.77\paperheight+#2)/7},
+			{(#1+.88\paperwidth,-0.80\paperheight+#2)/8}}
+			{\#1+shade [ball color=\darktone!50!\lighttone,path fading=south, opacity=0.4] \pos circle (0.1);}
+		\foreach \pos/\name in {
+			{(#1+.92\paperwidth,-0.57\paperheight+#2)/2},
+			{(#1+.93\paperwidth,-0.55\paperheight+#2)/3},
+			{(#1+.92\paperwidth,-0.31\paperheight+#2)/5},
+			{(#1+.91\paperwidth,-0.62\paperheight+#2)/1},
+			{(#1+.91\paperwidth,-0.47\paperheight+#2)/6}}
+		{\node[buble3] (\name) at \pos {};
+		\node[buble2] (\name) at \pos {};
+		\node[buble1] (\name) at \pos {};}
+		\foreach \pos/\name in {
+			{(#1+.88\paperwidth,-0.40\paperheight+#2)/6}}
+		{\node[buble31] (\name) at \pos {};
+		\node[buble21] (\name) at \pos {};
+		\node[buble11] (\name) at \pos {};}
+		\foreach \pos/\name in {
+			{(#1+.865\paperwidth,-0.55\paperheight+#2)/2},
+			{(#1+.90\paperwidth,-0.50\paperheight+#2)/3},
+			{(#1+.91\paperwidth,-0.31\paperheight+#2)/5},
+			{(#1+.88\paperwidth,-0.45\paperheight+#2)/6}}
+		{\node[buble3] (\name) at \pos {};
+		\node[buble2] (\name) at \pos {};
+		\node[buble1] (\name) at \pos {};}
+		\foreach \pos/\name in {
+			{(#1+.87\paperwidth,-0.28\paperheight+#2)/2},
+			{(#1+.84\paperwidth,-0.42\paperheight+#2)/3},
+			{(#1+.90\paperwidth,-0.48\paperheight+#2)/5},
+			{(#1+.88\paperwidth,-0.57\paperheight+#2)/6},
+			{(#1+.876\paperwidth,-0.65\paperheight+#2)/4},
+			{(#1+.895\paperwidth,-0.73\paperheight+#2)/7},
+			{(#1+.887\paperwidth,-0.81\paperheight)/8}}
+			{
+			\shade [ball color=\midtone!50!\lighttone,path fading=south, opacity=0.7] \pos circle (0.15);}
+	\end{tikzpicture}
+}
+
+\newcommandx{\obliquebarsbg}[1]{
+	\begin{tikzpicture}[overlay, fill=#1!50!\white, opacity=0.4]
+		\fill[rotate around={60:(.05\paperwidth,0)}](.05\paperwidth,0) rectangle (.6\paperwidth, -.1\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](.05\paperwidth,-.15\paperheight) rectangle (.6\paperwidth, -.25\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](.05\paperwidth,-.30\paperheight) rectangle (.6\paperwidth, -.40\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](.05\paperwidth,-.45\paperheight) rectangle (.6\paperwidth, -.55\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](.05\paperwidth,-.60\paperheight) rectangle (.6\paperwidth, -.70\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](-.30\paperwidth,-1.25\paperheight) rectangle (-.04\paperwidth, -1.35\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](-.30\paperwidth,-1.40\paperheight) rectangle (-.04\paperwidth, -1.50\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](-.30\paperwidth,-1.55\paperheight) rectangle (-.04\paperwidth, -1.65\paperheight);
+		\fill[rotate around={60:(.05\paperwidth,0)}](-.30\paperwidth,-1.70\paperheight) rectangle (-.04\paperwidth, -1.80\paperheight);
+	\end{tikzpicture}
+}
+\newcommandx{\bublesgenerator}[7]{
+	\usetikzlibrary {fadings}
+	\usetikzlibrary {math}
+	\begin{tikzpicture}[overlay]
+		\foreach \name in {1, 2, ..., #1}{
+			\tikzmath{
+				\xPos=random(#4, #5);
+				\yPos=random(#6, #7);
+				\rSize=0.25*random();
+			}
+			\shade [ball color=#2 ,path fading=south, opacity=#3] (\xPos pt, -\yPos pt) circle (\rSize cm);
+		}
+	\end{tikzpicture}
+}
+\newcommandx{\squaregenerator}[7]{
+	\usetikzlibrary {math}
+	\begin{tikzpicture}[overlay, fill=#2, opacity=#3]
+		\foreach \name in {1, 2, ..., #1}{
+			\tikzmath{
+				\xPos=random(#4, #5);
+				\yPos=random(#6, #7);
+				\rSize=random();
+				\rAngle=random(0, 90);
+			}
+			\fill[rotate around={\rAngle:(\xPos pt, -\yPos pt)}] (\xPos pt, -\yPos pt) rectangle ++(\rSize cm,\rSize cm);
+		}
+	\end{tikzpicture}
+}
+
 \defbeamertemplate{background}{titlenetwork}{
 	\begin{tikzpicture}[overlay]
 		\def\xplus{0.04\paperwidth}
@@ -586,12 +720,38 @@
 	\end{tikzpicture}
 }
 \defbeamertemplate{background}{fullshade}{
-	\begin{tikzpicture}[overlay, fill=darktone]
-		\pgfpathrectanglecorners{\pgfpoint{\zeroX}{.5\paperheight}}{\pgfpoint{\zeroX+\paperwidth}{-.5\paperheight-\zeroY}};
-		\pgfdeclarehorizontalshading{myshadingF}{100bp}{color(0bp)=(\darktone); color(50bp)=(\midtone)};
-		\pgfshadepath{myshadingF};
-		\pgfusepath{stroke};
-	\end{tikzpicture}
+	\fullshadebg{\darktone}{\lighttone}
+}
+\defbeamertemplate{background}{lightshade}{
+	\lightshadebg{\midtone}
+}
+\defbeamertemplate{background}{footbar}{
+	\footbarbg
+}
+\defbeamertemplate{background}{bubles}{
+	\lightshadebg{\midtone}
+	\bublesbg
+}
+\defbeamertemplate{background}{obliquebars}{
+	\lightshadebg{\midtone}
+	\obliquebarsbg{\midtone}
+}
+\defbeamertemplate{background}{squares}{
+	\lightshadebg{\midtone}
+	\squaregenerator{5}{\darktone!50!white}{0.5}{0.88\paperwidth}{0.93\paperwidth}{0.23\paperheight}{0.85\paperwidth}
+	\squaregenerator{5}{\midtone!50!white}{0.5}{0.88\paperwidth}{0.93\paperwidth}{0.23\paperheight}{0.85\paperwidth}
+	\squaregenerator{4}{\darktone!50!white}{0.5}{0.75\paperwidth}{0.93\paperwidth}{0.85\paperheight}{0.95\paperwidth}
+	\squaregenerator{4}{\midtone!50!white}{0.5}{0.75\paperwidth}{0.93\paperwidth}{0.85\paperheight}{0.95\paperwidth}
+}
+
+	\setbeamerfont{footnote}{size=\tiny}
+	\renewcommand{\footnoterule}{}
+\defbeamertemplate*{footnote}{myfootnote}{
+	%\vskip1ex
+	%\@thefnmark.- \insertfootnotetext
+	\noindent
+	\raggedright
+	\vbox to 1.5ex\hbox to 5em\hfil\@thefnmark.- \insertfootnotetext%
 }
 % Style definitions
 %
@@ -679,6 +839,49 @@
 	cyberEdge/.style={
 		draw,
 		color=\darktone
+	},
+	buble1/.style={
+		scale=1,
+		draw=\darktone,
+		circle,
+		opacity=0.5,
+		fill=\midtone
+	},
+	buble2/.style={
+		scale=1.5,
+		circle,
+		opacity=0.6,
+		fill=\lighttone
+	},
+	buble3/.style={
+		scale=1.9,
+		circle,
+		opacity=0.7,
+		fill=\solvent
+	},
+	buble11/.style={
+		buble1,
+		scale=2
+	},
+	buble21/.style={
+		buble2,
+		scale=2.5
+	},
+	buble31/.style={
+		buble3,
+		scale=2.7
+	},
+	buble12/.style={
+		buble1,
+		scale=0.3
+	},
+	buble22/.style={
+		buble2,
+		scale=0.5
+	},
+	buble32/.style={
+		buble3,
+		scale=0.7
 	}
 }
 \ifbool{boolShade}{
