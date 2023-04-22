@@ -596,6 +596,25 @@
 		}
 	\end{tikzpicture}
 }
+% Background macro to be used in individual frames.
+% 4 parameters. 1st, 2nd and 3rd optional. 4th mandatory.
+% 1st = image height. 2nd = Xaxis image correction. 3rd Yaxis image correction. 4th = image file (mandatory).
+%
+\newcommandx{\fototrianglebg}[4][1=7cm, 2=0, 3=0, usedefault]{
+	\begin{tikzpicture}[overlay]
+		\begin{scope}[fill=\midtone!50!\white, draw=\darktone, opacity=0.40]
+			\fill[rotate around={45:(\zeroX+\paperwidth, \zeroY-\paperheight)}]
+				(\zeroX+\paperwidth, \zeroY-\paperheight) rectangle ++(.35\paperheight-.25\zeroY, .35\paperheight-.25\zeroY);
+			\fill[rotate around={45:(\zeroX+\paperwidth, \zeroY-.5\paperheight)}]
+				(\zeroX+\paperwidth, \zeroY-.5\paperheight) rectangle ++(.35\paperheight-.25\zeroY, .35\paperheight-.25\zeroY);
+		\end{scope}
+		\begin{scope}[fill=\midtone!50!\white, draw=\darktone]
+			\draw[rotate around={45:(.8\zeroX+.8\paperwidth, \zeroY-.86\paperheight)}, clip]
+				(.8\zeroX+.8\paperwidth, \zeroY-.86\paperheight) rectangle ++(.55\paperheight-.55\zeroY, .55\paperheight-.55\zeroY);
+			\node at (.8\zeroX+.8\paperwidth+#2,\zeroY-.5\paperheight+#3) {\includegraphics[height=#1]{#4}};
+		\end{scope}
+	\end{tikzpicture}
+}
 
 \defbeamertemplate{background}{titlenetwork}{
 	\begin{tikzpicture}[overlay]
