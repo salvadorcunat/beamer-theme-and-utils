@@ -12,6 +12,25 @@
 %		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed. Compile using: pdflatex -shell-escape nameoffile.tex
 % Commands to be used in document if needed:
 %		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
+%		- Decorations per frame:
+%				* \lightshadebg{color}: mandatory param for base color. Mostly used in backgrounds. Full frame background shading.
+%				* \bublesbg[Xadjust][Yadjust]: Column of buble-like decoration. Optional params for position adjustment (default to 0). Use percentages of \paperwidth and \paperheight.
+%				* \obliquebars{color}: mandatory param for base color. Mostly used in backgrounds. Draw some oblique bars in upper and lowerzones of slide.
+%				* \bublesgenerator[7]: Random column of buble like spheres. 7 mandatory params:
+%						-1: Number of bubles
+%						-2: Color
+%						-3: Opacity  (ranging from 0 to 1)
+%						-4: Minimum X axis value for randomize
+%						-5: Maximum X axis value for randomize
+%						-6: Minimum Y axis value for randomize
+%						-7: Maximum Y axis value for randomize
+%				* \squaregenerator[7]: random column of rotated squares. Params like \bublesgenerator
+%				* \fototrianglebg[][][]{image.png}: 3 optional params and 4th mandatory.  Places a 45º rotated square photo and other rightmost triangles. Params:
+%						-1: optional: Photo height (for aadjustment)
+%						-2: optional: X axis adjustment for the image (positive or negative values). Preferble percentages of \paperwidth.
+%						-3: optional: Y axis adjustment for the image (positive or negative values). Preferble percentages of \paperheight.
+%						-4: mandatory: Image path/name.
+%				* \adnbg[1]: Optional param "right" (defaults to "left".  ADN chain simil with theme colors. Can be lplaced left or right of the slide.
 %
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerinnerthemeboretmade}[boretmade inner theme]
