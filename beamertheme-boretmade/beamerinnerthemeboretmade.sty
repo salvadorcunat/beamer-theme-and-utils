@@ -12,6 +12,25 @@
 %		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed. Compile using: pdflatex -shell-escape nameoffile.tex
 % Commands to be used in document if needed:
 %		- \logointitlepage{}: 2 argunets, 1st mandatory = logo file, 2nd optional position left/right defaults to right
+%		- Decorations per frame:
+%				* \lightshadebg{color}: mandatory param for base color. Mostly used in backgrounds. Full frame background shading.
+%				* \bublesbg[Xadjust][Yadjust]: Column of buble-like decoration. Optional params for position adjustment (default to 0). Use percentages of \paperwidth and \paperheight.
+%				* \obliquebars{color}: mandatory param for base color. Mostly used in backgrounds. Draw some oblique bars in upper and lowerzones of slide.
+%				* \bublesgenerator[7]: Random column of buble like spheres. 7 mandatory params:
+%						-1: Number of bubles
+%						-2: Color
+%						-3: Opacity  (ranging from 0 to 1)
+%						-4: Minimum X axis value for randomize
+%						-5: Maximum X axis value for randomize
+%						-6: Minimum Y axis value for randomize
+%						-7: Maximum Y axis value for randomize
+%				* \squaregenerator[7]: random column of rotated squares. Params like \bublesgenerator
+%				* \fototrianglebg[][][]{image.png}: 3 optional params and 4th mandatory.  Places a 45º rotated square photo and other rightmost triangles. Params:
+%						-1: optional: Photo height (for aadjustment)
+%						-2: optional: X axis adjustment for the image (positive or negative values). Preferble percentages of \paperwidth.
+%						-3: optional: Y axis adjustment for the image (positive or negative values). Preferble percentages of \paperheight.
+%						-4: mandatory: Image path/name.
+%				* \adnbg[1]: Optional param "right" (defaults to "left".  ADN chain simil with theme colors. Can be lplaced left or right of the slide.
 %
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{beamerinnerthemeboretmade}[boretmade inner theme]
@@ -615,6 +634,105 @@
 		\end{scope}
 	\end{tikzpicture}
 }
+% Background macro which can be used in backgrounds or individual
+% frames.
+% An helix of spheres simulating a DNA chain.
+% Optional parameter left/right for the side of the slide where the
+% decoration will be drawn (default = left side)
+%
+\newcommandx{\adnbg}[1][1=left]{
+	\usetikzlibrary{fadings}
+	\usetikzlibrary{math}
+	\ifstrequal{#1}{left}{\def\posfact{0}}{\def\posfact{.90\paperwidth}}
+	\begin{tikzpicture}[overlay]
+		\foreach \pos/\r in {
+			{(\zeroX+.080\paperwidth+\posfact, -.73\paperheight)/0.13},
+			{(\zeroX+.070\paperwidth+\posfact, -.70\paperheight)/0.12},
+			{(\zeroX+.060\paperwidth+\posfact, -.67\paperheight)/0.11},
+			{(\zeroX+.050\paperwidth+\posfact, -.64\paperheight)/0.10},
+			{(\zeroX+.040\paperwidth+\posfact, -.61\paperheight)/0.11},
+			{(\zeroX+.030\paperwidth+\posfact, -.58\paperheight)/0.12},
+			{(\zeroX+.020\paperwidth+\posfact, -.55\paperheight)/0.13}}
+		{
+			\shade [ball color=\midtone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.020\paperwidth+\posfact, -.73\paperheight)/0.13},
+			{(\zeroX+.030\paperwidth+\posfact, -.70\paperheight)/0.14},
+			{(\zeroX+.040\paperwidth+\posfact, -.67\paperheight)/0.15},
+			{(\zeroX+.050\paperwidth+\posfact, -.64\paperheight)/0.16},
+			{(\zeroX+.060\paperwidth+\posfact, -.61\paperheight)/0.15},
+			{(\zeroX+.070\paperwidth+\posfact, -.58\paperheight)/0.14},
+			{(\zeroX+.080\paperwidth+\posfact, -.55\paperheight)/0.13}}
+		{
+			\shade [ball color=\lighttone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.080\paperwidth+\posfact, -.52\paperheight)/0.13},
+			{(\zeroX+.070\paperwidth+\posfact, -.49\paperheight)/0.12},
+			{(\zeroX+.060\paperwidth+\posfact, -.46\paperheight)/0.11},
+			{(\zeroX+.050\paperwidth+\posfact, -.43\paperheight)/0.10},
+			{(\zeroX+.040\paperwidth+\posfact, -.40\paperheight)/0.11},
+			{(\zeroX+.030\paperwidth+\posfact, -.37\paperheight)/0.12},
+			{(\zeroX+.020\paperwidth+\posfact, -.34\paperheight)/0.13}}
+		{
+			\shade [ball color=\lighttone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.020\paperwidth+\posfact, -.52\paperheight)/0.13},
+			{(\zeroX+.030\paperwidth+\posfact, -.49\paperheight)/0.14},
+			{(\zeroX+.040\paperwidth+\posfact, -.46\paperheight)/0.15},
+			{(\zeroX+.050\paperwidth+\posfact, -.43\paperheight)/0.16},
+			{(\zeroX+.060\paperwidth+\posfact, -.40\paperheight)/0.15},
+			{(\zeroX+.070\paperwidth+\posfact, -.37\paperheight)/0.14},
+			{(\zeroX+.080\paperwidth+\posfact, -.34\paperheight)/0.13}}
+		{
+			\shade [ball color=\midtone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.080\paperwidth+\posfact, -.31\paperheight)/0.13},
+			{(\zeroX+.070\paperwidth+\posfact, -.28\paperheight)/0.12},
+			{(\zeroX+.060\paperwidth+\posfact, -.25\paperheight)/0.11},
+			{(\zeroX+.050\paperwidth+\posfact, -.22\paperheight)/0.10},
+			{(\zeroX+.040\paperwidth+\posfact, -.19\paperheight)/0.11},
+			{(\zeroX+.030\paperwidth+\posfact, -.16\paperheight)/0.12},
+			{(\zeroX+.020\paperwidth+\posfact, -.13\paperheight)/0.13}}
+		{
+			\shade [ball color=\midtone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.020\paperwidth+\posfact, -.31\paperheight)/0.13},
+			{(\zeroX+.030\paperwidth+\posfact, -.28\paperheight)/0.14},
+			{(\zeroX+.040\paperwidth+\posfact, -.25\paperheight)/0.15},
+			{(\zeroX+.050\paperwidth+\posfact, -.22\paperheight)/0.16},
+			{(\zeroX+.060\paperwidth+\posfact, -.19\paperheight)/0.15},
+			{(\zeroX+.070\paperwidth+\posfact, -.16\paperheight)/0.14},
+			{(\zeroX+.080\paperwidth+\posfact, -.13\paperheight)/0.13}}
+		{
+			\shade [ball color=\lighttone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.080\paperwidth+\posfact, -.10\paperheight)/0.13},
+			{(\zeroX+.070\paperwidth+\posfact, -.07\paperheight)/0.12},
+			{(\zeroX+.060\paperwidth+\posfact, -.04\paperheight)/0.11},
+			{(\zeroX+.050\paperwidth+\posfact, -.01\paperheight)/0.10},
+			{(\zeroX+.040\paperwidth+\posfact, .020\paperheight)/0.11},
+			{(\zeroX+.030\paperwidth+\posfact, .050\paperheight)/0.12}}
+		{
+			\shade [ball color=\lighttone, opacity=1, path fading=north] \pos circle (\r);
+		}
+		\foreach \pos/\r in {
+			{(\zeroX+.020\paperwidth+\posfact, -.10\paperheight)/0.13},
+			{(\zeroX+.030\paperwidth+\posfact, -.07\paperheight)/0.14},
+			{(\zeroX+.040\paperwidth+\posfact, -.04\paperheight)/0.15},
+			{(\zeroX+.050\paperwidth+\posfact, -.01\paperheight)/0.16},
+			{(\zeroX+.060\paperwidth+\posfact, .020\paperheight)/0.15},
+			{(\zeroX+.070\paperwidth+\posfact, .050\paperheight)/0.14}}
+		{
+			\shade [ball color=\midtone, opacity=1, path fading=north] \pos circle (\r);
+		}
+	\end{tikzpicture}
+}
 
 \defbeamertemplate{background}{titlenetwork}{
 	\begin{tikzpicture}[overlay]
@@ -761,6 +879,12 @@
 	\squaregenerator{5}{\midtone!50!white}{0.5}{0.88\paperwidth}{0.93\paperwidth}{0.23\paperheight}{0.85\paperwidth}
 	\squaregenerator{4}{\darktone!50!white}{0.5}{0.75\paperwidth}{0.93\paperwidth}{0.85\paperheight}{0.95\paperwidth}
 	\squaregenerator{4}{\midtone!50!white}{0.5}{0.75\paperwidth}{0.93\paperwidth}{0.85\paperheight}{0.95\paperwidth}
+}
+\defbeamertemplate{background}{randombubles}{
+	\lightshadebg{\midtone}
+	\bublesgenerator{10}{\darktone!50!white}{0.5}{0.83\paperwidth}{0.94\paperwidth}{0.23\paperheight}{0.43\paperheight}
+	\bublesgenerator{5}{\darktone!50!white}{0.5}{0.86\paperwidth}{0.90\paperwidth}{0.43\paperheight}{0.65\paperheight}
+	\bublesgenerator{5}{\darktone!50!white}{0.5}{0.86\paperwidth}{0.90\paperwidth}{0.65\paperheight}{0.85\paperheight}
 }
 
 	\setbeamerfont{footnote}{size=\tiny}
