@@ -3,11 +3,11 @@
 % Boret's variation on Metropolis inner theme.
 %
 % Selectables:
-%		- Title page:	centered, centeredwithlogo, reversed, line, halfscreen, triangle, network.
+%		- Title page:	centered, centeredwithlogo, reversed, line, halfscreen, triangle, network, leftrectangle.
 %		- Blocks:	normal, boxed, boxrounded,  shadowed, lines.
 %		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
-%		- Section pages: plain, block, line.
+%		- Section pages: plain, block, line, leftrectangle.
 %		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
 %		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed. Compile using: pdflatex -shell-escape nameoffile.tex
 % Commands to be used in document if needed:
@@ -231,6 +231,33 @@
 				\end{tikzpicture}
 			}
 			\booltrue{boolNetwork}
+		},
+		leftrectangle/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\begin{tikzpicture}[overlay]
+					\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.18\paperwidth, .20\paperheight);
+					\def\titleposX{\zeroX + .20\paperwidth}
+					\ifx\insertsubtitle\@empty
+						\def\titleposY{-\zeroY -.5ex}
+					\else
+						\def\titleposY{-\zeroY + 1.5ex}
+					\fi
+					\def\otherposY{-\zeroY - .25\paperheight}
+					\def\otherposX{\zeroX + .6\paperwidth}
+					\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\inserttitle};
+					\ifx\insertsubtitle\@empty\else
+						\node[subtitlepagetextdark] at ($(titletext.south west) - (0, 2ex)$) {\insertsubtitle};\fi
+					\ifx\insertauthor\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY){\insertauthor};\fi
+					\ifx\insertinstitute\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY - 3ex){\insertinstitute};\fi
+					\ifx\insertdate\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY - 6ex){\insertdate};\fi
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=center] at (.60\paperwidth, .20\paperheight){\includegraphics[height=.30\paperheight]{\ttlLogo}};
+					\fi
+				\end{tikzpicture}
+			}
 		}
 }
 
@@ -444,6 +471,15 @@
 		\node [sectionpageblock] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\insertsectionhead};
 	\end{tikzpicture}
 }
+\defbeamertemplate{section page}{leftrectangle}
+{
+	\begin{tikzpicture}[overlay]
+		\def\titleposX{\zeroX + .20\paperwidth}
+		\def\titleposY{-\zeroY-.5ex}
+		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.18\paperwidth, .20\paperheight);
+		\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\insertsectionhead};
+	\end{tikzpicture}
+}
 \defbeamertemplate{section page}{line}
 {
 	\begin{tikzpicture}[overlay]
@@ -456,10 +492,10 @@
 {
 	\AtBeginSection{
 		\setbeamertemplate{background}{}
-		\frame[plain, noframenumbering]{\sectionpage}
 		\ifx\themebackground\@empty\else
 			\setbeamertemplate{background}[\themebackground]
 		\fi
+		\frame[plain, noframenumbering]{\sectionpage}
 	}
 }
 
@@ -483,15 +519,24 @@
 		\node [sectionpagetext] at (\zeroX + .5\paperwidth, -\zeroY+2ex){\thankstext};
 	\end{tikzpicture}
 }
+\defbeamertemplate{thanks page}{leftrectangle}
+{
+	\begin{tikzpicture}[overlay]
+		\def\titleposX{\zeroX + .20\paperwidth}
+		\def\titleposY{-\zeroY}
+		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.18\paperwidth, .20\paperheight);
+		\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\thankstext};
+	\end{tikzpicture}
+}
 
 % Some backgrounds
 %
 
-%\def\themebackground{}
+\newcommand{\themebackground}{}
 
 \pgfkeys{
 	/boretmade/inner/backgrnd/.code={
-		\def\themebackground{#1}
+		\renewcommand{\themebackground}{#1}
 		\setbeamertemplate{background}[\themebackground]
 	}
 }
@@ -538,7 +583,7 @@
 			{(#1+.87\paperwidth,-0.70\paperheight+#2)/6},
 			{(#1+.89\paperwidth,-0.77\paperheight+#2)/7},
 			{(#1+.88\paperwidth,-0.80\paperheight+#2)/8}}
-			{\#1+shade [ball color=\darktone!50!\lighttone,path fading=south, opacity=0.4] \pos circle (0.1);}
+			{shade [ball color=\darktone!50!\lighttone,path fading=south, opacity=0.4] \pos circle (0.1);}
 		\foreach \pos/\name in {
 			{(#1+.92\paperwidth,-0.57\paperheight+#2)/2},
 			{(#1+.93\paperwidth,-0.55\paperheight+#2)/3},
@@ -945,9 +990,17 @@
 		anchor = west,
 		align = flush left
 	},
+	titlepagetextdark/.style={
+		titlepagetext,
+		color = \darktone
+	},
 	subtitlepagetext/.style={
 		titlepagetext,
 		font = \huge,
+	},
+	subtitlepagetextdark/.style={
+		subtitlepagetext,
+		color = \darktone
 	},
 	othertitletext/.style={
 		titlepagetext,

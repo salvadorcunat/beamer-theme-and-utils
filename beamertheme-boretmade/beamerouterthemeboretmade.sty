@@ -3,7 +3,7 @@
 % Boret's variation on Metropolis outer theme
 % Selectables:
 %		- Title frame:	blockwithlogo (do not select logo for blocksimple), boxes, lines, reversed,
-%										boxrounded, centerd.
+%										boxrounded, centered, leftrectangle.
 %		- Foot line:		none, plain, reversed, clearbg, checker, sectionchecker,
 %										fullchecker, infolines, split, miniframes, numbered.
 %   - Sidebar:			sidebarplain, sidebarmnf, sidebarfancy, sidebarchecker, sidebarsectionschecker.
@@ -67,6 +67,11 @@
 		\setbeamertemplate{frametitle}[reversed]
 		\setbeamertemplate{section page}[plain]
 		\setbeamertemplate{thanks page}[plain]
+	},
+	leftrectangle/.code={
+		\setbeamertemplate{frametitle}[leftrectangle]
+		\setbeamertemplate{section page}[leftrectangle]
+		\setbeamertemplate{thanks page}[leftrectangle]
 	}
 }
 
@@ -362,6 +367,20 @@
 		}
 		\fi
 	\end{tikzpicture}
+	\vskip.5\boretmade@headerheight
+}
+
+\defbeamertemplate*{frametitle}{leftrectangle}{
+	\setXinitTitlebarPos[.17\paperwidth]
+	\begin{tikzpicture}[overlay]
+		\filldraw[titlebarsquare, \midtone] (\zeroX, -.6\boretmade@headerheight) rectangle ++(.18\paperwidth, 2\boretmade@headerheight);
+		\ifx\insertframesubtitle\@empty
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+		\else
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
 	\vskip.5\boretmade@headerheight
 }
 
