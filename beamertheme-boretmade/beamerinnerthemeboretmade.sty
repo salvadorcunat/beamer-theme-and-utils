@@ -523,7 +523,7 @@
 {
 	\begin{tikzpicture}[overlay]
 		\def\titleposX{\zeroX + .20\paperwidth}
-		\def\titleposY{-\zeroY}
+		\def\titleposY{-\zeroY-.5ex}
 		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.18\paperwidth, .20\paperheight);
 		\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\thankstext};
 	\end{tikzpicture}
