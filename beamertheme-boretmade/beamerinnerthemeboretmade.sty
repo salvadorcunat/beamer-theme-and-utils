@@ -3,11 +3,11 @@
 % Boret's variation on Metropolis inner theme.
 %
 % Selectables:
-%		- Title page:	centered, centeredwithlogo, reversed, line, halfscreen, triangle, network, leftrectangle.
+%		- Title page:	centered, centeredwithlogo, reversed, line, halfscreen, triangle, network, leftrectangle, leftrectanglefull.
 %		- Blocks:	normal, boxed, boxrounded,  shadowed, lines.
-%		- Block colors: plain (no background), normal, reversed. (currently only for normal block type)
+%		- Block colors: plain (no background), normal, reversed, complementary, complementarynormal. (currently only for normal block type)
 %		- Items: Select FontAwesome icons up to three item levels from document preamble using option "itemstyle"
-%		- Section pages: plain, block, line, leftrectangle.
+%		- Section pages: plain, block, line, leftrectangle, leftrectanglefull.
 %		  Set from outer depending on frametitle style. Can be changed from document with \setbeamertemplate{section page}[]
 %		- Biblio: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed. Compile using: pdflatex -shell-escape nameoffile.tex
 % Commands to be used in document if needed:
@@ -258,6 +258,34 @@
 					\fi
 				\end{tikzpicture}
 			}
+		},
+		leftrectanglefull/.code={
+			\defbeamertemplate*{title page}{boretmade}[1][]{
+				\begin{tikzpicture}[overlay]
+					\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight);
+					\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+					\def\titleposX{\zeroX + .45\paperwidth}
+					\ifx\insertsubtitle\@empty
+						\def\titleposY{-\zeroY -.5ex}
+					\else
+						\def\titleposY{-\zeroY + 1.5ex}
+					\fi
+					\def\otherposY{-\zeroY - .25\paperheight}
+					\def\otherposX{\zeroX + .1\paperwidth}
+					\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\inserttitle};
+					\ifx\insertsubtitle\@empty\else
+						\node[subtitlepagetextcenter] at ($(titletext.south) - (0, 2ex)$) {\insertsubtitle};\fi
+					\ifx\insertauthor\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY){\insertauthor};\fi
+					\ifx\insertinstitute\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY - 3ex){\insertinstitute};\fi
+					\ifx\insertdate\@empty\else
+						\node [othertitletext] at (\otherposX, \otherposY - 6ex){\insertdate};\fi
+					\ifx\ttlLogo\@empty\else
+						\node [anchor=center] at (.70\paperwidth+.1\paperheight, .20\paperheight){\includegraphics[width=.20\paperheight]{\ttlLogo}};
+					\fi
+				\end{tikzpicture}
+			}
 		}
 }
 
@@ -480,6 +508,16 @@
 		\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\insertsectionhead};
 	\end{tikzpicture}
 }
+\defbeamertemplate{section page}{leftrectanglefull}
+{
+	\begin{tikzpicture}[overlay]
+		\def\titleposX{\zeroX + .45\paperwidth}
+		\def\titleposY{-\zeroY -.5ex}
+		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\insertsectionhead};
+	\end{tikzpicture}
+}
 \defbeamertemplate{section page}{line}
 {
 	\begin{tikzpicture}[overlay]
@@ -526,6 +564,16 @@
 		\def\titleposY{-\zeroY-.5ex}
 		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.18\paperwidth, .20\paperheight);
 		\node (titletext) [titlepagetextdark] at (\titleposX, \titleposY){\thankstext};
+	\end{tikzpicture}
+}
+\defbeamertemplate{thanks page}{leftrectanglefull}
+{
+	\begin{tikzpicture}[overlay]
+		\def\titleposX{\zeroX + .45\paperwidth}
+		\def\titleposY{-\zeroY -.5ex}
+		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\thankstext};
 	\end{tikzpicture}
 }
 
@@ -990,6 +1038,11 @@
 		anchor = west,
 		align = flush left
 	},
+	titlepagetextcenter/.style={
+		titlepagetext,
+		anchor=center,
+		align=center
+	},
 	titlepagetextdark/.style={
 		titlepagetext,
 		color = \darktone
@@ -997,6 +1050,11 @@
 	subtitlepagetext/.style={
 		titlepagetext,
 		font = \huge,
+	},
+	subtitlepagetextcenter/.style={
+		subtitlepagetext,
+		anchor=center,
+		align=center
 	},
 	subtitlepagetextdark/.style={
 		subtitlepagetext,

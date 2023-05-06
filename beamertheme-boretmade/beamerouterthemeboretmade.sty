@@ -3,7 +3,7 @@
 % Boret's variation on Metropolis outer theme
 % Selectables:
 %		- Title frame:	blockwithlogo (do not select logo for blocksimple), boxes, lines, reversed,
-%										boxrounded, centered, leftrectangle.
+%										boxrounded, centered, leftrectangle, leftrectanglefull.
 %		- Foot line:		none, plain, reversed, clearbg, checker, sectionchecker,
 %										fullchecker, infolines, split, miniframes, numbered.
 %   - Sidebar:			sidebarplain, sidebarmnf, sidebarfancy, sidebarchecker, sidebarsectionschecker.
@@ -72,6 +72,11 @@
 		\setbeamertemplate{frametitle}[leftrectangle]
 		\setbeamertemplate{section page}[leftrectangle]
 		\setbeamertemplate{thanks page}[leftrectangle]
+	},
+	leftrectanglefull/.code={
+		\setbeamertemplate{frametitle}[leftrectanglefull]
+		\setbeamertemplate{section page}[leftrectanglefull]
+		\setbeamertemplate{thanks page}[leftrectanglefull]
 	}
 }
 
@@ -379,6 +384,21 @@
 		\else
 			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
 				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
+		\fi
+	\end{tikzpicture}%
+	\vskip.5\boretmade@headerheight
+}
+
+\defbeamertemplate*{frametitle}{leftrectanglefull}{
+	\setXinitTitlebarPos[\zeroX+.45\paperwidth]
+	\begin{tikzpicture}[overlay]
+		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
+		\filldraw[titletext, \midtone] (\zeroX, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth, 2\boretmade@headerheight);
+		\ifx\insertframesubtitle\@empty
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+		\else
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
+				\node[subtitletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
 		\fi
 	\end{tikzpicture}%
 	\vskip.5\boretmade@headerheight
