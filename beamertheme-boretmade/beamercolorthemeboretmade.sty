@@ -200,7 +200,15 @@
 	plain/.code={
 		\setbeamercolor*{block title}{fg=\frametitlebg, bg=}
 		\setbeamercolor*{block body}{fg=\frametitlebg, bg=}
-	}
+	},
+	complementary/.code={
+		\setbeamercolor*{block title}{fg=\complementarytone{\midtone}, bg=}
+		\setbeamercolor*{block body}{fg=\frametitlebg, bg=}
+	},
+	complementarynormal/.code={
+		\setbeamercolor*{block title}{fg=\complementarytone{\frametitlebg}, bg=\frametitlebg}
+		\setbeamercolor*{block body}{fg=\darktone, bg=\midtone!20!\solvent}
+	},
 }
 
 \setbeamercolor*{title page header}{fg=\darktone, bg=\lighttone}
