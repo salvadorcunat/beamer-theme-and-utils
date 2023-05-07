@@ -49,6 +49,7 @@
 \RequirePackage{enumitem}
 \RequirePackage{fancybox}
 \RequirePackage[fixed]{fontawesome5}
+\usetikzlibrary{shadows, fadings, math}
 
 \def\ttlLogo{}
 \newcommandx{\logointitlepage}[2][2=right]{
@@ -262,8 +263,10 @@
 		leftrectanglefull/.code={
 			\defbeamertemplate*{title page}{boretmade}[1][]{
 				\begin{tikzpicture}[overlay]
-					\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight);
-					\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+					\def\horrectangleXsize{.90\paperwidth+1ex}
+					\def\horrectangleYsize{.20\paperheight}
+					\def\vertrectangleXsize{\horrectangleYsize}
+					\def\vertrectangleYsize{\zeroY+.5\paperheight}
 					\def\titleposX{\zeroX + .45\paperwidth}
 					\ifx\insertsubtitle\@empty
 						\def\titleposY{-\zeroY -.5ex}
@@ -272,6 +275,8 @@
 					\fi
 					\def\otherposY{-\zeroY - .25\paperheight}
 					\def\otherposX{\zeroX + .1\paperwidth}
+					\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(\vertrectangleXsize, \vertrectangleYsize);
+					\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(\horrectangleXsize, \horrectangleYsize);
 					\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\inserttitle};
 					\ifx\insertsubtitle\@empty\else
 						\node[subtitlepagetextcenter] at ($(titletext.south) - (0, 2ex)$) {\insertsubtitle};\fi
@@ -513,8 +518,8 @@
 	\begin{tikzpicture}[overlay]
 		\def\titleposX{\zeroX + .45\paperwidth}
 		\def\titleposY{-\zeroY -.5ex}
-		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
-		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+		\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
 		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\insertsectionhead};
 	\end{tikzpicture}
 }
@@ -571,8 +576,8 @@
 	\begin{tikzpicture}[overlay]
 		\def\titleposX{\zeroX + .45\paperwidth}
 		\def\titleposY{-\zeroY -.5ex}
-		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
-		\filldraw[sectionpageblock, \midtone] (\zeroX, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth, .20\paperheight);
+		\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
 		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\thankstext};
 	\end{tikzpicture}
 }
@@ -621,7 +626,7 @@
 }
 
 \newcommandx{\bublesbg}[2][1=0, 2=0]{
-	\usetikzlibrary {fadings}
+	%\usetikzlibrary {fadings}
 	\begin{tikzpicture}[overlay]
 		\foreach \pos/\name in {
 			{(#1+.88\paperwidth,-0.23\paperheight+#2)/2},
@@ -681,8 +686,8 @@
 	\end{tikzpicture}
 }
 \newcommandx{\bublesgenerator}[7]{
-	\usetikzlibrary {fadings}
-	\usetikzlibrary {math}
+	%\usetikzlibrary {fadings}
+	%\usetikzlibrary {math}
 	\begin{tikzpicture}[overlay]
 		\foreach \name in {1, 2, ..., #1}{
 			\tikzmath{
@@ -695,7 +700,7 @@
 	\end{tikzpicture}
 }
 \newcommandx{\squaregenerator}[7]{
-	\usetikzlibrary {math}
+	%\usetikzlibrary {math}
 	\begin{tikzpicture}[overlay, fill=#2, opacity=#3]
 		\foreach \name in {1, 2, ..., #1}{
 			\tikzmath{
@@ -734,8 +739,8 @@
 % decoration will be drawn (default = left side)
 %
 \newcommandx{\adnbg}[1][1=left]{
-	\usetikzlibrary{fadings}
-	\usetikzlibrary{math}
+	%\usetikzlibrary{fadings}
+	%\usetikzlibrary{math}
 	\ifstrequal{#1}{left}{\def\posfact{0}}{\def\posfact{.90\paperwidth}}
 	\begin{tikzpicture}[overlay]
 		\foreach \pos/\r in {

@@ -15,7 +15,7 @@
 %
 \usepackage{xargs}
 \RequirePackage{tikz}
-\usetikzlibrary{positioning, calc, shapes.misc, math}
+\usetikzlibrary{positioning, calc, shapes.misc, math, shadows}
 
 \def\sidebarside{}
 \newlength{\sidebarwidth}
@@ -392,8 +392,8 @@
 \defbeamertemplate*{frametitle}{leftrectanglefull}{
 	\setXinitTitlebarPos[\zeroX+.45\paperwidth]
 	\begin{tikzpicture}[overlay]
-		\filldraw[color=\complementarytone{\midtone}] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
-		\filldraw[titletext, \midtone] (\zeroX, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth, 2\boretmade@headerheight);
+		\filldraw[color=\complementarytone{\midtone}, drop shadow={xshift=-3pt, yshift=-3pt}, rounded corners=2pt] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
+		\filldraw[titletext, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth+1ex, 2\boretmade@headerheight);
 		\ifx\insertframesubtitle\@empty
 			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
