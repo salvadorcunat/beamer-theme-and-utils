@@ -1190,28 +1190,6 @@
 		andothers = {et al\adddot}
 	}
 	\AtBeginDocument{
-% Temporal patch, currently applied upstream, but not avaliable yet
-% in Texlive. Remove if beamer version >= 3.69
-% To apply font sizes defined in beamerfontthemeboretmade.sty
-%
-	  \@ifpackageloaded{biblatex}
-	    {\apptocmd{\blx@env@bibliography}
-	       {\let\makelabel\beamer@biblabeltemplate}{}{}
-	     \apptocmd{\abx@macro@begentry}
-	       {\let\bbx@tempa\@empty%
-	        \usebeamercolor[fg]{bibliography entry author}\usebeamerfont*{bibliography entry author}}{}{}
-	     \pretocmd{\abx@macro@labeltitle}
-	       {\ifboolexpr{ test {\ifcsundef{abx@field@label}}
-	          and test {\ifcsundef{abx@field@labeltitle}} }{}{\let\bbx@tempa\labelnamepunct}}{}{}
-	     \pretocmd{\abx@macro@title}
-	       {\ifcsundef{abx@name@labelname}{}{\let\bbx@tempa\labelnamepunct}%
-	        \bbx@tempa\newblock\unspace\usebeamercolor[fg]{bibliography entry title}\usebeamerfont*{bibliography entry title}}{}{}
-	     \apptocmd{\abx@macro@title}
-	       {\ifcsundef{abx@field@title}{}{\ifpunct{}{\midsentence\newunitpunct}}%
-	        \newblock\unspace\usebeamercolor[fg]{bibliography entry note}\usebeamerfont*{bibliography entry note}}{}{}}
-	    {}%}
-%
-%%%%%%%%%%
 		\nocite{*} %load full bibliography
 	}
 }
