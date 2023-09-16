@@ -275,8 +275,8 @@
 					\fi
 					\def\otherposY{-\zeroY - .25\paperheight}
 					\def\otherposX{\zeroX + .1\paperwidth}
-					\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(\vertrectangleXsize, \vertrectangleYsize);
-					\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(\horrectangleXsize, \horrectangleYsize);
+					\filldraw[sectionpagevertblock, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(\vertrectangleXsize, \vertrectangleYsize);
+					\filldraw[sectionpageblock, \midtone, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(\horrectangleXsize, \horrectangleYsize);
 					\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\inserttitle};
 					\ifx\insertsubtitle\@empty\else
 						\node[subtitlepagetextcenter] at ($(titletext.south) - (0, 2ex)$) {\insertsubtitle};\fi
@@ -518,8 +518,8 @@
 	\begin{tikzpicture}[overlay]
 		\def\titleposX{\zeroX + .45\paperwidth}
 		\def\titleposY{-\zeroY -.5ex}
-		\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
-		\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
+		\filldraw[color=\complementarytone{\midtone}, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
 		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\insertsectionhead};
 	\end{tikzpicture}
 }
@@ -576,8 +576,8 @@
 	\begin{tikzpicture}[overlay]
 		\def\titleposX{\zeroX + .45\paperwidth}
 		\def\titleposY{-\zeroY -.5ex}
-		\filldraw[color=\complementarytone{\midtone}, drop shadow, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
-		\filldraw[sectionpageblock, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
+		\filldraw[sectionpagevertblock, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (.7\paperwidth, -\zeroY-.5\paperheight) rectangle ++(.20\paperheight, \zeroY+.5\paperheight); %not an error height and width ++
+		\filldraw[sectionpageblock, \midtone, drop shadow={shadow scale=1.0, shadow xshift=2pt, shadow yshift=-2pt, opacity=.40}, rounded corners=2pt] (\zeroX-1ex, -\zeroY - .11\paperheight) rectangle ++(.90\paperwidth+1ex, .20\paperheight);
 		\node (titletext) [titlepagetextcenter] at (\titleposX, \titleposY){\thankstext};
 	\end{tikzpicture}
 }
@@ -1083,6 +1083,11 @@
 		color = \solvent,
 		fill = \darktone,
 	},
+	sectionpagevertblock/.style={
+		sectionpagetext,
+		color = \complementarytone{\midtone},
+		fill = \complementarytone{\midtone}
+	},
 	cyberVertex/.style={
 		scale=1,
 		draw=\darktone,
@@ -1169,6 +1174,13 @@
 			shading=axis,
 			top color=\darktone,
 			bottom color=\midtone,
+			shading angle=45,
+		},
+		sectionpagevertblock/.style={
+			color = \complementarytone{\midtone},
+			shading=axis,
+			top color=\complementarytone{\darktone},
+			bottom color=\complementarytone{\midtone},
 			shading angle=45,
 		}
 	}

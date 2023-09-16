@@ -185,6 +185,11 @@
 		minimum width = \paperwidth+1pt,
 		fill = \frametitlebg
 	},
+	titlebarvertsquare/.style = {
+		rectangle,
+		color = \complementarytone{\frametitlebg},
+		fill = \complementarytone{\frametitlebg}
+	},
 	titleboxsquare/.style = {
 		titlebarsquare,
 		minimum height = \boretmade@boxheight,
@@ -241,6 +246,12 @@
 			shading=axis,
 			top color=\darktone,
 			bottom color=\midtone,
+			shading angle=45,
+		},
+		titlebarvertsquare/.append style={
+			shading=axis,
+			top color=\complementarytone{\darktone},
+			bottom color=\complementarytone{\midtone},
 			shading angle=45,
 		},
 	}
@@ -392,8 +403,8 @@
 \defbeamertemplate*{frametitle}{leftrectanglefull}{
 	\setXinitTitlebarPos[\zeroX+.45\paperwidth]
 	\begin{tikzpicture}[overlay]
-		\filldraw[color=\complementarytone{\midtone}, drop shadow={xshift=-3pt, yshift=-3pt}, rounded corners=2pt] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
-		\filldraw[titletext, \midtone, drop shadow, rounded corners=2pt] (\zeroX-1ex, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth+1ex, 2\boretmade@headerheight);
+		\filldraw[titlebarvertsquare, color=\complementarytone{\midtone}, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, shadow scale=1.0, opacity=.40}, rounded corners=2pt] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
+		\filldraw[titlebarsquare, \midtone, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, shadow scale=1.0, opacity=.40}, rounded corners=2pt] (\zeroX-1ex, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth+1ex, 2\boretmade@headerheight);
 		\ifx\insertframesubtitle\@empty
 			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
