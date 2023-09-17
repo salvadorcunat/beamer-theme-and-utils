@@ -30,6 +30,11 @@
 %						-2: optional: X axis adjustment for the image (positive or negative values). Preferble percentages of \paperwidth.
 %						-3: optional: Y axis adjustment for the image (positive or negative values). Preferble percentages of \paperheight.
 %						-4: mandatory: Image path/name.
+%				* \fotorectanglebg[][][]{image.png}: 3 optional params and 4th mandatory.  Places a square, bar limited,  photo on the left of the frame. Params:
+%						-1: optional: Photo height (for aadjustment)
+%						-2: optional: X axis adjustment for the image (positive or negative values). Preferble percentages of \paperwidth.
+%						-3: optional: Y axis adjustment for the image (positive or negative values). Preferble percentages of \paperheight.
+%						-4: mandatory: Image path/name.
 %				* \adnbg[1]: Optional param "right" (defaults to "left".  ADN chain simil with theme colors. Can be lplaced left or right of the slide.
 %
 \NeedsTeXFormat{LaTeX2e}
@@ -729,6 +734,24 @@
 			\draw[rotate around={45:(.8\zeroX+.8\paperwidth, \zeroY-.86\paperheight)}, clip]
 				(.8\zeroX+.8\paperwidth, \zeroY-.86\paperheight) rectangle ++(.55\paperheight-.55\zeroY, .55\paperheight-.55\zeroY);
 			\node at (.8\zeroX+.8\paperwidth+#2,\zeroY-.5\paperheight+#3) {\includegraphics[height=#1]{#4}};
+		\end{scope}
+	\end{tikzpicture}
+}
+% Background macro to be used in individual frames.
+% 4 parameters. 1st, 2nd and 3rd optional. 4th mandatory.
+% 1st = image height. 2nd = Xaxis image correction. 3rd = Yaxis image correction. 4th = image file (mandatory).
+%
+\newcommandx{\fotorectanglebg}[4][1=7cm, 2=0, 3=0, usedefault]{
+	\begin{tikzpicture}[overlay]
+		\begin{scope}[fill=\midtone!50!\white, draw=\darktone, opacity=0.40]
+			\fill (\zeroX, \zeroY-.25\paperheight) rectangle ++(.30\paperwidth, -.03\paperheight);
+			\fill (\zeroX, \zeroY-.65\paperheight) rectangle ++(.30\paperwidth, -.03\paperheight);
+			\fill (\zeroX+.05\paperwidth, \zeroY-.20\paperheight) rectangle ++(-.03\paperheight, -.53\paperheight);
+			\fill (\zeroX+.25\paperwidth, \zeroY-.20\paperheight) rectangle ++(+.03\paperheight, -.53\paperheight);
+		\end{scope}
+		\begin{scope}[fill=\midtone!50!\white, draw=\darktone]
+			\draw[clip] (\zeroX+.05\paperwidth, \zeroY-.25\paperheight-.03\paperheight) rectangle ++(.2\paperwidth, -.40\paperheight+.03\paperheight);
+			\node at (\zeroX+.20\paperwidth+#2,\zeroY-.25\paperheight+#3) {\includegraphics[height=#1]{#4}};
 		\end{scope}
 	\end{tikzpicture}
 }
