@@ -305,8 +305,8 @@
 		\ifx\insertframesubtitle\@empty
 			{\node[titletext] at (fulltitlebar.center){\insertframetitle};}
 		\else
-			{\node[titletext] at ($(fulltitlebar.north) - (0, 0.9em)$){\insertframetitle};
-				\node[subtitletext] at ($(fulltitlebar.south) + (0, 0.7em)$){\insertframesubtitle};}
+			{\node[titletext] at ($(fulltitlebar.north) - (0, .6em)$){\insertframetitle};
+				\node[subtitletext] at ($(fulltitlebar.south) + (0, .6em)$){\insertframesubtitle};}
 		\fi
 		\ifx\frmLogo\@empty\else
 			\ifdefstring{\logoposXframe}{left}
@@ -324,8 +324,8 @@
 		\ifx\insertframesubtitle\@empty
 			{\node[lefttext] at ($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
-			{\node[lefttext] at ($(fulltitlebar.north west) - (-.5em, 0.7em)$){\insertframetitle};
-				\node[sublefttext] at ($(fulltitlebar.south west) + (.5em, 0.7em)$){\insertframesubtitle};}
+			{\node[lefttext] at ($(fulltitlebar.north west) - (-.5em, 0.5em)$){\insertframetitle};
+				\node[sublefttext] at ($(fulltitlebar.south west) + (.5em, 0.4em)$){\insertframesubtitle};}
 		\fi
 	\end{tikzpicture}
 	\vskip.5\boretmade@headerheight
@@ -391,7 +391,7 @@
 	\begin{tikzpicture}[overlay]
 		\filldraw[titlebarsquare, \midtone] (\zeroX, -.6\boretmade@headerheight) rectangle ++(.18\paperwidth, 2\boretmade@headerheight);
 		\ifx\insertframesubtitle\@empty
-			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.25em){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
 			{\node[lefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
 				\node[sublefttextreversed] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
@@ -406,7 +406,7 @@
 		\filldraw[titlebarvertsquare, color=\complementarytone{\midtone}, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, shadow scale=1.0, opacity=.40}, rounded corners=2pt] (.7\paperwidth, -\zeroY) rectangle ++(.2\paperheight, \zeroY+\boretmade@headerheight); %not an error height and width ++
 		\filldraw[titlebarsquare, \midtone, drop shadow={shadow xshift=2pt, shadow yshift=-2pt, shadow scale=1.0, opacity=.40}, rounded corners=2pt] (\zeroX-1ex, -.6\boretmade@headerheight) rectangle ++(.90\paperwidth+1ex, 2\boretmade@headerheight);
 		\ifx\insertframesubtitle\@empty
-			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
+			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.25em){\insertframetitle};}%($(fulltitlebar.west) + (.5em, 0)$){\insertframetitle};}
 		\else
 			{\node[titletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight+0.6em){\insertframetitle};
 				\node[subtitletext] at (\XinitTitleBarPos, -.1\boretmade@headerheight-0.6em){\insertframesubtitle};}
