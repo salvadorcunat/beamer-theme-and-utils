@@ -4,7 +4,7 @@
 
 - **tone**: blue, teal, red, pink, green, orange or blackandwhite; or the reversed options, e.g. bluereversed, pinkreversed, etc. Added to "special" tones, reuma and lafe. The first one based on department logo colors; the second one in La Fe's web page colors and style (e.g. block colors).
 - **font**: fira, go, arimo, gillius2 and carlito.
-- **titlepagestyle**: centered, centeredwithlogo, reversed, line, halfscreen, triangle, network, leftrectangle, leftrectanglefull.
+- **titlepagestyle**: centered, centeredwithlogo, reversed, line, halfscreen, halftriangle, network, leftrectangle, leftrectanglefull.
 - **blockstyle**: normal, boxed, boxrounded,  shadowed, lines.
 - **blockcolors**: plain (no background), normal, reversed, complementary, complementarynormal. This option only affects "normal" block style.
 - **itemstyle**: Select FontAwesome icons up to three item levels. Usage: `itemstyle={faArrowRight}{faCheckSquare}{}`
