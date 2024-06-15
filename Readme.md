@@ -34,3 +34,7 @@
 - **\fototrianglebg[][][]{image.png}**: Places a 45º rotated square photo and other rightmost triangles.
 - **\fotorectanglebg[][][]{image.png}**: Places a square, bar limited,  photo on the left of the frame.
 - **\adnbg[1]**: ADN chain simil with theme colors. Can be lplaced left or right of the slide.
+
+## Other
+
+- **\mTableStyle[4]**: 4 mandatory params: Style (boret or dark); columns configuration (as in \table); header; rows. Column separator is ";". Row separator is "|".

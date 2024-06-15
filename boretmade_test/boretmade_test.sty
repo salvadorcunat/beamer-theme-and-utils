@@ -63,6 +63,30 @@
 		\ignorespaces
 	}%
 }
+\setuptablestyle{dark}{
+	\resettablestyle%
+	\centering%
+	\sffamily%
+	\upshape%
+	\tablealtcolored%
+	\setuptablefontsize{head}{\bfseries\footnotesize}%
+	\setuptablefontsize{body}{\scriptsize}%
+	\setuptablecolor{body}{\darktone!40!\solvent}%
+	\setuptablecolor{row}{\darktone!20!\solvent}%
+	\setuptablecolor{head}{\darktone!80!\solvent}%{cyan!60}%
+	\renewcommand{\thead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tsubhead}{%
+		\tablefontsize{head}%
+		\ignorespaces%
+	}%
+	\renewcommand{\tbody}{%
+		\tablefontsize{body}%
+		\ignorespaces
+	}%
+}
 
 % Command for tables definition (requires xparse and tablestyles)
 \NewDocumentCommand{\mRow}{>{\SplitList{;}}m}{
