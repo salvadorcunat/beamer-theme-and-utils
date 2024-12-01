@@ -50,6 +50,8 @@
 \definecolor{reumaDark}{HTML}{164450}
 \definecolor{reumaMedium}{HTML}{2C89A0}
 \definecolor{reumaLight}{HTML}{b3b3b3}
+\definecolor{simpLight}{HTML}{f9c7c8}
+\definecolor{simpMedium}{HTML}{e94f37}
 
 \newcommand{\frametitlebg}{}
 \newcommand{\frametitlefg}{}
@@ -62,6 +64,14 @@
 \pgfkeys{
 	/boretmade/color/tone/.cd,
 	.is choice,
+		simposium/.code={
+			\renewcommand{\solvent}{white}
+			\renewcommand{\midtone}{simpMedium}
+			\renewcommand{\lighttone}{simpLight}
+			\renewcommand{\darktone}{black}
+			\renewcommand{\frametitlebg}{\darktone}
+			\renewcommand{\frametitlefg}{\lighttone!50!\solvent}
+		},
 		lafe/.code={
 			\renewcommand{\solvent}{white}
 			\renewcommand{\midtone}{lafebarmedium}
