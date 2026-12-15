@@ -140,13 +140,11 @@
 	.is choice,
 	plain/.code n args={4}{
 		% 1=right/left	2=height	3=width	4=totalheight
-		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#3}
 		\useoutertheme[#1, height=#2, width=#3, totheight=#4]{boretsidebar}
 	},
 	miniframes/.code n args={3}{
-		%\usecolortheme{sidebartab}
 		\def\sidebarside{#1}
 		\def\sidebarwidth{#2}
 		\useoutertheme[side=\sidebarside, width=\sidebarwidth, toth=#3]{boretsidebarwithminiframes}
