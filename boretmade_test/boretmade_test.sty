@@ -102,6 +102,8 @@
 }
 \newcommand{\insertheadcontent}[1]{\thead#1&}
 
+% Main command for tables. Usage: \mTableStyle{style}{tabular opts}{Headers}{Rows}
+% Semicolons separate cells(no whitespace after ";" is mandatory), pipes separate rows.
 \newcommand\mTableStyle[4]{% 1- Style, 2- tabular opts 3- Headers 4- Rows
 	\begin{table}[]
 		\tablestyle[#1]

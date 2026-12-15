@@ -3,13 +3,28 @@
 ## Preamble options
 
 - **tone**: blue, teal, red, pink, green, orange or blackandwhite; or the reversed options, e.g. bluereversed, pinkreversed, etc. Added to "special" tones, reuma and lafe. The first one based on department logo colors; the second one in La Fe's web page colors and style (e.g. block colors).
+    + This is the dominant color in the presentation. There are variations of it depending on the selection.
+    + There are reversed versions of most tones.
+    + Example: tone=teal
 - **font**: fira, go, arimo, gillius2 and carlito.
+    + This is the font used in the presentation. It is applied to all text.
+    + Example: font=fira
 - **titlepagestyle**: centered, centeredwithlogo, reversed, line, halfscreen, halftriangle, network, leftrectangle, leftrectanglefull.
+    + Predefined styles for title page. These are not mandatory.
+    + Do not use if we have a full background image for title page; or use 'centered' or 'reversed' depending on image color and geometry.
+    + Example: titlepagestyle=lines
 - **blockstyle**: normal, boxed, boxrounded,  shadowed, lines.
+    + Predefined styles for blocks. This option is mandatory.
 - **blockcolors**: plain (no background), normal, reversed, complementary, complementarynormal. This option only affects "normal" block style.
-- **itemstyle**: Select FontAwesome icons up to three item levels. Usage: `itemstyle={faArrowRight}{faCheckSquare}{}`
+    + This option is mandatory.
+- **itemstyle**: Select FontAwesome icons up to three item levels.
+    + Example: `itemstyle={faArrowRight}{faCheckSquare}{}`
+    + This is optional.
 - **sectionpage**: no arguments. Places a section title at the beginning of each section. Depends of frame title style.
+    + This is optional.
 - **biblio**: Activate and automatize bibliography. A Fontawesome icon can be especified. Empty {} for none. a .bib file with basename as .tex is needed.
+    + Example: `biblio={faBook}`
+    + This is optional.
 - **frametitlelayout**: blockwithlogo (do not select logo for blocksimple), boxes, lines, reversed, boxrounded, centered, leftrectangle, leftrectanglefull.
 - **usefootline**: none, plain, reversed, clearbg, checker, sectionchecker, fullchecker, infolines, split, miniframes, numbered.
 - **sidebars**: This is special option, they are called directly as individual options: idebarplain, sidebarmnf, sidebarfancy, sidebarchecker, sidebarsectionschecker. Each style has its own options to be called; e.g.  `sidebarchecker={left}{0.035\paperwidth}{0.5\paperheight}{}{}`
@@ -37,4 +52,5 @@
 
 ## Other
 
-- **\mTableStyle[4]**: 4 mandatory params: Style (boret or dark); columns configuration (as in \table); header; rows. Column separator is ";". Row separator is "|".
+- **\mTableStyle[4]**: 4 mandatory params: Style (boret or dark); columns configuration (as in \table); header; rows. Column separator is ";", no whitespace after the semicolon. Row separator is "|".
+- **\nbcite{shortcite}**: Used for citations against bibliography. Dislays a number without brackets  refering a bibliographic reference (commonly from a bib file).
